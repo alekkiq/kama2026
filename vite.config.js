@@ -3,9 +3,20 @@ import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import FullReload from 'vite-plugin-full-reload';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { resolve, relative, basename } from 'node:path';
+import { readdirSync } from 'node:fs';
 
 const themeRoot = fileURLToPath(new URL('.', import.meta.url));
+const blocksDir = resolve(themeRoot, 'assets/css/_blocks');
+
+const blockEntries = Object.fromEntries(
+    readdirSync(blocksDir)
+        .filter((file) => file.endsWith('.scss'))
+        .map((file) => [
+            `blocks/${basename(file, '.scss')}`,
+            resolve(blocksDir, file),
+        ])
+);
 
 export default defineConfig({
     plugins: [
@@ -31,10 +42,20 @@ export default defineConfig({
         manifest: true,
         rollupOptions: {
             input: {
-                main: resolve(themeRoot, 'assets/js/app.js'),
+                main: resolve(themeRoot, 'assets/js/main.js'),
                 tailwind: resolve(themeRoot, 'assets/css/tailwind.css'),
                 styles: resolve(themeRoot, 'assets/css/main.scss'),
+                ...blockEntries
             },
+            output: {
+                assetFileNames: (assetInfo) => {
+                    if (assetInfo.name?.endsWith('.css')) {
+                        return 'css/[name][extname]';
+                    }
+
+                    return 'assets/[name]-[hash][extname]';
+                }
+            }
         },
     },
 });

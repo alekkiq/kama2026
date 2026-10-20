@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "custom": true
+    },
+    "typography": {
+      "fluid": true,
+      "customFontSize": true,
+      "fontFamilies": [],
+      "fontSizes": []
+    },
+    "spacing": {
+      "customSpacingSize": true,
+      "units": ["px", "rem", "em", "%", "vw", "vh"]
+    }
+  },
+  "styles": {
+    "spacing": {
+      "blockGap": "1.5rem"
+    },
+    "typography": {
+      "fontSize": "1rem",
+      "lineHeight": "1.6"
+    }
+  },
+  "templateParts": [],
+  "customTemplates": [],
+  "patterns": []
+}

@@ -166,7 +166,10 @@ function ka_set_default_blocks( $allowed_block_types, $editor_context ) {
         // phpcs:enable
     );
 
-    return array_merge($allowed_block_types, ka_find_acf_blocks());
+    return array_merge(
+        $allowed_block_types,
+       // ka_find_acf_blocks()
+    );
 }
 
 /**

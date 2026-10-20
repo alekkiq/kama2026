@@ -20,7 +20,7 @@ function ka_asset_url(string $entry): string|false
     static $manifest = null;
 
     if ($manifest === null) {
-        $manifest_path = get_theme_file_path('dist/.vite/manifest.json');
+        $manifest_path = get_theme_file_path('/assets/dist/.vite/manifest.json');
 
         if (!is_readable($manifest_path)) {
             error_log('Vite manifest not found: ' . $manifest_path);
@@ -45,10 +45,17 @@ function ka_asset_url(string $entry): string|false
     }
 
     return get_theme_file_uri(
-        'dist/' . $manifest[$entry]['file']
+        '/assets/dist/' . $manifest[$entry]['file']
     );
 }
 
+function ka_remove_wp_ver( $src ) {
+    if ( strpos( $src, '/ka/' ) && strpos( $src, 'ver=' ) ) {
+        $src = remove_query_arg( 'ver', $src );
+    }
+
+    return $src;
+}
 
 add_filter( 'style_loader_src', 'ka_remove_wp_ver', 9999 );
 add_filter( 'script_loader_src', 'ka_remove_wp_ver', 9999 );
@@ -64,10 +71,13 @@ add_action( 'enqueue_block_editor_assets', 'ka_editor_scripts' );
  * Enqueue PRIMARY scripts and styles (will be run as soon as possible).
  */
 function ka_primary_enqueue() {
-    // Manually added tailwind preflight for frontend use only.
+    $tailwind = ka_asset_url('assets/css/tailwind.css');
+
     wp_enqueue_style( // phpcs:ignore
         'ka-preflight',
-        ka_asset_url( 'assets/dist/css/preflight.css' ),
+        $tailwind,
+        [],
+        null
     );
 }
 
@@ -75,17 +85,21 @@ function ka_primary_enqueue() {
  * Enqueue scripts and styles.
  */
 function ka_default_enqueue() {
+    $styles = ka_asset_url('assets/css/main.css');
+
     // Main style.
     wp_enqueue_style( // phpcs:ignore
         'ka',
-        ka_asset_url( 'assets/dist/css/app.css' ),
+        $styles,
+        ['ka-preflight'],
+        null
     );
 
     // A11y overlay search.
     if ( function_exists( 'a11y_overlaysearch_button' ) ) {
         wp_enqueue_style( // phpcs:ignore
             'ka_overlay-search',
-            ka_asset_url( 'assets/dist/css/overlay-search.css' )
+            ka_asset_url( 'assets/css/overlay-search.css' )
         );
     }
 
@@ -93,7 +107,7 @@ function ka_default_enqueue() {
     if ( has_nav_menu( 'primary_menu' ) ) {
         wp_enqueue_script( // phpcs:ignore
             'ka-navigation',
-            ka_asset_url( 'assets/dist/js/disclosureMenu.js' ),
+            ka_asset_url( 'assets/js/disclosureMenu.js' ),
             array(),
             '',
             true
@@ -103,7 +117,7 @@ function ka_default_enqueue() {
     // Main js, run in footer.
     wp_enqueue_script( // phpcs:ignore
         'ka',
-        ka_asset_url( 'assets/dist/js/app.js' ),
+        ka_asset_url( 'assets/js/main.js' ),
         array( 'wp-i18n' ),
         '',
         true
@@ -138,6 +152,11 @@ function ka_conditional_block_styles() {
 
     // Generate arrays from filed found in /assets/dist/css/_blocks.
     $theme_directory = get_stylesheet_directory() . '/assets/dist/css/blocks/';
+
+    if ( ! $theme_directory ) {
+        return;
+    }
+
     $styled_blocks   = scandir( $theme_directory  );
 
     // Return if there is no content in $styled_blocks.

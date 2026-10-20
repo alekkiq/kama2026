@@ -40,3 +40,4 @@ require_once "inc/class/class-disclosure-nav-menu.php";
  */
 require_once "inc/helpers/override-core-styles.php";
 require_once "inc/helpers/theme-hooks.php";
+require_once "inc/helpers/timber-helpers.php";

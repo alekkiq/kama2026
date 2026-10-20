@@ -7,8 +7,8 @@
  * @since 3.5.1
  */
 
-add_filter( 'excerpt_length', 'ap_excerpt_length', 999 );
-add_filter( 'excerpt_more', 'ap_excerpt_more' );
+add_filter( 'excerpt_length', 'ka_excerpt_length', 999 );
+add_filter( 'excerpt_more', 'ka_excerpt_more' );
 
 /**
  * Filters the maximum number of words in a post excerpt.

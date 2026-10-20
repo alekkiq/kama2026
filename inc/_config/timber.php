@@ -7,7 +7,7 @@
  * @since 1.0.0
  */
 
-Timber::init();
+Timber\Timber::init();
 
 Timber::$dirname = [
     [

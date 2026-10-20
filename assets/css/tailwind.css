@@ -1,0 +1,7 @@
+/**
+    TailwindCSS entrypoint
+ */
+@import "tailwindcss";
+
+@source "../../**/*.php";
+@source "../../templates/**/*.twig";

@@ -7,3 +7,43 @@
 
 @source "../../**/*.php";
 @source "../../templates/**/*.twig";
+
+/* Get theme variables from theme.json css variables for use in Tailwind. */
+@theme inline {
+    --color-*: initial;
+    --font-*: initial;
+    --text-*: initial;
+    --spacing-*: initial;
+
+    /* Colors */
+    --color-brand: var(--wp--preset--color--brand);
+    --color-white: var(--wp--preset--color--white);
+    --color-black: var(--wp--preset--color--black);
+    --color-violet: var(--wp--preset--color--violet);
+    --color-light-gray: var(--wp--preset--color--light-gray);
+    --color-dark-gray: var(--wp--preset--color--dark-gray);
+
+    /* Font families */
+    --font-display: var(--wp--preset--font-family--display);
+    --font-body: var(--wp--preset--font-family--body);
+    --font-accent: var(--wp--preset--font-family--accent);
+
+    /* Font sizes */
+    --text-hero: var(--wp--preset--font-size--hero);
+    --text-heading-lg: var(--wp--preset--font-size--heading-lg);
+    --text-heading-md: var(--wp--preset--font-size--heading-md);
+    --text-heading-sm: var(--wp--preset--font-size--heading-sm);
+    --text-body: var(--wp--preset--font-size--body);
+    --text-lead: var(--wp--preset--font-size--lead);
+    --text-small: var(--wp--preset--font-size--small);
+    --text-button: var(--wp--preset--font-size--medium);
+    --text-tag: var(--wp--preset--font-size--tiny);
+
+    /* Spacing (theme.json settings.spacing.spacingSizes) */
+    --spacing-xs: var(--wp--preset--spacing--xs);
+    --spacing-sm: var(--wp--preset--spacing--sm);
+    --spacing-md: var(--wp--preset--spacing--md);
+    --spacing-lg: var(--wp--preset--spacing--lg);
+    --spacing-xl: var(--wp--preset--spacing--xl);
+    --spacing-xxl: var(--wp--preset--spacing--xxl);
+}

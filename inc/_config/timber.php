@@ -12,6 +12,8 @@ Timber\Timber::init();
 Timber::$dirname = [
     [
         "templates",
+        "templates/pages",
+        "templates/singles"
     ],
 ];
 
@@ -39,12 +41,25 @@ add_filter('timber/context', function ($context) {
     $context['menus'] = $menus;
 
     // 2: Options pages
-    $context['footer_options'] = get_fields('footer_options_' . $language);
+    // $context['footer_options'] = get_fields('footer_options_' . $language);
 
     // 3: PLL Languages
     if (function_exists('pll_the_languages')) {
         $context['languages'] = pll_the_languages(['raw' => 1]);
+        $context['home_url'] = pll_home_url($language);
+        $context['lang'] = $language;
     }
 
     return $context;
+});
+
+/**
+ * Twig filters and functions.
+ */
+add_filter('timber/twig', function ($twig) {
+    $twig->addFunction(new \Twig\TwigFunction('pll__', function($s) {
+        return function_exists('pll__') ? pll__($s) : $s;
+    }));
+
+    return $twig;
 });

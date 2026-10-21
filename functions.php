@@ -29,6 +29,7 @@ require_once "inc/_config/register-assets.php";
 require_once "inc/_config/register-menus.php";
 require_once "inc/_config/setup-search.php";
 require_once "inc/_config/wp-cleanup.php";
+require_once "inc/_config/register-pll-strings.php";
 
 /**
  * Classes
@@ -41,3 +42,4 @@ require_once "inc/class/class-disclosure-nav-menu.php";
 require_once "inc/helpers/override-core-styles.php";
 require_once "inc/helpers/theme-hooks.php";
 require_once "inc/helpers/timber-helpers.php";
+require_once "inc/helpers/cache-headers.php";

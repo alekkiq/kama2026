@@ -1,0 +1,35 @@
+{#
+    Entrypoint template file.
+    Should be kept as clean as possible, including only the core of the layout.
+#}
+
+{{ fn("ka_cache_headers") }}
+<!DOCTYPE html>
+
+<html class="no-js" {{ fn("language_attributes") }}>
+
+    {# Meta head #}
+    {% include "components/core/head.twig" %}
+
+    <body class="{{ body_class }} relative">
+        {{ fn("wp_body_open") }}
+
+        <div class="side-container">
+            <div id="site-header" class="header-container container w-full">
+                {% include "components/core/header.twig" %}
+            </div>
+
+            <div id="site-content" class="content-wrapper alignfull">
+                {% block content %}
+                    {# Site contents appears here from templates in pages/ & singles/ #}
+                {% endblock %}
+            </div>
+
+            <div id="site-footer" class="footer-container alignfull">
+                {% include "components/core/footer.twig" %}
+            </div>
+        </div>
+
+        {{ fn("wp_footer") }}
+    </body>
+</html>

@@ -13,3 +13,10 @@
  * @package KaMA_Theme
  * @since 1.0.0
  */
+
+$context = Timber::context();
+$context["post"] = Timber::get_post();
+
+Timber::render([
+    "pages/index.twig",
+], $context);

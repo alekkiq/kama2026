@@ -19,7 +19,7 @@ add_action("init", function() {
         ],
         "menu_icon"           => "dashicons-heart",
         "menu_position"       => 10,
-        "supports"            => ["title", "thumbnail", "page-attributes"],
+        "supports"            => ["title"],
         "has_archive"         => false,
         "publicly_queryable"  => false,
         "exclude_from_search" => true,
@@ -27,11 +27,20 @@ add_action("init", function() {
     ]);
 
     register_taxonomy("sponsor_type", "sponsor", [
-        "labels"            => ["name" => "Tyypit", "singular_name" => "Tyyppi"],
+        "labels"            => ["name" => "Yhteistyötyypit", "singular_name" => "Yhteistyötyyppi"],
         "public"            => false,
         "show_ui"           => true,
         "show_in_rest"      => true,
         "show_admin_column" => true,
         "hierarchical"      => true,
+        "meta_box_cb"       => false,
+        "show_in_quick_edit" => false,
     ]);
 });
+
+add_filter("enter_title_here", function ($text, $post) {
+    if ($post->post_type === "sponsor") {
+        return "Yhteistyökumppani";
+    }
+    return $text;
+}, 10, 2);

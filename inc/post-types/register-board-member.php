@@ -14,10 +14,14 @@ add_action("init", function() {
             "not_found_in_trash" => "Roskakorissa ei ole jäseniä",
             "all_items"          => "Kaikki hallituksen jäsenet",
             "title"             => "Jäsenen nimi",
+            "featured_image"     => "Kuva",
+            "set_featured_image" => "Aseta kuva",
+            "remove_featured_image" => "Poista kuva",
+            "use_featured_image" => "Käytä kuvana",
         ],
         "menu_icon"           => "dashicons-groups",
-        "menu_position"       => 5,
-        "supports"            => ["title"],
+        "menu_position"       => 7,
+        "supports"            => ["title", "thumbnail"],
         "public"              => false,
         "show_ui"             => true,
         "publicly_queryable"  => false,
@@ -41,14 +45,28 @@ add_action("init", function() {
         "show_admin_column" => true,
         "hierarchical"      => true,
         "show_in_rest"      => false,
-        "meta_box_cb"       => false,
-        "show_in_quick_edit" => false,
     ]);
 });
 
+add_action("add_meta_boxes_board_member", function () {
+    // Featured image
+    remove_meta_box("postimagediv", "board_member", "side");
+    add_meta_box(
+        "postimagediv", "Kuva", "post_thumbnail_meta_box",
+        "board_member", "normal", "high"
+    );
+
+    // Role (hierarchical taxonomy, so the checkbox box callback)
+    remove_meta_box("board_rolediv", "board_member", "side");
+    add_meta_box(
+        "board_rolediv", "Rooli", "post_categories_meta_box",
+        "board_member", "normal", "high", ["taxonomy" => "board_role"]
+    );
+}, 20);
+
 add_filter("enter_title_here", function ($text, $post) {
     if ($post->post_type === "board_member") {
-        return "Hallituksen jäsen";   // or "Etunimi Sukunimi"
+        return "Hallituslaisen koko nimi";
     }
     return $text;
 }, 10, 2);

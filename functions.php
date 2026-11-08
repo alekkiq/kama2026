@@ -37,9 +37,21 @@ require_once "inc/_config/register-pll-strings.php";
 require_once "inc/class/class-disclosure-nav-menu.php";
 
 /**
+ * Custom post-types and taxonomies
+ */
+require_once "inc/post-types/cpt-registry.php";
+foreach (glob(__DIR__ . "/inc/post-types/register-*.php") as $file) require_once $file;
+
+/**
+ * Options pages
+ */
+require_once "inc/options/framework.php";
+require_once "inc/options/register-options-pages.php";
+/**
  * Helper functionality
  */
 require_once "inc/helpers/override-core-styles.php";
 require_once "inc/helpers/theme-hooks.php";
 require_once "inc/helpers/timber-helpers.php";
 require_once "inc/helpers/cache-headers.php";
+require_once "inc/helpers/misc-helpers.php";

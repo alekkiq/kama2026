@@ -7,12 +7,16 @@
  * @since 1.0.0
  */
 
-add_action('timber/twig', function ($twig) {
+add_filter('timber/twig', function ($twig) {
     // Add esc_x translator for translations
     $twig->addFunction(new \Twig\TwigFunction('esc_x', 'esc_x'));
 
     // Add polylang translator for pll string translations
     $twig->addFunction(new \Twig\TwigFunction('pll', 'translate_polylang_string'));
+
+    // Options pages (see inc/options/)
+    $twig->addFunction( new \Twig\TwigFunction( 'option', 'ka_get_option' ) );
+    $twig->addFunction( new \Twig\TwigFunction( 'office_hours', 'ka_office_hours' ) );
 
     return $twig;
 });

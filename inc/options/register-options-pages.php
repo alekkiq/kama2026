@@ -1,0 +1,132 @@
+<?php
+
+/**
+ * Registration of options pages
+ *
+ * @package KaMA_Theme
+ * @since 3.5.0
+ */
+
+defined("ABSPATH") || exit;
+
+/* Top-level "Association info", which is also the Billing page */
+ka_register_options_page([
+    'page_title'    => 'Laskutustiedot',
+    'menu_title'    => 'Yhdistyksen yleiset tiedot',
+    'submenu_title' => 'Laskutustiedot',
+    'menu_slug'     => 'association-info',
+    'capability'    => 'edit_posts',
+    'icon_url'      => 'dashicons-admin-settings',
+    'position'      => 59,
+    'sections'      => [
+        [
+            'title'  => 'Laskutustiedot',
+            'fields' => [
+                [ 'name' => 'association_name',  'label' => 'Yhdistyksen nimi' ],
+                [ 'name' => 'vat_number',        'label' => 'Y-tunnus' ],
+                [ 'name' => 'invoicing_address', 'label' => 'Verkkolaskuosoite' ],
+                [ 'name' => 'broker_name',       'label' => 'Välittäjä (nimi)' ],
+                [ 'name' => 'broker_number',     'label' => 'Välittäjätunnus' ],
+            ],
+        ],
+    ],
+]);
+
+/* Subpage: contact info */
+ka_register_options_page([
+    'page_title'  => 'Yhteystiedot',
+    'menu_slug'   => 'association-contact',
+    'parent_slug' => 'association-info',
+    'sections'    => [
+        [
+            'title'  => 'Yhteystiedot',
+            'fields' => [
+                [ 'name' => 'email',    'label' => 'Sähköpostiosoite', 'type' => 'email' ],
+                [ 'name' => 'campus',   'label' => 'Kampus & sijainti kampuksella', 'placeholder' => 'esim. Metropolia Karamalmin kampus, 5. kerros, KMD567' ],
+                [ 'name' => 'street',   'label' => 'Katuosoite' ],
+                [ 'name' => 'postcode', 'label' => 'Postinumero' ],
+                [ 'name' => 'city',     'label' => 'Kaupunki' ],
+            ],
+        ],
+    ],
+]);
+
+/* Subpage: office hours */
+ka_register_options_page([
+    'page_title'  => 'Toimiston aukioloajat',
+    'menu_slug'   => 'association-office-hours',
+    'parent_slug' => 'association-info',
+    'sections'    => [
+        [
+            'title'  => 'Toimiston aukioloajat',
+            'fields' => [
+                [ 'name' => 'office_season_en', 'label' => 'Lukukausi (EN)', 'placeholder' => 'Autumn 2026' ],
+                [ 'name' => 'office_season_fi', 'label' => 'Lukukausi (FI)', 'placeholder' => 'Syksy 2026' ],
+                [ 'name' => 'office_time',      'label' => 'Aikaväli',       'placeholder' => '11.00–13.00' ],
+                [
+                    'name'         => 'office_dates',
+                    'label'        => 'Päivämäärät',
+                    'type'         => 'textarea',
+                    'rows'         => 10,
+                    'instructions' => 'One date per line, format <code>YYYY-MM-DD</code>. Invalid lines are dropped, dates are sorted automatically, and past dates are hidden on the site.',
+                    'placeholder'  => "2026-09-09\n2026-09-24",
+                    'sanitize_callback' => function ($value) {
+                        $dates = [];
+                        foreach (preg_split('/\R/', (string) $value) as $line) {
+                            $line = trim($line);
+                            $d    = DateTime::createFromFormat('!Y-m-d', $line);
+                            if ($d && $d->format('Y-m-d') === $line) {
+                                $dates[] = $line;
+                            }
+                        }
+                        $dates = array_unique($dates);
+                        sort($dates);
+                        return implode("\n", $dates);
+                    },
+                ],
+            ],
+        ],
+    ],
+]);
+
+ka_register_options_page([
+    'page_title' => 'Ilmoitusbanneri',
+    'menu_title' => 'Ilmoitusbanneri',
+    'menu_slug'  => 'site-banner',
+    'capability' => 'edit_posts',
+    'icon_url'   => 'dashicons-megaphone',
+    'position'   => 60, // directly below Association info (59)
+    'sections'   => [
+        [
+            'title'  => 'Viesti',
+            'fields' => [
+                [
+                    'name'           => 'banner_enabled',
+                    'label'          => 'Näytä banneri',
+                    'type'           => 'checkbox',
+                    'checkbox_label' => 'Banneri näkyy sivuston ylälaidassa päävalikon yläpuolella',
+                ],
+                [ 'name' => 'banner_text_fi', 'label' => 'Teksti (FI)' ],
+                [ 'name' => 'banner_text_en', 'label' => 'Text (EN)' ],
+            ],
+        ],
+        [
+            'title'  => 'Linkki',
+            'fields' => [
+                [
+                    'name'         => 'banner_url',
+                    'label'        => 'Linkin osoite',
+                    'type'         => 'url',
+                    'instructions' => 'Valinnainen. Jos tyhjä, banneri ei ole linkki. <br>Voisi olla esim. linkki Appresso-sivulle, hallitushakulomakkeelle jne.',
+                ],
+            ],
+        ],
+        [
+            'title'  => 'Ajastus',
+            'fields' => [
+                [ 'name' => 'banner_start', 'label' => 'Näytä alkaen', 'type' => 'date', 'instructions' => 'Valinnainen.' ],
+                [ 'name' => 'banner_end',   'label' => 'Näytä asti',   'type' => 'date', 'instructions' => 'Valinnainen. Banneri piilotetaan tämän päivän jälkeen.' ],
+            ],
+        ],
+    ],
+]);

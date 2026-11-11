@@ -1,0 +1,33 @@
+.screen-reader-text {
+  clip: rect(1px,1px,1px,1px);
+  @apply h-px;
+  @apply overflow-hidden;
+  @apply absolute;
+  @apply w-px;
+
+  &:focus {
+    clip: auto;
+    clip-path: none;
+    @apply block;
+    @apply h-auto;
+    @apply w-auto;
+    @apply top-0.5;
+    @apply right-0.5;
+  }
+}
+
+.skip-link {
+  @apply -left-96;
+
+  &:focus {
+    @apply left-0.5;
+    @apply right-auto;
+  }
+}
+
+* {
+  @media ( prefers-reduced-motion: reduce ) {
+    animation-duration: 0s;
+    transition-duration: 0s;
+  }
+}

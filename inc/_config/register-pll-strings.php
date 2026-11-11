@@ -9,14 +9,40 @@
  * @since 1.0.0
  */
 
+function ka_strings(): array {
+    return [
+        // key                        => [ source text, group ]
+        'footer_contact_heading'      => [ 'Yhteystiedot', 'Footer' ],
+        'footer_hours_heading'        => [ 'Toimiston aukioloajat', 'Footer' ],
+        'footer_hours_tba'            => [ 'Tulevat toimiston aukioloajat ilmoitetaan myöhemmin', 'Footer' ],
+        'footer_billing_heading'      => [ 'Laskutustiedot', 'Footer' ],
+        'footer_billing_vat'          => [ 'Y-tunnus', 'Footer' ],
+        'footer_billing_address'      => [ 'Verkkolaskuosoite', 'Footer' ],
+        'footer_billing_broker_name'  => [ 'Välittäjä', 'Footer' ],
+        'footer_billing_broker_number'=> [ 'Välittäjätunnus', 'Footer' ],
+        'footer_copyright'            => [ 'Copyright', 'Footer' ],
+        'footer_credits'              => [ 'Tiedot', 'Footer' ]
+    ];
+}
+
 add_action('init', function () {
     if (!function_exists('pll_register_string')) return;
 
-    $strings = [
-        // Add new strings as needed..
-    ];
-
-    foreach ($strings as $string) {
-        pll_register_string('kama', $string);
+    foreach (ka_strings() as $key => [$value, $group]) {
+        pll_register_string($key, $value, $group );
     }
 });
+
+function ka_lang(): string {
+    $lang = function_exists("pll_current_language") ? pll_current_language() : false;
+    return $lang ?: (function_exists("pll_default_language") ? pll_default_language() : "fi");
+}
+
+function ka_languages(): array {
+    if (!function_exists('pll_the_languages')) return [];
+    return array_values(pll_the_languages(['raw' => 1]) ?: []);
+}
+function ka_pll(string $key): string {
+    $source = ka_strings()[ $key ][0] ?? $key;   // unknown key: show the key itself
+    return function_exists( 'pll__' ) ? pll__( $source ) : $source;
+}

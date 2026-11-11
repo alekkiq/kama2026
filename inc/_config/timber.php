@@ -25,13 +25,14 @@ Timber::$dirname = [
  * @param array $context Global context variables.
  */
 add_filter('timber/context', function ($context) {
-    if (function_exists('pll_current_language')) {
-        $language = pll_current_language();
-    } else {
-        $language = 'en';
-    }
+    $context['is_singular'] = is_singular();
+    $context['is_page'] = is_page();
+    $context['is_home'] = is_home();
+    $context['is_archive'] = is_archive();
+    $context['is_front_page'] = is_front_page();
+    $context['is_post'] = is_singular(['post', 'announcement', 'event']);
 
-    // 1: Menus
+    // menus
     $menus = [];
     foreach (array_keys(get_registered_nav_menus()) as $location) {
         if (has_nav_menu($location)) {
@@ -40,12 +41,10 @@ add_filter('timber/context', function ($context) {
     }
     $context['menus'] = $menus;
 
-    // 2: Options pages
-    // $context['footer_options'] = get_fields('footer_options_' . $language);
-
-    // 3: PLL Languages
+    // languages from polylang
+    $language = ka_lang();
     if (function_exists('pll_the_languages')) {
-        $context['languages'] = pll_the_languages(['raw' => 1]);
+        // $context['languages'] = ka_languages();
         $context['home_url'] = pll_home_url($language);
         $context['lang'] = $language;
     }
@@ -57,9 +56,19 @@ add_filter('timber/context', function ($context) {
  * Twig filters and functions.
  */
 add_filter('timber/twig', function ($twig) {
-    $twig->addFunction(new \Twig\TwigFunction('pll__', function($s) {
-        return function_exists('pll__') ? pll__($s) : $s;
-    }));
+    // Add esc_x translator for translations
+    $twig->addFunction(new \Twig\TwigFunction('esc_x', 'esc_x'));
+
+    // Add polylang translator for pll string translations
+    $twig->addFunction(new \Twig\TwigFunction('pll', 'ka_pll'));
+
+    $twig->addFunction(new \Twig\TwigFunction('languages', 'ka_languages'));
+
+    // Options pages (see inc/options/)
+    $twig->addFunction( new \Twig\TwigFunction( 'option', 'ka_get_option' ) );
+    $twig->addFunction( new \Twig\TwigFunction( 'option_l', 'ka_get_option_l'));
+    $twig->addFunction( new \Twig\TwigFunction( 'office_hours', 'ka_office_hours' ) );
+    $twig->addFunction( new \Twig\TwigFunction( 'alert_banner', 'ka_banner'));
 
     return $twig;
 });

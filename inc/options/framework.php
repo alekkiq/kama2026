@@ -123,7 +123,8 @@ function ka_options_handle_save(array $page): void {
             $raw = $input[$field["name"]] ?? "";
             update_option(
                 KAMA_OPTIONS_PREFIX . $field["name"],
-                ka_options_sanitize_field($field, $raw)
+                ka_options_sanitize_field($field, $raw),
+                false
             );
         }
     }
@@ -153,12 +154,12 @@ function ka_options_render_field(array $field): void {
     } elseif ($type === "textarea") {
         printf(
             '<textarea %s rows="%d" class="large-text">%s</textarea>',
-            $attrs, (int) ( $field['rows'] ?? 6 ), esc_textarea( $value )
+            $attrs, (int)($field['rows'] ?? 6), esc_textarea($value)
         );
     } else {
         printf(
             '<input type="%s" %s value="%s" class="large-text">',
-            esc_attr( in_array( $type, [ "email", "url", "number" ], true ) ? $type : "text" ),
+            esc_attr( in_array( $type, [ "email", "url", "number", "date" ], true ) ? $type : "text" ),
             $attrs, esc_attr( $value )
         );
     }
@@ -174,7 +175,7 @@ function ka_options_render_page(array $page): void {
         <h1><?php echo esc_html( $page['page_title'] ); ?></h1>
 
         <?php if ( isset( $_GET['updated'] ) ) : ?>
-            <div class="notice notice-success is-dismissible"><p>Options Updated.</p></div>
+            <div class="notice notice-success is-dismissible"><p>Asetukset päivitetty.</p></div>
         <?php endif; ?>
 
         <form method="post" action="">
@@ -185,9 +186,9 @@ function ka_options_render_page(array $page): void {
 
                     <div id="postbox-container-1" class="postbox-container">
                         <div class="postbox">
-                            <div class="postbox-header"><h2 class="hndle">Save</h2></div>
+                            <div class="postbox-header"><h2 class="hndle">Tallenna</h2></div>
                             <div class="inside">
-                                <?php submit_button( 'Update', 'primary large', 'submit', false ); ?>
+                                <?php submit_button( 'Päivitä', 'primary large', 'submit', false ); ?>
                             </div>
                         </div>
                     </div>

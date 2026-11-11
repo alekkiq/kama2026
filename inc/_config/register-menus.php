@@ -28,7 +28,7 @@ add_action(
 /**
  * Add multilingual menus to Timber context respectively.
  */
-add_action( 'after_setup_theme', function() {
+/*add_action( 'after_setup_theme', function() {
     if ( ! function_exists( 'pll_current_language' ) || ! function_exists( 'pll_get_term' ) ) {
         return;
     }
@@ -55,7 +55,7 @@ add_action( 'after_setup_theme', function() {
 
         return $context;
     } );
-} );
+} );*/
 
 /**
  * Add custom classes to all <a> elements in wp_nav_menu() menus.

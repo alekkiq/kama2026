@@ -26,7 +26,7 @@ add_action("init", function() {
     // Event types, as taxonomy
     register_taxonomy("event_type", "event", [
         "labels" => [
-            "name"          => "Tapahtumatyyppi",
+            "name"          => "Tapahtumatyypit",
             "singular_name" => "Tapahtumatyyppi",
             "add_new_item"  => "Lisää uusi tapahtumatyyppi",
             "edit_item"     => "Muokkaa tapahtumatyyppiä",
@@ -37,8 +37,6 @@ add_action("init", function() {
         "show_admin_column" => true,
         "hierarchical"      => true,
         "show_in_rest"      => false,
-        "meta_box_cb"       => false,
-        "show_in_quick_edit" => false,
     ]);
 });
 

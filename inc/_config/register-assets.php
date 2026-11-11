@@ -85,7 +85,7 @@ function ka_primary_enqueue() {
  * Enqueue scripts and styles.
  */
 function ka_default_enqueue() {
-    $styles = ka_asset_url('assets/css/main.css');
+    $styles = ka_asset_url('assets/css/main.scss');
 
     // Main style.
     wp_enqueue_style( // phpcs:ignore
@@ -104,15 +104,16 @@ function ka_default_enqueue() {
     }
 
     // Navigation JS, run in footer.
-    if ( has_nav_menu( 'primary_menu' ) ) {
-        wp_enqueue_script( // phpcs:ignore
-            'ka-navigation',
-            ka_asset_url( 'assets/js/disclosureMenu.js' ),
-            array(),
-            '',
-            true
-        );
-    }
+    // update: included in main.js
+    // if ( has_nav_menu( 'primary_menu' ) ) {
+    //     wp_enqueue_script( // phpcs:ignore
+    //         'ka-navigation',
+    //         ka_asset_url( 'assets/js/disclosure-menu.js' ),
+    //         array(),
+    //         '',
+    //         true
+    //     );
+    // }
 
     // Main js, run in footer.
     wp_enqueue_script( // phpcs:ignore

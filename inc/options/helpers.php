@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * Helpers related to options page functionality
+ *
+ * @package KaMA_Theme
+ * @since 1.0.0
+ */
+
+/**
+ * Reads "{name}_{lang}", falling back to the default language, then to $default.
+ * ka_get_option_l("office_season") reads office_season_fi or office_season_en.
+ */
+function ka_get_option_l(string $name, $default = "") {
+    $default_lang = function_exists("pll_default_language") ? pll_default_language() : "fi";
+
+    foreach (array_unique([ka_lang(), $default_lang]) as $lang) {
+        $value = ka_get_option("{$name}_{$lang}");
+        if ("" !== $value) {
+            return $value;
+        }
+    }
+    return $default;
+}
+
+/**
+ * Office hours for the current language.
+ * Returns ["season" => string, "time" => string, "dates" => string[]].
+ * "dates" is empty once every date has passed.
+ */
+function ka_office_hours(int $limit = 0): array {
+    $is_fi = ka_lang() === "fi";
+    $days  = $is_fi
+        ? ["ma", "ti", "ke", "to", "pe", "la", "su"]
+        : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    $fmt   = $is_fi ? "j.n." : "j M";
+    $today = wp_date("Y-m-d");
+    $dates = [];
+
+    foreach (preg_split('/\R/', (string) ka_get_option("office_dates")) as $line) {
+        $d = date_create(trim($line));
+        if (!$d || $d->format("Y-m-d") < $today) {
+            continue;
+        }
+        $dates[] = $days[(int) $d->format("N") - 1] . " " . $d->format($fmt);
+    }
+
+    if ($limit > 0) {
+        $dates = array_slice($dates, 0, $limit);
+    }
+
+    return [
+        "season" => ka_get_option_l("office_season"),
+        "time"   => ka_get_option("office_time"),
+        "dates"  => $dates,
+    ];
+}
+
+/**
+ * Returns the banner text and URL if the banner is enabled and within the date range.
+ */
+function ka_banner(): array {
+    if (!ka_get_option("banner_enabled")) return [];
+
+    $today = wp_date("Y-m-d");
+    $start = ka_get_option("banner_start");
+    $end = ka_get_option("banner_end");
+
+    if (($start && $today < $start) || ($end && $today > $end)) return [];
+
+    $is_fi = function_exists("pll_current_language") && pll_current_language() === "fi";
+
+    $text = ka_get_option($is_fi ? "banner_text_fi" : "banner_text_en")
+        ?: ka_get_option("banner_text_en");
+
+    $link_text = ka_get_option($is_fi ? "banner_link_text_fi" : "banner_link_text_en")
+        ?: ka_get_option("banner_link_text_en");
+
+    if (!$text) return [];
+
+    return [
+        "text" => $text,
+        "link_text" => $link_text,
+        "url" => ka_get_option("banner_url")
+    ];
+}

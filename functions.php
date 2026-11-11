@@ -47,11 +47,11 @@ foreach (glob(__DIR__ . "/inc/post-types/register-*.php") as $file) require_once
  */
 require_once "inc/options/framework.php";
 require_once "inc/options/register-options-pages.php";
+require_once "inc/options/helpers.php";
+
 /**
  * Helper functionality
  */
 require_once "inc/helpers/override-core-styles.php";
 require_once "inc/helpers/theme-hooks.php";
-require_once "inc/helpers/timber-helpers.php";
 require_once "inc/helpers/cache-headers.php";
-require_once "inc/helpers/misc-helpers.php";

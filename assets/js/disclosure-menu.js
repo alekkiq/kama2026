@@ -1,245 +1,487 @@
 /*
-*   This content is licensed according to the W3C Software License at
-*   https://www.w3.org/Consortium/Legal/2015/copyright-software-and-document
-*
-*   Supplemental JS for the disclosure menu keyboard behavior
-*/
+ * Disclosure menu: dropdowns, full-screen mobile menu and keyboard behaviour.
+ *
+ * Based on the W3C disclosure navigation example, licensed under the W3C Software License:
+ * https://www.w3.org/Consortium/Legal/2015/copyright-software-and-document
+ *
+ * Expected markup:
+ *   .disclosure-menu                  root element (header), contains everything below
+ *   .mobile-menu-toggle               burger button
+ *   #mobile-menu                      nav that is the overlay on mobile and the bar on desktop
+ *   .disclosure-menu-toggle           dropdown button, followed by a sibling <ul>
+ *   .toggle-level--1                  (extra class) opening it closes the other top-level dropdowns on desktop
+ */
 
-var mobileBreak = 992; // Change this value to match your mobile menu breakpoint.
+/** Viewport width (px) at which the mobile menu turns into the desktop bar. Match the `menu:` breakpoint. */
+const mobileBreak = 992;
 
-var DisclosureNav = function (domNode) {
-    this.container = document;
-    this.rootNode = domNode;
-    this.triggerNodes = [];
-    this.controlledNodes = [];
-    this.openIndex = null;
-    this.useArrowKeys = true;
+/** Delay (ms) before a hover-opened dropdown closes after the pointer leaves it. */
+const hoverDelay = 300;
+
+const SELECTORS = {
+    root:         '.disclosure-menu',
+    dropdownBtn:  '.disclosure-menu-toggle',
+    mobileBtn:    '.mobile-menu-toggle',
+    mobileMenu:   '#mobile-menu',
+};
+
+const CLASSES = {
+    hidden:       '!hidden',
+    show:         'show',
+    firstLevel:   'toggle-level--1',
+    scrollLocked: 'overflow-hidden',
 };
 
 /* Initialize Disclosure Menus */
-window.addEventListener('load', function (event) {
-    var menus = document.querySelectorAll('.disclosure-menu');
-    var disclosureMenus = [];
+window.addEventListener('load', function () {
+    const menus = document.querySelectorAll(SELECTORS.root);
 
-    for (var i = 0; i < menus.length; i++) {
-        disclosureMenus[i] = new DisclosureNav(menus[i]);
-        disclosureMenus[i].init();
+    for (let i = 0; i < menus.length; i++) {
+        new DisclosureNav(menus[i]).init();
     }
 }, false);
 
-DisclosureNav.prototype.init = function () {
-    // Dropdown menu toggles.
-    var buttons = this.rootNode.querySelectorAll('.disclosure-menu-toggle');
+class DisclosureNav {
 
-    for (var i = 0; i < buttons.length; i++) {
-        var button = buttons[i];
-        var menu = button.parentNode.querySelector('ul');
+    /**
+     * @param {HTMLElement} domNode Root element of the menu (.disclosure-menu).
+     */
+    constructor(domNode) {
+        this.container = document;
+        this.rootNode = domNode;
 
-        if (menu) {
+        /** @type {HTMLElement[]} Buttons that open a menu, index-matched with controlledNodes. */
+        this.triggerNodes = [];
+        /** @type {HTMLElement[]} Menus controlled by the buttons above. */
+        this.controlledNodes = [];
+
+        /** @type {?number} Index of the currently open menu, or null. */
+        this.openIndex = null;
+        this.useArrowKeys = true;
+
+        /** @type {?number} Pending hover-close timer id. */
+        this.hoverTimer = null;
+        /** @type {?{item: HTMLElement, button: HTMLElement, menu: HTMLElement}} Dropdown currently opened by hover. */
+        this.hoverItem = null;
+    }
+
+    /* ---------------------------------------------------------------------
+     * Setup
+     * ------------------------------------------------------------------ */
+
+    /**
+     * Registers all buttons, menus and listeners.
+     */
+    init() {
+        this.initDropdowns();
+        this.initMobileMenu();
+        this.initGlobalListeners();
+    }
+
+    /**
+     * Registers every dropdown button with its sibling <ul>, resets it to closed
+     * and attaches click, keyboard and hover handling.
+     */
+    initDropdowns() {
+        const buttons = this.rootNode.querySelectorAll(SELECTORS.dropdownBtn);
+
+        for (let i = 0; i < buttons.length; i++) {
+            const button = buttons[i];
+            const menu = button.parentNode.querySelector('ul');
+
+            if (menu) {
+                // Save ref to button and controlled menu.
+                this.triggerNodes.push(button);
+                this.controlledNodes.push(menu);
+
+                // Reset menus.
+                button.setAttribute('aria-expanded', 'false');
+                this.toggleMenu(menu, false);
+
+                // Attach event listeners.
+                menu.addEventListener('keydown', this.handleMenuKeyDown.bind(this));
+                button.addEventListener('click', this.handleButtonClick.bind(this));
+                button.addEventListener('keydown', this.handleButtonKeyDown.bind(this));
+                this.initHover(button, menu);
+            }
+        }
+    }
+
+    /**
+     * Registers the burger button and the mobile menu.
+     */
+    initMobileMenu() {
+        const mobileButton = this.container.querySelector(SELECTORS.mobileBtn);
+        const mobileMenu = this.container.querySelector(SELECTORS.mobileMenu);
+
+        if (mobileMenu && mobileButton) {
             // Save ref to button and controlled menu.
-            this.triggerNodes.push(button);
-            this.controlledNodes.push(menu);
-
-            // Reset menus.
-            button.setAttribute('aria-expanded', 'false');
-            this.toggleMenu(menu, false);
+            this.triggerNodes.push(mobileButton);
+            this.controlledNodes.push(mobileMenu);
 
             // Attach event listeners.
-            menu.addEventListener('keydown', this.handleMenuKeyDown.bind(this));
-            button.addEventListener('click', this.handleButtonClick.bind(this));
-            button.addEventListener('keydown', this.handleButtonKeyDown.bind(this));
+            mobileMenu.addEventListener('keydown', this.handleMenuKeyDown.bind(this));
+            mobileButton.addEventListener('click', this.handleButtonClick.bind(this));
+            mobileButton.addEventListener('keydown', this.handleButtonKeyDown.bind(this));
         }
     }
 
-    // Mobile menu toggle.
-    var mobileButton = this.container.querySelector('.mobile-menu-toggle');
-    var mobileMenu = this.container.querySelector('#mobile-menu');
+    /**
+     * Registers listeners that are not tied to a single button or menu.
+     */
+    initGlobalListeners() {
+        this.rootNode.addEventListener('focusout', this.handleBlur.bind(this));
+        this.container.addEventListener('keydown', this.handleKeyDown.bind(this));
+        this.rootNode.addEventListener('focusin', this.handleFocusIn.bind(this));
 
-    if (mobileMenu) {
-        // Save ref to button and controlled menu.
-        this.triggerNodes.push(mobileButton);
-        this.controlledNodes.push(mobileMenu);
+        // Rotating a tablet past the breakpoint must not leave the scroll locked.
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= mobileBreak) {
+                this.closeAllMenus(true);
+            }
+        }.bind(this));
 
-        // Attach event listeners.
-        mobileMenu.addEventListener('keydown', this.handleMenuKeyDown.bind(this));
-        mobileButton.addEventListener('click', this.handleButtonClick.bind(this));
-        mobileButton.addEventListener('keydown', this.handleButtonKeyDown.bind(this));
+        // Close open menus on a click outside the header.
+        document.addEventListener('click', function (event) {
+            if (this.openIndex !== null && !this.rootNode.contains(event.target)) {
+                this.closeAllMenus();
+            }
+        }.bind(this));
     }
 
-    // Global listeners.
-    this.rootNode.addEventListener('focusout', this.handleBlur.bind(this));
-    this.container.addEventListener('keydown', this.handleKeyDown.bind(this));
+    /* ---------------------------------------------------------------------
+     * Opening and closing
+     * ------------------------------------------------------------------ */
 
-};
-
-DisclosureNav.prototype.toggleMenu = function (domNode, show) {
-    if (domNode) {
-        if ( show ) {
-            domNode.classList.remove('!hidden');
-            if (  'mobile-menu' === domNode.id ) {
-                this.lockScroll();
+    /**
+     * Shows or hides a menu. The mobile menu also locks or unlocks page scroll,
+     * dropdowns get or lose the `show` class.
+     *
+     * @param {HTMLElement} domNode Menu to toggle.
+     * @param {boolean} show True to show, false to hide.
+     */
+    toggleMenu(domNode, show) {
+        if (domNode) {
+            if (show) {
+                domNode.classList.remove(CLASSES.hidden);
+                if ('mobile-menu' === domNode.id) {
+                    this.lockScroll();
+                } else {
+                    domNode.classList.add(CLASSES.show);
+                }
             } else {
-                domNode.classList.add('show');
-            }
-        } else {
-            domNode.classList.add('!hidden');
-            if (  'mobile-menu' === domNode.id ) {
-                this.unlockScroll()
-            } else {
-                domNode.classList.remove('show');
+                domNode.classList.add(CLASSES.hidden);
+                if ('mobile-menu' === domNode.id) {
+                    this.unlockScroll();
+                } else {
+                    domNode.classList.remove(CLASSES.show);
+                }
             }
         }
     }
-};
 
-DisclosureNav.prototype.toggleExpand = function (index, expanded) {
-    // Handle menu at called index.
-    if (this.triggerNodes[index]) {
-        this.openIndex = expanded ? index : null;
+    /**
+     * Opens or closes the menu at the given index and updates the button's aria-expanded.
+     *
+     * @param {number} index Index in triggerNodes / controlledNodes.
+     * @param {boolean} expanded True to open, false to close.
+     */
+    toggleExpand(index, expanded) {
+        if (this.triggerNodes[index]) {
+            this.openIndex = expanded ? index : null;
 
-        this.triggerNodes[index].setAttribute('aria-expanded', expanded);
-        this.toggleMenu(this.controlledNodes[index], expanded);
-    }
-};
-
-DisclosureNav.prototype.controlFocusByKey = function (keyboardEvent, nodeList, currentIndex) {
-    switch (keyboardEvent.key) {
-        case 'ArrowUp':
-        case 'ArrowLeft':
-            keyboardEvent.preventDefault();
-            if (currentIndex > -1) {
-                var prevIndex = Math.max(0, currentIndex - 1);
-                nodeList[prevIndex].focus();
-            }
-            break;
-        case 'ArrowDown':
-        case 'ArrowRight':
-            keyboardEvent.preventDefault();
-            if (currentIndex > -1) {
-                var nextIndex = Math.min(nodeList.length - 1, currentIndex + 1);
-                nodeList[nextIndex].focus();
-            }
-            break;
-        case 'Home':
-            keyboardEvent.preventDefault();
-            nodeList[0].focus();
-            break;
-        case 'End':
-            keyboardEvent.preventDefault();
-            nodeList[nodeList.length - 1].focus();
-            break;
-    }
-};
-
-/* Close all menus */
-DisclosureNav.prototype.closeAllMenus = function () {
-    var buttons = this.rootNode.querySelectorAll('button[aria-expanded][aria-controls]');
-
-    for (var i = 0; i < buttons.length; i++) {
-        var button = buttons[i];
-        var menu = button.parentNode.querySelector('ul');
-
-        if (menu) {
-            // Save ref to button and controlled menu.
-            this.triggerNodes.push(button);
-            this.controlledNodes.push(menu);
-
-            // Reset menus.
-            button.setAttribute('aria-expanded', 'false');
-            this.toggleMenu(menu, false);
+            this.triggerNodes[index].setAttribute('aria-expanded', expanded);
+            this.toggleMenu(this.controlledNodes[index], expanded);
         }
     }
 
-    // Mobile menu toggle.
-    var mobileButton = this.container.querySelector('.mobile-menu-toggle');
-    var mobileMenu = this.container.querySelector('#mobile-menu');
+    /**
+     * Closes every dropdown but leaves the mobile menu alone.
+     * Also cancels any pending hover timer.
+     */
+    closeDropdowns() {
+        clearTimeout(this.hoverTimer);
+        this.hoverItem = null;
 
-    if (mobileMenu) {
-        // Save ref to button and controlled menu.
-        this.triggerNodes.push(mobileButton);
-        this.controlledNodes.push(mobileMenu);
-
-        // Reset menus.
-        mobileButton.setAttribute('aria-expanded', 'false');
-        this.toggleMenu(mobileMenu, false);
-    }
-};
-
-/* Event Handlers */
-DisclosureNav.prototype.handleBlur = function (event) {
-    var menuContainsFocus = this.rootNode.contains(event.relatedTarget);
-    if (!menuContainsFocus && this.openIndex !== null) {
-        this.toggleExpand(this.openIndex, false);
-    }
-};
-
-DisclosureNav.prototype.handleKeyDown = function (event) {
-    // Close on escape.
-    if (event.key === 'Escape') {
-        this.closeAllMenus();
-    }
-};
-
-
-DisclosureNav.prototype.handleButtonKeyDown = function (event) {
-    var targetButtonIndex = this.triggerNodes.indexOf(document.activeElement);
-
-    // Move focus into the open menu if the current menu is open.
-    if (this.useArrowKeys && this.openIndex === targetButtonIndex && event.key === 'ArrowDown') {
-        event.preventDefault();
-        this.controlledNodes[this.openIndex].querySelector('a').focus();
+        const buttons = this.rootNode.querySelectorAll(SELECTORS.dropdownBtn);
+        for (let i = 0; i < buttons.length; i++) {
+            const menu = buttons[i].parentNode.querySelector('ul');
+            if (menu) {
+                buttons[i].setAttribute('aria-expanded', 'false');
+                this.toggleMenu(menu, false);
+            }
+        }
     }
 
-    // Handle arrow key navigation between top-level buttons, if set.
-    else if (this.useArrowKeys) {
-        this.controlFocusByKey(event, this.triggerNodes, targetButtonIndex);
+    /**
+     * Closes every dropdown and, below the breakpoint (or when forced), the mobile menu.
+     *
+     * @param {boolean} [force] Close the mobile menu even at desktop width (used on resize).
+     */
+    closeAllMenus(force) {
+        this.closeDropdowns();
+
+        // Mobile overlay: only touch it below the breakpoint, unless forced (resize)
+        const mobileButton = this.container.querySelector(SELECTORS.mobileBtn);
+        const mobileMenu = this.container.querySelector(SELECTORS.mobileMenu);
+
+        if (mobileMenu && mobileButton && (force || window.innerWidth < mobileBreak)) {
+            mobileButton.setAttribute('aria-expanded', 'false');
+            this.toggleMenu(mobileMenu, false);
+        }
+
+        this.openIndex = null;
     }
-};
 
-DisclosureNav.prototype.handleButtonClick = function (event) {
-    var button = event.target;
-    var buttonIndex = this.triggerNodes.indexOf(button);
-
-    var buttonExpanded = button.getAttribute('aria-expanded') === 'true';
-    this.closeFirstLevelMenus( this.triggerNodes[buttonIndex] );
-    this.toggleExpand(buttonIndex, !buttonExpanded);
-};
-
-DisclosureNav.prototype.handleMenuKeyDown = function (event) {
-    if (this.openIndex === null) {
-        return;
+    /**
+     * Closes all dropdowns when a first-level (toggle-level--1) button is used,
+     * so only one top-level dropdown is open at a time, on desktop and mobile.
+     *
+     * @param {HTMLElement} element The button that was clicked.
+     */
+    closeFirstLevelMenus(element) {
+        if (element.classList.contains(CLASSES.firstLevel)) {
+            this.closeDropdowns();
+        }
     }
 
-    var menuLinks = Array.prototype.slice.call(this.controlledNodes[this.openIndex].querySelectorAll('a'));
-    var currentIndex = menuLinks.indexOf(document.activeElement);
+    /* ---------------------------------------------------------------------
+     * Click and keyboard handlers
+     * ------------------------------------------------------------------ */
 
-    // Handle arrow key navigation within menu links, if set.
-    if (this.useArrowKeys) {
-        this.controlFocusByKey(event, menuLinks, currentIndex);
+    /**
+     * Toggles the menu belonging to the clicked button.
+     *
+     * @param {MouseEvent} event
+     */
+    handleButtonClick(event) {
+        const button = event.currentTarget;
+        const buttonIndex = this.triggerNodes.indexOf(button);
+
+        const buttonExpanded = button.getAttribute('aria-expanded') === 'true';
+        this.closeFirstLevelMenus(button);
+        this.toggleExpand(buttonIndex, !buttonExpanded);
     }
-};
 
-DisclosureNav.prototype.lockScroll = function () {
-    document.body.classList.add('overflow-hidden');
-}
+    /**
+     * Keyboard handling on buttons: ArrowDown moves into an open menu,
+     * other navigation keys move between the buttons.
+     *
+     * @param {KeyboardEvent} event
+     */
+    handleButtonKeyDown(event) {
+        const targetButtonIndex = this.triggerNodes.indexOf(document.activeElement);
 
-DisclosureNav.prototype.unlockScroll = function () {
-    document.body.classList.remove('overflow-hidden');
-}
+        // Move focus into the open menu if the current menu is open.
+        if (this.useArrowKeys && this.openIndex === targetButtonIndex && event.key === 'ArrowDown') {
+            event.preventDefault();
+            this.controlledNodes[this.openIndex].querySelector('a').focus();
+        }
 
-// Switch on/off arrow key navigation.
-DisclosureNav.prototype.updateKeyControls = function (useArrowKeys) {
-    this.useArrowKeys = useArrowKeys;
-};
+        // Handle arrow key navigation between top-level buttons, if set.
+        else if (this.useArrowKeys) {
+            this.controlFocusByKey(event, this.triggerNodes, targetButtonIndex);
+        }
+    }
 
-// Close other menus if click was for first level.
-DisclosureNav.prototype.closeFirstLevelMenus = function (element) {
-    var screenWidth = window.innerWidth
-        || document.documentElement.clientWidth
-        || document.body.clientWidth;
+    /**
+     * Keyboard handling inside the open menu: arrow keys, Home and End move between its links.
+     * Ignores events that bubble up from a nested menu, so focus doesn't move twice.
+     *
+     * @param {KeyboardEvent} event
+     */
+    handleMenuKeyDown(event) {
+        if (this.openIndex === null) {
+            return;
+        }
+        if (event.currentTarget !== this.controlledNodes[this.openIndex]) {
+            return;
+        }
 
-    // Detect that we have
-    if ( element.classList.contains( 'toggle-level--1' ) && screenWidth >= mobileBreak ) {
-        this.closeAllMenus();
+        const menuLinks = Array.prototype.slice.call(this.controlledNodes[this.openIndex].querySelectorAll('a'));
+        const currentIndex = menuLinks.indexOf(document.activeElement);
+
+        // Handle arrow key navigation within menu links, if set.
+        if (this.useArrowKeys) {
+            this.controlFocusByKey(event, menuLinks, currentIndex);
+        }
+    }
+
+    /**
+     * Closes everything on Escape.
+     *
+     * @param {KeyboardEvent} event
+     */
+    handleKeyDown(event) {
+        if (event.key === 'Escape') {
+            this.closeAllMenus();
+        }
+    }
+
+    /**
+     * Moves focus within a list of nodes based on the pressed key.
+     *
+     * @param {KeyboardEvent} keyboardEvent
+     * @param {HTMLElement[]} nodeList Elements to move between.
+     * @param {number} currentIndex Index of the currently focused element, or -1.
+     */
+    controlFocusByKey(keyboardEvent, nodeList, currentIndex) {
+        switch (keyboardEvent.key) {
+            case 'ArrowUp':
+            case 'ArrowLeft':
+                keyboardEvent.preventDefault();
+                if (currentIndex > -1) {
+                    const prevIndex = Math.max(0, currentIndex - 1);
+                    nodeList[prevIndex].focus();
+                }
+                break;
+            case 'ArrowDown':
+            case 'ArrowRight':
+                keyboardEvent.preventDefault();
+                if (currentIndex > -1) {
+                    const nextIndex = Math.min(nodeList.length - 1, currentIndex + 1);
+                    nodeList[nextIndex].focus();
+                }
+                break;
+            case 'Home':
+                keyboardEvent.preventDefault();
+                nodeList[0].focus();
+                break;
+            case 'End':
+                keyboardEvent.preventDefault();
+                nodeList[nodeList.length - 1].focus();
+                break;
+        }
+    }
+
+    /**
+     * Switches arrow key navigation on or off.
+     *
+     * @param {boolean} useArrowKeys
+     */
+    updateKeyControls(useArrowKeys) {
+        this.useArrowKeys = useArrowKeys;
+    }
+
+    /* ---------------------------------------------------------------------
+     * Focus handlers
+     * ------------------------------------------------------------------ */
+
+    /**
+     * Closes the open menu when focus leaves the whole header.
+     *
+     * @param {FocusEvent} event
+     */
+    handleBlur(event) {
+        const menuContainsFocus = this.rootNode.contains(event.relatedTarget);
+        if (!menuContainsFocus && this.openIndex !== null) {
+            this.toggleExpand(this.openIndex, false);
+        }
+    }
+
+    /**
+     * Desktop only: when focus lands outside an open dropdown's list item, closes that dropdown.
+     * Checks aria-expanded in the DOM, since openIndex tracks only one menu.
+     *
+     * @param {FocusEvent} event
+     */
+    handleFocusIn(event) {
+        // Desktop only: on mobile the menus behave as an accordion
+        if (window.innerWidth < mobileBreak) {
+            return;
+        }
+
+        const open = this.rootNode.querySelectorAll(SELECTORS.dropdownBtn + '[aria-expanded="true"]');
+
+        for (let i = 0; i < open.length; i++) {
+            const item = open[i].parentNode; // the <li> holding the link, button and dropdown
+
+            if (!item.contains(event.target)) {
+                open[i].setAttribute('aria-expanded', 'false');
+                this.toggleMenu(item.querySelector('ul'), false);
+
+                if (this.triggerNodes[this.openIndex] === open[i]) {
+                    this.openIndex = null;
+                }
+            }
+        }
+    }
+
+    /* ---------------------------------------------------------------------
+     * Hover (desktop, devices that can hover)
+     * ------------------------------------------------------------------ */
+
+    /**
+     * Opens a dropdown on mouse enter and closes it hoverDelay ms after mouse leave.
+     * The timer sits on the <li>, so moving from the link to the dropdown doesn't count as leaving.
+     *
+     * @param {HTMLElement} button The dropdown's toggle button.
+     * @param {HTMLElement} menu The dropdown <ul>.
+     */
+    initHover(button, menu) {
+        const self = this;
+        const item = button.parentNode;
+
+        // Only for devices that can really hover
+        if (!window.matchMedia('(hover: hover)').matches) {
+            return;
+        }
+
+        item.addEventListener('mouseenter', function () {
+            if (window.innerWidth < mobileBreak) {
+                return;
+            }
+
+            clearTimeout(self.hoverTimer);
+
+            // Moving to another item: close the previous one immediately, so they don't overlap
+            if (self.hoverItem && self.hoverItem.item !== item) {
+                self.closeHovered();
+            }
+
+            self.hoverItem = { item: item, button: button, menu: menu };
+            self.toggleMenu(menu, true);
+        });
+
+        item.addEventListener('mouseleave', function () {
+            if (window.innerWidth < mobileBreak) {
+                return;
+            }
+
+            clearTimeout(self.hoverTimer);
+            self.hoverTimer = setTimeout(function () {
+                self.closeHovered();
+            }, hoverDelay);
+        });
+    }
+
+    /**
+     * Closes the hover-opened dropdown, unless it was opened with the keyboard
+     * (aria-expanded is true) or has focus inside.
+     */
+    closeHovered() {
+        const h = this.hoverItem;
+        if (!h) {
+            return;
+        }
+
+        if (h.button.getAttribute('aria-expanded') !== 'true' && !h.item.contains(document.activeElement)) {
+            this.toggleMenu(h.menu, false);
+        }
+        this.hoverItem = null;
+    }
+
+    /* ---------------------------------------------------------------------
+     * Scroll lock (mobile overlay)
+     * ------------------------------------------------------------------ */
+
+    /** Prevents the page behind the mobile menu from scrolling. */
+    lockScroll() {
+        document.body.classList.add(CLASSES.scrollLocked);
+    }
+
+    /** Restores page scrolling. */
+    unlockScroll() {
+        document.body.classList.remove(CLASSES.scrollLocked);
     }
 }

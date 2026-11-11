@@ -1,0 +1,60 @@
+<footer class="wrapper w-full py-8 relative text-white overflow-hidden">
+
+    <div class="alignwide relative grid items-center justify-center gap-8 py-8 menu:grid-cols-[20rem_1fr]">
+        <img src="{{ theme.link }}/assets/img/logo/simple/transparent_reverse.png" alt="" aria-hidden="true"
+             class="pointer-events-none absolute -right-24 -bottom-24 !w-[24rem] !m-0 select-none opacity-[0.04]"
+             style="filter: brightness(0) invert(1);">
+
+        {# Branding #}
+        <div class="footer-left w-fit flex flex-col items-center justify-center text-center gap-y-4">
+            <img src="{{- theme.link -}}/assets/img/logo/shortname/small.png" alt="KaMA logo"
+                 loading="lazy"
+                 decoding="async"
+                 class="w-full mx-auto max-w-[224px]">
+            <p class="font-light text-lead">{{- site.description|e -}}</p>
+        </div>
+
+        {# Info columns #}
+        <div class="footer-right grid gap-6 my-auto sm:grid-cols-[repeat(2,minmax(0,20rem))] items-baseline sm:justify-end">
+            {# Contact info #}
+            <section class="flex flex-col text-center gap-y-2 menu:text-start">
+                <h3 class="wp-block-heading">{{- pll("footer_contact_heading") -}}</h3>
+                <p>{{- option("email")|e -}}</p>
+                <p>{{- option("campus")|e -}}</p>
+                <p>{{ option("street") }}, {{ option("postcode") }}, {{ option("city") }}</p>
+            </section>
+
+            {# Office hours #}
+            {% set hours = office_hours() %}
+            <section class="flex flex-col text-center gap-y-2 menu:text-start">
+                <h3>{{- pll("footer_hours_heading") -}}</h3>
+                {% if not hours.dates %}
+                    <p>{{- pll("footer_hours_tba") -}}</p>
+                {% else %}
+                    <p>{{- hours.season -}}:</p>
+                    <ul>
+                        {% for date in hours.dates|slice(0, 3) %}
+                            <li class="font-bold">{{ date|e }}, {{ hours.time }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+
+            {# Billing info #}
+            {#
+            <section class="flex flex-col text-center gap-y-2 menu:text-start">
+                <h3>{{- pll("footer_billing_heading") -}}</h3>
+                <p>{{ pll("footer_billing_vat") }}: {{ option("vat_number") }}</p>
+                <p>{{ pll("footer_billing_address") }}: {{ option("invoicing_address") }}</p>
+                <p>{{ pll("footer_billing_broker_number") }}: {{ option("broker_number") }}</p>
+                <p>{{ pll("footer_billing_broker_name") }}: {{ option("broker_name") }}</p>
+            </section>  #}
+        </div>
+    </div>
+
+    <div class="alignwide flex flex-col menu:flex-row items-center justify-between py-4 border-t border-white">
+        <span class="text-center text-small font-light">© {{ pll("footer_copyright") }}</span>
+        <a href="#" class="text-center text-small font-regular underline">{{- pll("footer_billing_heading") -}}</a>
+        <span class="text-center text-small font-light">{{- pll("footer_credits") -}}</span>
+    </div>
+</footer>

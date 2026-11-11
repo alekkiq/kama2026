@@ -1,0 +1,46 @@
+.wrapper > *,
+.wrapper > .wp-block-image, // Fix core inline style that sets x margin to 0 for images.
+.wrapper > figure, // Fix core inline style that sets x margin to 0 for tables, galleries and pullquotes.
+.alignwide {
+  margin-inline: auto;
+}
+
+.wrapper > * {
+  max-width: var(--theme--layout--contentSize);
+
+  // 3.4.0: Fix spacing for small screens and 200% font size.
+  width: calc( 100% - ( var(--wp--style--block-gap) * 2 ) );
+  margin-left: max( calc((100vw - var(--theme--layout--contentSize)) / 2 ), var(--wp--style--block-gap) );
+  margin-right: max( calc((100vw - var(--theme--layout--contentSize)) / 2 ), var(--wp--style--block-gap) );
+
+  &.ignore-parent {
+    max-width: none !important;
+  }
+}
+
+.alignnone,
+.alignnone > .alignnone {
+  max-width: var(--theme--layout--contentSize);
+  margin-inline: auto;
+}
+
+.alignwide,
+.alignwide > .alignwide {
+  max-width: var(--theme--layout--wideSize);
+  margin-inline: auto;
+}
+
+.alignultrawide,
+.alignultrawide > .alignultrawide {
+  max-width: var(--theme--layout--ultraWideSize);
+  margin-inline: auto;
+}
+
+.alignfull,
+.alignfull > .alignfull {
+  max-width: none;
+  margin-inline: auto;
+
+  // 3.4.0: Fix spacing for small screens and 200% font size.
+  width: 100% !important;
+}

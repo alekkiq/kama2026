@@ -1,0 +1,46 @@
+#alert-banner {
+  .banner-text {
+    min-width: 0;
+    overflow: hidden;
+
+    .banner-text-track {
+      width: max-content;
+      white-space: nowrap;
+    }
+
+    &.is-overflowing {
+      .banner-text-track {
+        animation: banner-marquee var(--marquee-duration) ease-in-out infinite alternate;
+        padding-inline: 0.75rem;
+      }
+
+      mask-image: linear-gradient(
+                      to right,
+                      transparent,
+                      black 1rem,
+                      black calc(100% - 1rem),
+                      transparent
+      );
+    }
+
+    &:hover .banner-text-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes banner-marquee {
+    0%, 15% {
+      transform: translateX(0);
+    }
+
+    85%, 100% {
+      transform: translateX(var(--marquee-distance));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .banner-text-track {
+      animation: none !important;
+    }
+  }
+}

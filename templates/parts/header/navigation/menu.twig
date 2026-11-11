@@ -1,0 +1,85 @@
+<nav id="mobile-menu"
+     class="!hidden absolute top-full inset-x-0 z-50
+                    h-[calc(100dvh_-_100%)] overflow-y-auto
+                    px-6 py-8 bg-white
+                    menu:!flex menu:flex-[1] menu:justify-center menu:static menu:h-auto menu:overflow-visible menu:bg-transparent
+                    menu:p-0 menu:text-inherit">
+
+    {% set menu = menus.primary_menu %}
+
+    <div class="flex h-full flex-col gap-6
+                menu:h-auto">
+
+        {# Main menu #}
+        <ul class="flex flex-col gap-6 text-heading-md
+                    menu:flex-row menu:items-center menu:text-body">
+            {% for item in menu.items %}
+                <li class="group/item relative flex flex-wrap items-center justify-between gap-y-1
+                            menu:justify-start menu:gap-1">
+                    <a href="{{ item.url|e('html_attr') }}"
+                       {% if item.current %}aria-current="page"{% endif %}
+                       class="hover:underline">{{ item.title|e }}</a>
+
+                    {% if item.children %}
+                        <button type="button"
+                                class="disclosure-menu-toggle toggle-level--1 group relative p-4 -inset-e-4
+                                        menu:inset-0 menu:p-2"
+                                aria-expanded="false"
+                                aria-label="{{ pll('header_submenu_label')|e('html_attr') }}: {{ item.title|e('html_attr') }}">
+                            {% include "icons/chevron.twig" %}
+                        </button>
+
+                        <ul class="!hidden flex w-full flex-col gap-3 ms-1 ps-4 pe-6 border-s-2 border-dark-gray text-[calc(var(--text-heading-md)_*_0.875)]
+                               menu:absolute menu:left-0 menu:top-full menu:z-10 menu:pt-4 menu:w-auto menu:min-w-[14rem]
+                               menu:bg-white menu:p-4 menu:text-body menu:text-black menu:shadow menu:border-none
+                               menu:group-hover/item:!flex">
+                            {% for child in item.children %}
+                                <li class="flex">
+                                    <a href="{{ child.url|e('html_attr') }}"
+                                       {% if child.current %}aria-current="page"{% endif %}
+                                       class="hover:underline w-full">{{ child.title|e }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+
+        <hr class="border-light-gray menu:hidden">
+
+        {# Utility menu on mobile (lang switcher etc.) #}
+        {#
+
+            <div class="flex items-center justify-between gap-6 menu:hidden">
+                <span class="text-black">Sivuston kieli:</span>
+                {% include "parts/header/navigation/utility-menu.twig" %}
+            </div>
+        #}
+        <div class="flex items-center justify-between menu:hidden text-heading-sm">
+            <span class="text-black">Kieli / Language</span>
+            <ul class="flex">
+                {% for language in languages() %}
+                    <li class="*:block">
+                        {% if language.current_lang %}
+                            <span class="font-bold">{{ language.slug|upper }}</span>
+                        {% else %}
+                            <a href="{{ language.url|e('html_attr') }}"
+                               hreflang="{{ language.slug|e('html_attr') }}"
+                               lang="{{ language.slug|e('html_attr') }}"
+                               class="underline underline-offset-1">
+                                {{ language.slug|upper }}
+                            </a>
+                        {% endif %}
+                    </li>
+                    {% if not loop.last %}<span class="ps-1.5 pe-1.5">/</span>{% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+
+        <hr class="border-light-gray menu:hidden">
+
+        {# Social icons here? TODO #}
+    </div>
+</nav>

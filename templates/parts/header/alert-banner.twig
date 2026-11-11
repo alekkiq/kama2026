@@ -1,0 +1,18 @@
+{% set banner = alert_banner() %}
+
+<div id="alert-banner" class="alignfull bg-brand text-white">
+    <div class="alignwide px-4 me-4 flex items-center justify-center gap-2 text-center text-tag menu:text-small">
+        <div class="banner-text min-w-0 flex-1 overflow-hidden sm:flex-none">
+            <div class="banner-text-track">
+                <span>{{ banner.text|e }}</span>
+            </div>
+        </div>
+
+        {% if banner.link_text and banner.url %}
+            <a href="{{ banner.url|e('html_attr') }}"
+               class="banner-link shrink-0 underline underline-offset-2 block p-2 font-medium">
+                {{ banner.link_text|e }}
+            </a>
+        {% endif %}
+    </div>
+</div>

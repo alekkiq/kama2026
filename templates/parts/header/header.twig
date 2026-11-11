@@ -1,0 +1,18 @@
+<header class="disclosure-menu wrapper bg-white border-y border-light-gray">
+    <div class="alignwide flex items-center justify-between py-2 menu:py-3">
+
+        {# Brand / logo #}
+        {% include "parts/header/logo-link.twig" %}
+
+        {# Navigation menu #}
+        {% include "parts/header/navigation/menu.twig" %}
+
+        {# Utility menu #}
+        <div class="hidden menu:flex">
+            {% include "parts/header/navigation/utility-menu.twig" %}
+        </div>
+
+        {# Mobile menu toggler #}
+        {% include "parts/header/mobile-menu-toggle.twig" %}
+    </div>
+</header>

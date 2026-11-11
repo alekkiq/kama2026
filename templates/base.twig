@@ -9,24 +9,35 @@
 <html class="no-js" {{ fn("language_attributes") }}>
 
     {# Meta head #}
-    {% include "components/core/head.twig" %}
+    {% include "parts/head.twig" %}
 
     <body class="{{ body_class }} relative">
         {{ fn("wp_body_open") }}
 
-        <div class="side-container">
-            <div id="site-header" class="header-container container w-full">
-                {% include "components/core/header.twig" %}
+        {# a11y skip to content link #}
+        <a class="skip-link screen-reader-text" href="#site-content">{{ __('Skip to the content', 'kama') }}</a>
+
+        <div class="site-container">
+
+            {# Alert banner from options page #}
+            {% if alert_banner() %}
+                {% include "parts/header/alert-banner.twig" %}
+            {% endif %}
+
+            <div id="site-header" class="header-container alignfull sticky top-0 w-full z-50">
+                {% include "parts/header/header.twig" %}
             </div>
 
-            <div id="site-content" class="content-wrapper alignfull">
+            <div id="site-content" class="content-wrapper alignfull h-[57vh]">
                 {% block content %}
                     {# Site contents appears here from templates in pages/ & singles/ #}
                 {% endblock %}
             </div>
 
             <div id="site-footer" class="footer-container alignfull">
-                {% include "components/core/footer.twig" %}
+                <div class="bg-brand">
+                    {% include "parts/footer/footer.twig" %}
+                </div>
             </div>
         </div>
 

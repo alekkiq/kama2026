@@ -13,10 +13,13 @@
     --color-*: initial;
     --font-*: initial;
     --text-*: initial;
+
     --spacing-*: initial;
+    --spacing: 0.25rem;
 
     /* Colors */
     --color-brand: var(--wp--preset--color--brand);
+    --color-brand-dark: var(--wp--preset--color--brand-dark);
     --color-white: var(--wp--preset--color--white);
     --color-black: var(--wp--preset--color--black);
     --color-violet: var(--wp--preset--color--violet);
@@ -46,4 +49,13 @@
     --spacing-lg: var(--wp--preset--spacing--lg);
     --spacing-xl: var(--wp--preset--spacing--xl);
     --spacing-xxl: var(--wp--preset--spacing--xxl);
+
+    /* Breakpoints */
+    --breakpoint-xxs: 414px;
+    --breakpoint-xs: 481px;
+    --breakpoint-sm: 768px;
+    --breakpoint-md: 1024px;
+    --breakpoint-lg: 1280px;
+    --breakpoint-xl: 1624px;
+    --breakpoint-menu: 992px;
 }

@@ -12,6 +12,15 @@
 function ka_strings(): array {
     return [
         // key                        => [ source text, group ]
+
+        // Header
+        'header_home_label'           => [ 'Etusivulle', 'Header' ],
+        'header_menu_toggle_label'    => [ 'Avaa päävalikko', 'Header' ],
+        'header_navigation_label'     => [ 'Päävalikko', 'Header' ],
+
+        'socials_heading'             => [ 'Seuraa meitä', 'Common' ],
+
+        // Footer
         'footer_contact_heading'      => [ 'Yhteystiedot', 'Footer' ],
         'footer_hours_heading'        => [ 'Toimiston aukioloajat', 'Footer' ],
         'footer_hours_tba'            => [ 'Tulevat toimiston aukioloajat ilmoitetaan myöhemmin', 'Footer' ],

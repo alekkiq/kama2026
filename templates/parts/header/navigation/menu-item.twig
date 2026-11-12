@@ -1,0 +1,132 @@
+{# Support for 3-level menus at max. Classes are mapped for each level of a menu (1-3) #}
+
+{% set itemClasses = {
+    1: 'flex flex-wrap items-center justify-between gap-y-1 menu:justify-start menu:gap-1',
+    2: 'flex flex-wrap items-center justify-between gap-1',
+    3: 'flex items-center gap-1'
+} %}
+
+{% set linkClasses = {
+    1: 'hover:underline',
+    2: 'hover:underline flex-1',
+    3: 'hover:underline w-full'
+} %}
+
+{% set buttonClasses = {
+    1: 'p-4 -inset-e-4 menu:inset-0 menu:p-2',
+    2: 'p-2 shrink-0',
+    3: 'p-2'
+} %}
+
+{% set chevronClasses = {
+    1: 'group-aria-expanded/button-1:rotate-180',
+    2: 'group-aria-expanded/button-2:rotate-180 menu:rotate-[-90deg] menu:group-aria-expanded/button-2:rotate-[-90deg]',
+    3: ''
+} %}
+
+{% set submenuGroupClasses = {
+    1: 'group/submenu-1',
+    2: 'group/submenu-2'
+} %}
+
+{% set submenuPositionClasses = {
+    1: 'menu:left-0 menu:top-full menu:z-10',
+    2: 'menu:left-[calc(100%_+_1rem)] menu:-top-3 menu:z-20'
+} %}
+
+{% set submenuAppearanceClasses = {
+    1: 'menu:min-w-[14rem] menu:bg-white menu:p-4 menu:text-body menu:text-black menu:shadow menu:border menu:border-violet',
+    2: 'menu:min-w-[14rem] menu:bg-white menu:p-4 menu:text-body menu:text-black menu:shadow menu:border menu:border-violet'
+} %}
+
+{% set submenuVisibilityClasses = {
+    1: 'menu:group-[.is-open]/submenu-1:opacity-100 menu:group-[.is-open]/submenu-1:pointer-events-auto',
+    2: 'menu:group-[.is-open]/submenu-2:opacity-100 menu:group-[.is-open]/submenu-2:pointer-events-auto'
+} %}
+
+{% set submenuTransformClasses = {
+    1: 'menu:translate-y-[-3px] menu:group-[.is-open]/submenu-1:translate-y-0',
+    2: 'menu:translate-x-[-3px] menu:group-[.is-open]/submenu-2:translate-x-0'
+} %}
+
+{% set submenuSpacingClasses = {
+    1: 'menu:pt-4',
+    2: 'menu:pt-4'
+} %}
+
+{% set submenuInnerOpenClasses = {
+    1: 'group-[.is-open]/submenu-1:opacity-100 group-[.is-open]/submenu-1:translate-y-0',
+    2: 'group-[.is-open]/submenu-2:opacity-100 group-[.is-open]/submenu-2:translate-y-0'
+} %}
+
+<li class="group/item relative {{ itemClasses[level] }} min-h-9">
+    <a href="{{ item.url|e('html_attr') }}"
+       {% if item.current %}aria-current="page"{% endif %}
+       class="{{ linkClasses[level] }} underline-offset-3
+              focus-visible:outline-2 focus-visible:outline-offset-4
+              focus-visible:outline-current">
+        {{ item.title|e }}
+    </a>
+
+    {% if item.children and level < 3 %}
+        <button type="button"
+                class="disclosure-menu-toggle toggle-level--{{ level }} group/button-{{ level }} relative {{ buttonClasses[level] }}
+                   flex items-center justify-center
+                   focus-visible:outline-2 focus-visible:outline-offset-2
+                   focus-visible:outline-current"
+                aria-expanded="false"
+                aria-controls="submenu-{{ item.id }}"
+                aria-label="{{ pll('header_submenu_label')|e('html_attr') }}: {{ item.title|e('html_attr') }}">
+            <span class="inline-flex transition-transform duration-150
+                         motion-reduce:transition-none
+                         {{ chevronClasses[level] }}">
+                {% include "icons/chevron.twig" %}
+            </span>
+        </button>
+
+        <div id="submenu-{{ item.id }}"
+             class="submenu-panel {{ submenuGroupClasses[level] }} w-full grid grid-rows-[0fr] w-full grid grid-rows-[0fr]
+                    transition-[grid-template-rows] duration-[175ms] ease-out
+                    [&.is-open]:grid-rows-[1fr]
+                    menu:contents
+                    motion-reduce:transition-none">
+
+            <div class="submenu-panel__inner min-h-0 overflow-hidden
+                        opacity-0 -translate-y-[3px]
+                        transition-[opacity,transform] duration-[175ms] ease-out
+                        {{ submenuInnerOpenClasses[level] }}
+                        menu:contents
+                        motion-reduce:transition-none">
+
+                <ul class="flex w-full flex-col gap-3 ms-1 ps-4 pe-6
+                           border-s-2 border-dark-gray
+                           text-[calc(var(--text-heading-md)_*_0.875)]
+
+                           menu:absolute menu:w-auto menu:z-10
+                           menu:border-none menu:m-0
+                           menu:opacity-0 menu:translate-y-[-3px]
+                           menu:pointer-events-none
+                           menu:transition-[opacity,transform]
+                           menu:duration-[175ms] menu:ease-out
+
+                           {{ submenuTransformClasses[level] }}
+                           {{ submenuVisibilityClasses[level] }}
+                           {{ submenuPositionClasses[level] }}
+                           {{ submenuAppearanceClasses[level] }}
+                           {{ submenuSpacingClasses[level] }}
+
+                           motion-reduce:transition-none">
+
+                    {% for child in item.children %}
+                        {% include "parts/header/navigation/menu-item.twig" with {
+                            "item": child,
+                            "level": level + 1
+                        } %}
+                    {% endfor %}
+
+                </ul>
+            </div>
+        </div>
+    {% else %}
+    {% endif %}
+</li>

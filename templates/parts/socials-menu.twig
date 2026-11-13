@@ -1,14 +1,19 @@
-<ul class="flex items-center justify-between gap-2">
-    {% for item in menus.socials_menu.items %}
-        <li>
-            <a href="{{ item.url }}"
-               aria-label="{{ item.title }}"
-               class="inline-flex items-center justify-center
-                      size-6 transition-opacity hover:opacity-70
-                      focus-visible:outline-2 focus-visible:outline-offset-2">
+<nav aria-label="{{ pll("socials_nav_label") }}">
+    <span role="heading" class="{% if not show_heading %}sr-only{% endif %}">{{ pll("socials_heading") }}</span>
+    <ul class="w-full flex items-center justify-between gap-2">
+        {% for item in menus.socials_menu.items %}
+            <li class="flex items-center justify-center p-2">
+                <a href="{{ item.url }}"
+                   aria-label="{{ item.title }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center
+                          size-7.5 transition-opacity hover:opacity-70
+                          focus-visible:outline-2 focus-visible:outline-offset-2">
 
-                {% include "icons/socials/" ~ item.meta("service_name") ~ ".twig" %}
-            </a>
-        </li>
-    {% endfor %}
-</ul>
+                    {% include "icons/socials/" ~ item.meta("service_name") ~ ".twig" %}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

@@ -17,8 +17,10 @@ function ka_strings(): array {
         'header_home_label'           => [ 'Etusivulle', 'Header' ],
         'header_menu_toggle_label'    => [ 'Avaa päävalikko', 'Header' ],
         'header_navigation_label'     => [ 'Päävalikko', 'Header' ],
+        'header_language_label'       => [ 'Kieli / Language', 'Header' ],
 
         'socials_heading'             => [ 'Seuraa meitä', 'Common' ],
+        'socials_nav_label'           => [ 'Sosiaalinen media', 'Common' ],
 
         // Footer
         'footer_contact_heading'      => [ 'Yhteystiedot', 'Footer' ],

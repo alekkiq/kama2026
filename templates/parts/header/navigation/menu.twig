@@ -1,10 +1,14 @@
 <nav id="mobile-menu"
      class="!hidden absolute top-full inset-x-0 z-50
-                    h-[var(--mobile-menu-height)] overflow-y-auto
-                    px-6 py-8 bg-white
-                    menu:!flex menu:flex-[1] menu:justify-center menu:static menu:h-auto menu:overflow-visible menu:bg-transparent
-                    menu:p-0 menu:text-inherit"
-    aria-label="{{ pll('header_navigation_label')|e('html_attr') }}">
+            h-[var(--mobile-menu-height)] overflow-y-auto
+            px-6 py-8 bg-white
+            max-menu:transition-[opacity,translate,visibility] max-menu:duration-200 max-menu:ease-out
+            max-menu:motion-reduce:transition-none
+            max-menu:[&.\!hidden]:!block max-menu:[&.\!hidden]:invisible max-menu:[&.\!hidden]:pointer-events-none
+            max-menu:[&.\!hidden]:opacity-0 max-menu:[&.\!hidden]:-translate-y-[0.5rem]
+            menu:!flex menu:flex-[1] menu:justify-center menu:static menu:h-auto menu:overflow-visible menu:bg-transparent
+            menu:p-0 menu:text-inherit"
+     aria-label="{{ pll('header_navigation_label')|e('html_attr') }}">
     {% set menu = menus.primary_menu %}
 
     <div class="flex min-h-full flex-col gap-6
@@ -21,22 +25,20 @@
         <hr class="border-light-gray menu:hidden">
 
         <div class="flex items-center justify-between menu:hidden text-heading-sm">
-            <span class="text-black">Kieli / Language</span>
-            <ul class="flex">
+            <span id="lang-label" class="text-black">{{ pll('header_language_label')|e }}</span>
+            <ul class="flex items-center" aria-labelledby="lang-label">
                 {% for language in languages() %}
-                    <li class="*:block">
+                    <li class="flex items-center">
                         {% if language.current_lang %}
-                            <span class="font-bold">{{ language.slug|upper }}</span>
+                            <span class="font-bold" aria-current="true">{{ language.slug|upper }}</span>
                         {% else %}
                             <a href="{{ language.url|e('html_attr') }}"
                                hreflang="{{ language.slug|e('html_attr') }}"
                                lang="{{ language.slug|e('html_attr') }}"
-                               class="underline underline-offset-1">
-                                {{ language.slug|upper }}
-                            </a>
+                               class="underline underline-offset-1">{{ language.slug|upper }}</a>
                         {% endif %}
+                        {% if not loop.last %}<span class="px-1.5" aria-hidden="true">/</span>{% endif %}
                     </li>
-                    {% if not loop.last %}<span class="ps-1.5 pe-1.5">/</span>{% endif %}
                 {% endfor %}
             </ul>
         </div>
@@ -44,7 +46,6 @@
         <hr class="border-light-gray menu:hidden">
 
         <div class="flex flex-col menu:hidden">
-            <span class="sr-only text-heading-md">{{ pll('socials_heading')|e('html_attr') }}</span>
             {% include "parts/socials-menu.twig" %}
         </div>
     </div>

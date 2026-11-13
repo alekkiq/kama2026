@@ -32,7 +32,7 @@
     --font-accent: var(--wp--preset--font-family--accent);
 
     /* Font sizes */
-    --text-hero: var(--wp--preset--font-size--hero);
+    --text-hero: var(--wp--preset--font-size--heading-xl);
     --text-heading-lg: var(--wp--preset--font-size--heading-lg);
     --text-heading-md: var(--wp--preset--font-size--heading-md);
     --text-heading-sm: var(--wp--preset--font-size--heading-sm);
@@ -43,6 +43,7 @@
     --text-tag: var(--wp--preset--font-size--tiny);
 
     /* Spacing (theme.json settings.spacing.spacingSizes) */
+    --spacing-xxs: var(--wp--preset--spacing--xxs);
     --spacing-xs: var(--wp--preset--spacing--xs);
     --spacing-sm: var(--wp--preset--spacing--sm);
     --spacing-md: var(--wp--preset--spacing--md);

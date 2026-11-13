@@ -8,7 +8,7 @@
       "defaultPalette": false,
       "defaultGradients": false,
       "defaultDuotone": false,
-      "customGradients": false,
+      "customGradients": true,
       "customDuotone": false,
       "gradients": [],
       "duotone": [],
@@ -50,6 +50,9 @@
         }
       ]
     },
+    "background": {
+      "gradient": true
+    },
     "typography": {
       "defaultFontSizes": false,
       "letterSpacing": true,
@@ -60,8 +63,13 @@
       "fontStyle": true,
       "fontSizes": [
         {
-          "name": "Gigantic (Hero/H1)",
-          "slug": "hero",
+          "name": "Hero (Page Hero)",
+          "slug": "heading-hero",
+          "size": "clamp(3rem, 1.5rem + 7vw, 8rem)"
+        },
+        {
+          "name": "Gigantic (H1)",
+          "slug": "heading-xl",
           "size": "clamp(2.5rem, 1.5rem + 4.5vw, 5rem)"
         },
         {
@@ -253,6 +261,11 @@
       ],
       "spacingSizes": [
         {
+          "name": "X-Tiny (0.75rem)",
+          "slug": "xxs",
+          "size": "0.75rem"
+        },
+        {
           "name": "Tiny (1rem)",
           "slug": "xs",
           "size": "1rem"
@@ -306,7 +319,7 @@
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--display)",
           "fontWeight": "800",
-          "fontSize": "var(--wp--preset--font-size--hero)",
+          "fontSize": "var(--wp--preset--font-size--heading-xl)",
           "lineHeight": "1.02",
           "letterSpacing": "-0.01em"
         }

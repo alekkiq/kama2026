@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Toissijainen väritys",
+  "slug": "secondary",
+  "blockTypes": [
+    "core/button"
+  ],
+  "styles": {
+    "color": {
+      "background": "#003380",
+      "text": "#ffffff"
+    }
+  }
+}

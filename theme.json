@@ -19,6 +19,11 @@
           "color": "#003380"
         },
         {
+          "name": "Brand Lightest",
+          "slug": "brand-lightest",
+          "color": "#E6EBF2"
+        },
+        {
           "name": "Brand Light",
           "slug": "brand-light",
           "color": "#B3C2D9"
@@ -32,6 +37,11 @@
           "name": "Violet",
           "slug": "violet",
           "color": "#4F2E7F"
+        },
+        {
+          "name": "Violet Lightest",
+          "slug": "violet-lightest",
+          "color": "#EDEAF2"
         },
         {
           "name": "Violet Light",

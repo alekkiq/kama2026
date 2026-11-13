@@ -19,9 +19,11 @@
 
     /* Colors */
     --color-brand: var(--wp--preset--color--brand);
+    --color-brand-lightest: var(--wp--preset--color--brand-lightest);
     --color-brand-light: var(--wp--preset--color--brand-light);
     --color-brand-dark: var(--wp--preset--color--brand-dark);
     --color-violet: var(--wp--preset--color--violet);
+    --color-violet-lightest: var(--wp--preset--color--violet-lightest);
     --color-violet-light: var(--wp--preset--color--violet-light);
     --color-violet-dark: var(--wp--preset--color--violet-dark);
     --color-white: var(--wp--preset--color--white);

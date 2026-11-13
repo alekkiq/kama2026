@@ -28,18 +28,18 @@
                 {% include "parts/header/header.twig" %}
             </div>
 
-            <div id="site-content" class="content-wrapper alignfull h-[57vh]">
+            <div id="site-content" class="content-wrapper alignfull min-h-[50rem]">
                 {% block content %}
                     {# Site contents appears here from templates in pages/ & singles/ #}
                 {% endblock %}
             </div>
 
-            <div id="site-footer" class="footer-container alignfull">
-                <div class="bg-brand">
-                    {% include "parts/footer/footer.twig" %}
-                </div>
+            <div id="site-footer" class="footer-container alignfull bg-brand">
+                {% include "parts/footer/footer.twig" %}
             </div>
         </div>
+
+        {% include "parts/accessibility/back-to-top.twig" %}
 
         {{ fn("wp_footer") }}
     </body>

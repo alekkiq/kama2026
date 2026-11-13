@@ -1,60 +1,63 @@
-<footer class="wrapper w-full py-8 relative text-white overflow-hidden">
+<footer class="wrapper w-full pb-6 relative text-white overflow-clip isolate">
+    {# decorative: clips the logo slightly on mobile #}
+    <div class="alignfull absolute top-0 bg-white h-12 w-full menu:hidden"></div>
 
-    <div class="alignwide relative grid items-center justify-center gap-8 py-8 menu:grid-cols-[20rem_1fr]">
-        <img src="{{ theme.link }}/assets/img/logo/simple/transparent_reverse.png" alt="" aria-hidden="true"
-             class="pointer-events-none absolute -right-24 -bottom-24 !w-[24rem] !m-0 select-none opacity-[0.04]"
-             style="filter: brightness(0) invert(1);">
-
-        {# Branding #}
-        <div class="footer-left w-fit flex flex-col items-center justify-center text-center gap-y-4">
-            <img src="{{- theme.link -}}/assets/img/logo/shortname/small.png" alt="KaMA logo"
+    <div class="alignwide relative grid items-center justify-center gap-x-8 gap-y-10 pb-8 menu:py-8 menu:grid-cols-[24rem_1fr]">
+        {# Brand and socials menu #}
+        <div class="footer-left w-fit flex flex-col items-center justify-center text-center gap-y-4 text-white">
+            <img src="{{- theme.link -}}/assets/img/logo/primary/small.png" alt="KaMA logo"
                  loading="lazy"
                  decoding="async"
-                 class="w-full mx-auto max-w-[224px]">
-            <p class="font-light text-lead">{{- site.description|e -}}</p>
+                 class="w-full mx-auto max-w-[224px] rounded-full border border-white">
+            <p class="font-light text-lead">{{- site.description -}}</p>
+            <div>
+                {% include "parts/socials-menu.twig" %}
+            </div>
         </div>
 
         {# Info columns #}
-        <div class="footer-right grid gap-6 my-auto sm:grid-cols-[repeat(2,minmax(0,20rem))] items-baseline sm:justify-end">
+        <div class="footer-right grid gap-x-4 gap-y-10 menu:gap-y-4 my-auto lg:grid-cols-[minmax(0,_20rem)_auto] items-start menu:justify-end">
             {# Contact info #}
-            <section class="flex flex-col text-center gap-y-2 menu:text-start">
-                <h3 class="wp-block-heading">{{- pll("footer_contact_heading") -}}</h3>
-                <p>{{- option("email")|e -}}</p>
-                <p>{{- option("campus")|e -}}</p>
-                <p>{{ option("street") }}, {{ option("postcode") }}, {{ option("city") }}</p>
+            <section class="flex flex-col text-center h-full gap-y-5 menu:text-start bg-white/5 px-8 py-4 rounded-md">
+                <h3 class="wp-block-heading is-style-wide is-style-wide--1">{{- pll("footer_contact_heading") -}}</h3>
+                <div class="flex flex-col gap-y-2">
+                    <p>{{- option("email")|e -}}</p>
+                    <p>{{- option("campus")|e -}}</p>
+                    <p>{{ option("street") }}, {{ option("postcode") }} {{ option("city") }}</p>
+                </div>
             </section>
 
             {# Office hours #}
             {% set hours = office_hours() %}
-            <section class="flex flex-col text-center gap-y-2 menu:text-start">
-                <h3>{{- pll("footer_hours_heading") -}}</h3>
-                {% if not hours.dates %}
-                    <p>{{- pll("footer_hours_tba") -}}</p>
-                {% else %}
-                    <p>{{- hours.season -}}:</p>
-                    <ul>
-                        {% for date in hours.dates|slice(0, 3) %}
-                            <li class="font-bold">{{ date|e }}, {{ hours.time }}</li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
+            <section class="flex flex-col text-center h-full gap-y-5 menu:text-start bg-white/5 px-8 py-4 rounded-md">
+                <h3 class="wp-block-heading is-style-wide is-style-wide--1">{{- pll("footer_hours_heading") -}}</h3>
+                <div class="flex flex-col gap-y-2">
+                    {% if not hours.dates %}
+                        <span class="text-lead font-medium">{{- pll("footer_hours_tba") -}}</span>
+                    {% else %}
+                        <span class="text-lead font-medium">{{- hours.season -}}:</span>
+                        <ul>
+                            {% for date in hours.dates|slice(0, 3) %}
+                                <li class="font-bold">{{ date|e }}, {{ hours.time }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
             </section>
-
-            {# Billing info #}
-            {#
-            <section class="flex flex-col text-center gap-y-2 menu:text-start">
-                <h3>{{- pll("footer_billing_heading") -}}</h3>
-                <p>{{ pll("footer_billing_vat") }}: {{ option("vat_number") }}</p>
-                <p>{{ pll("footer_billing_address") }}: {{ option("invoicing_address") }}</p>
-                <p>{{ pll("footer_billing_broker_number") }}: {{ option("broker_number") }}</p>
-                <p>{{ pll("footer_billing_broker_name") }}: {{ option("broker_name") }}</p>
-            </section>  #}
         </div>
+
+        {# Decorative watermark on the background #}
+        <div aria-hidden="true"
+             class="pointer-events-none select-none absolute -z-[10] -right-24 -bottom-24 w-[24rem] aspect-square
+            bg-[color-mix(in_srgb,white_3%,var(--wp--preset--color--brand))]"
+             style="-webkit-mask: url({{ theme.link }}/assets/img/logo/simple/transparent_reverse.png) center / contain no-repeat;
+                     mask: url({{ theme.link }}/assets/img/logo/simple/transparent_reverse.png) center / contain no-repeat;"></div>
     </div>
 
     <div class="alignwide flex flex-col menu:flex-row items-center justify-between py-4 border-t border-white">
         <span class="text-center text-small font-light">© {{ pll("footer_copyright") }}</span>
-        <a href="#" class="text-center text-small font-regular underline">{{- pll("footer_billing_heading") -}}</a>
+        <a href="#" class="text-center text-small font-regular underline mb-4 menu:m-0 -order-1 menu:order-0">{{- pll("footer_billing_heading") -}}</a>
         <span class="text-center text-small font-light">{{- pll("footer_credits") -}}</span>
     </div>
+
 </footer>

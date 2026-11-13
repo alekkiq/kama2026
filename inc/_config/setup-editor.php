@@ -13,7 +13,7 @@ add_filter( 'allowed_block_types_all', 'ka_set_default_blocks', 10, 2 );
 // add_filter( 'allowed_block_types_all', 'ka_set_ld_blocks', 15, 2 );
 // add_filter( 'allowed_block_types_all', 'ka_set_cap_based_blocks', 15, 2 );
 // phpcs:enable
-add_filter( 'block_editor_settings_all', 'ka_default_block_template' );
+// add_filter( 'block_editor_settings_all', 'ka_default_block_template' );
 
 
 /**
@@ -166,24 +166,20 @@ function ka_set_default_blocks( $allowed_block_types, $editor_context ) {
         // phpcs:enable
     );
 
-    return array_merge(
-        $allowed_block_types,
-       // ka_find_acf_blocks()
-    );
-}
+    // Automatically include theme custom blocks
+    $registered_blocks = WP_Block_Type_Registry::get_instance()
+        ->get_all_registered();
 
-/**
- * Find all ACF blocks
- * @return array
- */
-function ka_find_acf_blocks() {
-    $blocks_dir = get_template_directory() . '/blocks/';
-    $blocks = [];
+    $custom_blocks = [];
 
-    foreach (glob($blocks_dir . '*', GLOB_ONLYDIR) as $dir) {
-        $block_name = basename($dir);
-        $blocks[] = 'acf/' . $block_name;
+    foreach (array_keys($registered_blocks) as $block_name) {
+        if (str_starts_with($block_name, 'kama/')) {
+            $custom_blocks[] = $block_name;
+        }
     }
 
-    return $blocks;
+    return array_merge(
+        $custom_blocks,
+        $allowed_block_types,
+    );
 }

@@ -19,24 +19,39 @@
           "color": "#003380"
         },
         {
+          "name": "Brand Light",
+          "slug": "brand-light",
+          "color": "#B3C2D9"
+        },
+        {
           "name": "Brand Dark",
           "slug": "brand-dark",
-          "color": "#00235a"
+          "color": "#00235A"
+        },
+        {
+          "name": "Violet",
+          "slug": "violet",
+          "color": "#4F2E7F"
+        },
+        {
+          "name": "Violet Light",
+          "slug": "violet-light",
+          "color": "#CBBFDA"
+        },
+        {
+          "name": "Violet Dark",
+          "slug": "violet-Dark",
+          "color": "#352052"
         },
         {
           "name": "White",
           "slug": "white",
-          "color": "#ffffff"
+          "color": "#FFFFFF"
         },
         {
           "name": "Black",
           "slug": "black",
           "color": "#212121"
-        },
-        {
-          "name": "Violet",
-          "slug": "violet",
-          "color": "#4f2e7f"
         },
         {
           "name": "Light gray",

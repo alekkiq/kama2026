@@ -19,10 +19,13 @@
 
     /* Colors */
     --color-brand: var(--wp--preset--color--brand);
+    --color-brand-light: var(--wp--preset--color--brand-light);
     --color-brand-dark: var(--wp--preset--color--brand-dark);
+    --color-violet: var(--wp--preset--color--violet);
+    --color-violet-light: var(--wp--preset--color--violet-light);
+    --color-violet-dark: var(--wp--preset--color--violet-dark);
     --color-white: var(--wp--preset--color--white);
     --color-black: var(--wp--preset--color--black);
-    --color-violet: var(--wp--preset--color--violet);
     --color-light-gray: var(--wp--preset--color--light-gray);
     --color-dark-gray: var(--wp--preset--color--dark-gray);
 

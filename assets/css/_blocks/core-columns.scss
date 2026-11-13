@@ -1,0 +1,13 @@
+.wp-block-columns {
+  &.mobile-reverse {
+
+  }
+}
+
+@media (max-width: 992px) {
+  .wp-block-columns {
+    &.mobile-reverse {
+      flex-direction: column-reverse;
+    }
+  }
+}

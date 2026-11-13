@@ -149,43 +149,52 @@ function ka_default_enqueue() {
 /*
 * Load additional block styles.
 */
-function ka_conditional_block_styles() {
+function ka_conditional_block_styles(): void {
 
-    // Generate arrays from filed found in /assets/dist/css/_blocks.
-    $theme_directory = get_stylesheet_directory() . '/assets/dist/css/blocks/';
+    $theme_directory = get_theme_file_path( '/assets/dist/css/blocks/' );
 
-    if ( ! $theme_directory ) {
+    if ( ! is_dir( $theme_directory ) ) {
         return;
     }
 
-    $styled_blocks   = scandir( $theme_directory  );
+    $styled_blocks = scandir( $theme_directory );
 
-    // Return if there is no content in $styled_blocks.
-    if ( ! is_array( $styled_blocks ) && is_wp_error( $styled_blocks ) ) {
+    if ( false === $styled_blocks ) {
         return;
     }
 
-    // Loop thrue found $styled_blocks &&  enqueue block style.
     foreach ( $styled_blocks as $file_name ) {
-        $file_name = str_replace( '.css', '', $file_name );
-        $block_arr = explode( '-', $file_name );
 
-        // Skip if invisible files or too short file names.
-        if (  6 > strlen( $file_name ) ) {
+        // Only process CSS files.
+        if ( ! str_ends_with( $file_name, '.css' ) ) {
             continue;
         }
 
-        // Make sure that we have just two arra element (package and name).
-        $block['package'] = $block_arr[0];
-        unset( $block_arr[0] );
-        $block['name'] = implode( '-', $block_arr );
+        $block_file = pathinfo( $file_name, PATHINFO_FILENAME );
 
-        $args = array(
-            'handle' => 'theme-' . $block['name'],
-            'src'    => ka_asset_url( 'assets/dist/css/blocks/' . $file_name . '.css' ),
+        // Extract the block namespace and name.
+        if ( ! preg_match( '/^([^-]+)-(.+)$/', $block_file, $matches ) ) {
+            continue;
+        }
+
+        $block_name = $matches[1] . '/' . $matches[2];
+
+        // Vite manifest entry, e.g. blocks/core-button.
+        $src = ka_asset_url(
+            'assets/css/_blocks/' . $block_file . '.scss'
         );
 
-        wp_enqueue_block_style( $block['package'] . '/' . $block['name'], $args );
+        if ( false === $src ) {
+            continue;
+        }
+
+        wp_enqueue_block_style(
+            $block_name,
+            array(
+                'handle' => 'theme-' . str_replace( '/', '-', $block_name ),
+                'src'    => $src,
+            )
+        );
     }
 }
 

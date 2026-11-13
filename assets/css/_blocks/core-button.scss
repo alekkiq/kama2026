@@ -1,0 +1,36 @@
+.wp-block-button {
+  // common styling for all buttons
+  .wp-block-button__link {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 250ms ease;
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      margin-inline-start: 0.5em;
+
+      background-color: currentColor;
+
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25'/%3E%3C/svg%3E");
+
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+  }
+
+  // specific style tweaks
+  &.is-style-default {
+    .wp-block-button__link {
+      &:hover, &:focus-visible {
+        background-color: var(--wp--preset--color--brand-dark);
+      }
+    }
+  }
+}

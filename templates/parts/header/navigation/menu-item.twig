@@ -78,7 +78,7 @@
                 aria-controls="submenu-{{ item.id }}"
                 aria-label="{{ pll('header_submenu_label')|e('html_attr') }}: {{ item.title|e('html_attr') }}">
             <span class="inline-flex transition-transform duration-150
-                         motion-reduce:transition-none
+                         motion-reduce:transition-none size-4 menu:size-3
                          {{ chevronClasses[level] }}">
                 {% include "icons/chevron.twig" %}
             </span>

@@ -1,0 +1,13 @@
+{% macro digits(rows, cols) %}
+    {% for r in 1..rows %}<div>{% for c in 1..cols %}{{ random(1) }}{% endfor %}</div>{% endfor %}
+{% endmacro %}
+{% import _self as deco %}
+
+<div aria-hidden="true" class="page-deco block">
+    {# left side #}
+    <div class="deco-digits deco-digits--left"  data-parallax="0.25" style="top: 4%">{{ deco.digits(26, 34) }}</div>
+    <div class="deco-digits deco-digits--left"  data-parallax="0.4"  style="top: 55%">{{ deco.digits(26, 34) }}</div>
+    {# right side #}
+    <div class="deco-digits deco-digits--right" data-parallax="0.3"  style="top: 25%">{{ deco.digits(26, 34) }}</div>
+    <div class="deco-digits deco-digits--right" data-parallax="0.2"  style="top: 75%">{{ deco.digits(26, 34) }}</div>
+</div>

@@ -3,9 +3,7 @@
  * this is the file that will be compiled and enqueued in the theme.
  */
 
-console.log("haloja");
-console.log("aleksputss");
-
+import "./accessibility.js";
 import "./disclosure-menu.js";
 
 const header = document.querySelector('#site-header');
@@ -26,6 +24,5 @@ window.addEventListener('resize', updateMenuHeight);
 
 updateMenuHeight();
 
-import "./accessibility.js";
-
 import "./alert-banner.js";
+import "./decorations.js";

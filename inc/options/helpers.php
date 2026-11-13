@@ -81,6 +81,7 @@ function ka_banner(): array {
     return [
         "text" => $text,
         "link_text" => $link_text,
-        "url" => ka_get_option("banner_url")
+        "url" => ka_get_option("banner_url"),
+        "external_link" => ka_get_option("banner_link_external"),
     ];
 }

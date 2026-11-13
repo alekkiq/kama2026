@@ -12,7 +12,8 @@
 
         {% if banner.link_text and banner.url %}
             <a href="{{ banner.url|e('html_attr') }}"
-               class="banner-link shrink-0 underline underline-offset-2 block p-2 font-medium">
+               class="banner-link shrink-0 underline underline-offset-2 block p-2 font-medium"
+                {% if banner.external_link %}target="_blank" rel="noopener noreferrer"{% endif %}>
                 {{ banner.link_text|e }}
             </a>
         {% endif %}

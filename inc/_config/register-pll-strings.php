@@ -19,6 +19,7 @@ function ka_strings(): array {
         'header_navigation_label'     => [ 'Päävalikko', 'Header' ],
         'header_language_label'       => [ 'Kieli / Language', 'Header' ],
 
+        // Socials menu
         'socials_heading'             => [ 'Seuraa meitä', 'Common' ],
         'socials_nav_label'           => [ 'Sosiaalinen media', 'Common' ],
 
@@ -32,7 +33,9 @@ function ka_strings(): array {
         'footer_billing_broker_name'  => [ 'Välittäjä', 'Footer' ],
         'footer_billing_broker_number'=> [ 'Välittäjätunnus', 'Footer' ],
         'footer_copyright'            => [ 'Copyright', 'Footer' ],
-        'footer_credits'              => [ 'Tiedot', 'Footer' ]
+        'footer_credits'              => [ 'Tiedot', 'Footer' ],
+
+        'scroll_top_label'            => [ 'Palaa alkuun', 'Common' ]
     ];
 }
 

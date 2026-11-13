@@ -119,6 +119,12 @@ ka_register_options_page([
                     'type'         => 'url',
                     'instructions' => 'Valinnainen. Jos tyhjä, banneri ei ole linkki. <br>Voisi olla esim. linkki Appresso-sivulle, hallitushakulomakkeelle jne.',
                 ],
+                [
+                    'name'         => 'banner_link_external',
+                    'label'        => 'Ulkoinen linkki',
+                    'type'         => 'checkbox',
+                    'instructions' => 'Ruksi tämä, jos linkki johtaa muualle kun tämän sivuston sivulle',
+                ],
                 [ 'name' => 'banner_link_text_fi', 'label' => 'Linkin teksti (FI)' ],
                 [ 'name' => 'banner_link_text_en', 'label' => 'Linkin teksti (EN)' ],
             ],

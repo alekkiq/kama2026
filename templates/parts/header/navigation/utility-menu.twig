@@ -18,7 +18,9 @@
                             [&::-webkit-details-marker]:hidden">
                 <span aria-hidden="true">{% include "icons/globe.twig" %}</span>
                 <span>{{ current_language.slug|upper }}</span>
-                {% include "icons/chevron.twig" %}
+                <span class="size-4 menu:size-3 group-open:rotate-180 transition-all" aria-hidden="true">
+                    {% include "icons/chevron.twig" %}
+                </span>
             </summary>
             <ul class="absolute right-0 top-full z-50 mt-2
                        flex min-w-36 flex-col gap-1

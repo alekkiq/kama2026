@@ -8,8 +8,9 @@
       "defaultPalette": false,
       "defaultGradients": false,
       "defaultDuotone": false,
-      "customGradients": true,
+      "customGradients": false,
       "customDuotone": false,
+      "link": true,
       "gradients": [],
       "duotone": [],
       "palette": [
@@ -332,6 +333,45 @@
       "color": true,
       "width": true,
       "style": true
+    },
+    "border": {
+      "radiusSizes": [
+        {
+          "name": "None",
+          "slug": "none",
+          "size": "0"
+        },
+        {
+          "name": "Tiny",
+          "slug": "xs",
+          "size": "0.125rem"
+        },
+        {
+          "name": "Small",
+          "slug": "sm",
+          "size": "0.25rem"
+        },
+        {
+          "name": "Medium",
+          "slug": "md",
+          "size": "0.375rem"
+        },
+        {
+          "name": "Large",
+          "slug": "lg",
+          "size": "1rem"
+        },
+        {
+          "name": "X Large",
+          "slug": "xl",
+          "size": "1.75rem"
+        },
+        {
+          "name": "Full",
+          "slug": "full",
+          "size": "9999px"
+        }
+      ]
     },
     "layout": {
       "contentSize": "992px",

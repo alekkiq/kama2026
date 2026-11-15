@@ -35,7 +35,8 @@ function ka_strings(): array {
         'footer_copyright'            => [ 'Copyright', 'Footer' ],
         'footer_credits'              => [ 'Tiedot', 'Footer' ],
 
-        'scroll_top_label'            => [ 'Palaa alkuun', 'Common' ]
+        'scroll_top_label'            => [ 'Palaa alkuun', 'Common' ],
+        'read_more'                   => [ 'Lue lisää', 'Common' ]
     ];
 }
 

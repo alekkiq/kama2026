@@ -1,0 +1,61 @@
+{#
+Latest Posts Block
+Available variables:
+- posts
+- attributes
+- posts_to_show
+#}
+
+<div {{ wrapper_attributes }}
+        {% if carousel %}role="region" aria-roledescription="carousel" aria-label="{{ carousel_label|e }}"{% endif %}>
+    {% if carousel %}
+        <div class="kama-block-latest-posts__navigation">
+            <button
+                    class="kama-block-latest-posts__button kama-block-latest-posts__button--prev"
+                    type="button"
+                    data-carousel-prev
+                    aria-label="{{ pll('prev_post')|e }}"
+                    aria-controls="{{ carousel_id }}-viewport"
+                    aria-disabled="true">
+                <span aria-hidden="true">
+                    {% include "icons/chevron.twig" %}
+                </span>
+            </button>
+            <button
+                    class="kama-block-latest-posts__button kama-block-latest-posts__button--next"
+                    type="button"
+                    data-carousel-next
+                    aria-label="{{ pll('next_post')|e }}"
+                    aria-controls="{{ carousel_id }}-viewport"
+                    aria-disabled="false">
+                <span aria-hidden="true">
+                    {% include "icons/chevron.twig" %}
+                </span>
+            </button>
+        </div>
+        <p class="screen-reader-text" aria-live="polite" data-carousel-status
+           data-status-text="{{ carousel_status_text|e }}"></p>
+    {% endif %}
+
+    <div id="{{ carousel_id }}-viewport" class="kama-block-latest-posts__viewport">
+        <div class="kama-block-latest-posts__track">
+            {% for post in posts %}
+                <article class="kama-block-latest-posts__item">
+                    <a class="wrapper-link" href="{{ post.link|e }}">
+                        <div class="kama-block-latest-posts__item-image">
+                            <img src="{{ post.thumbnail.src }}" alt="{{ post.thumbnail.alt|default('')|e }}">
+                        </div>
+                        <div class="kama-block-latest-posts__item-content">
+                            {% if post.category %}
+                                <span class="post-category">{{ post.category|e }}</span>
+                            {% endif %}
+                            <time class="post-date" datetime="{{ post.date('c') }}">{{ post.date|e }}</time>
+                            <h3 class="post-title">{{ post.title|e }}</h3>
+                            <span class="post-url">{{ pll('read_more')|e }}</span>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</div>

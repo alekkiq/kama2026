@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "kama/latest-posts",
+  "title": "Viimeisimmät julkaisut",
+  "category": "kama",
+  "icon": "list-view",
+  "description": "Näyttää 3 viimeisintä julkaisua valituista artikkelityypeistä",
+  "textdomain": "kama",
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "attributes": {
+    "postTypes": {
+      "type": "array",
+      "default": ["post", "event"]
+    },
+    "postsToShow": {
+      "type": "number",
+      "default": 3
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}

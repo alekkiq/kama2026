@@ -1,4 +1,15 @@
-// add external link indicator to ALL text links
+// no dedicated link component, but this affects all WP paragraphs converted to links
+// only targets user created links (in .site-content)
+
+// reset tailwind preflight settings for links
+@layer base {
+  #site-content a {
+    color: revert;
+    text-decoration: revert;
+  }
+}
+
+// add icon to all text links that direct to outside urls
 a[target="_blank"] {
   display: inline-flex;
   align-items: center;

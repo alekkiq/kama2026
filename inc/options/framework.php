@@ -97,6 +97,8 @@ function ka_options_sanitize_field(array $field, $value) {
         case "date":
             $d = DateTime::createFromFormat("!Y-m-d", $value);
             return ($d && $d->format("Y-m-d") === $value) ? $value : "";
+        case "time":
+            return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $value) ? $value : "";
         default:
             return sanitize_text_field($value);
     }
@@ -159,7 +161,7 @@ function ka_options_render_field(array $field): void {
     } else {
         printf(
             '<input type="%s" %s value="%s" class="large-text">',
-            esc_attr( in_array( $type, [ "email", "url", "number", "date" ], true ) ? $type : "text" ),
+            esc_attr( in_array( $type, [ "email", "url", "number", "date", "time" ], true ) ? $type : "text" ),
             $attrs, esc_attr( $value )
         );
     }

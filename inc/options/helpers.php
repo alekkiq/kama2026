@@ -24,6 +24,25 @@ function ka_get_option_l(string $name, $default = "") {
 }
 
 /**
+ * Valid office dates as Y-m-d => DateTimeImmutable (midnight, site timezone),
+ * deduplicated and sorted. Invalid and blank lines are dropped.
+ */
+function ka_office_dates(): array {
+    $dates = [];
+
+    foreach (preg_split('/\R/', (string) ka_get_option("office_dates"), -1, PREG_SPLIT_NO_EMPTY) as $line) {
+        $line = trim($line);
+        $d    = DateTimeImmutable::createFromFormat("!Y-m-d", $line, wp_timezone());
+        if ($d && $d->format("Y-m-d") === $line) {
+            $dates[$line] = $d;
+        }
+    }
+
+    ksort($dates);
+    return $dates;
+}
+
+/**
  * Office hours for the current language.
  * Returns ["season" => string, "time" => string, "dates" => string[]].
  * "dates" is empty once every date has passed.
@@ -37,9 +56,8 @@ function ka_office_hours(int $limit = 0): array {
     $today = wp_date("Y-m-d");
     $dates = [];
 
-    foreach (preg_split('/\R/', (string) ka_get_option("office_dates")) as $line) {
-        $d = date_create(trim($line));
-        if (!$d || $d->format("Y-m-d") < $today) {
+    foreach (ka_office_dates() as $ymd => $d) {
+        if ($ymd < $today) {
             continue;
         }
         $dates[] = $days[(int) $d->format("N") - 1] . " " . $d->format($fmt);
@@ -49,9 +67,15 @@ function ka_office_hours(int $limit = 0): array {
         $dates = array_slice($dates, 0, $limit);
     }
 
+    $start = ka_get_option("office_start");
+    $end   = ka_get_option("office_end");
+    $time  = ($start && $end)
+        ? str_replace(":", ".", $start) . "–" . str_replace(":", ".", $end)
+        : ka_get_option("office_time"); // legacy fallback, remove once migrated
+
     return [
         "season" => ka_get_option_l("office_season"),
-        "time"   => ka_get_option("office_time"),
+        "time"   => $time,
         "dates"  => $dates,
     ];
 }

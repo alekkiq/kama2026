@@ -62,7 +62,8 @@ ka_register_options_page([
             'fields' => [
                 [ 'name' => 'office_season_en', 'label' => 'Lukukausi (EN)', 'placeholder' => 'Autumn 2026' ],
                 [ 'name' => 'office_season_fi', 'label' => 'Lukukausi (FI)', 'placeholder' => 'Syksy 2026' ],
-                [ 'name' => 'office_time',      'label' => 'Aikaväli',       'placeholder' => '11.00–13.00' ],
+                [ 'name' => 'office_start', 'label' => 'Alkaa',    'type' => 'time' ],
+                [ 'name' => 'office_end',   'label' => 'Päättyy',  'type' => 'time' ],
                 [
                     'name'         => 'office_dates',
                     'label'        => 'Päivämäärät',

@@ -1,0 +1,32 @@
+{#
+Calendar block
+#}
+<div {{ wrapper_attributes }}>
+    {% if items %}
+        <ul class="kama-block-calendar__list">
+            {% for item in items %}
+                <li class="kama-block-calendar__item kama-block-calendar__item--{{ item.type|e('html_attr') }}">
+                    <span class="kama-block-calendar__type">{{ item.typeLabel|e }}</span>
+
+                    {% if item.url %}
+                        <a class="kama-block-calendar__title" href="{{ item.url|e('esc_url') }}">{{ item.title|e }}</a>
+                    {% else %}
+                        <span class="kama-block-calendar__title">{{ item.title|e }}</span>
+                    {% endif %}
+
+                    <time class="kama-block-calendar__start" datetime="{{ item.start|e('html_attr') }}">{{ item.start|e }}</time>
+                    {% if item.end != item.start %}
+                        –
+                        <time class="kama-block-calendar__end" datetime="{{ item.end|e('html_attr') }}">{{ item.end|e }}</time>
+                    {% endif %}
+
+                    {% if item.description %}
+                        <span class="kama-block-calendar__description">{{ item.description|e }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="kama-block-calendar__empty">{{ empty_text|e }}</p>
+    {% endif %}
+</div>

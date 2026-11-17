@@ -27,6 +27,7 @@
     --color-violet-light: var(--wp--preset--color--violet-light);
     --color-violet-dark: var(--wp--preset--color--violet-dark);
     --color-white: var(--wp--preset--color--white);
+    --color-white-dark: var(--wp--preset--color--white-dark);
     --color-black: var(--wp--preset--color--black);
     --color-light-gray: var(--wp--preset--color--light-gray);
     --color-dark-gray: var(--wp--preset--color--dark-gray);
@@ -64,4 +65,23 @@
     --breakpoint-lg: 1280px;
     --breakpoint-xl: 1624px;
     --breakpoint-menu: 992px;
+}
+
+/* Custom variants */
+@custom-variant hocus {
+    &:is(:hover, :focus) {
+        @slot;
+    }
+}
+
+@custom-variant group-hocus {
+    :where(.group):is(:hover, :focus) & {
+        @slot;
+    }
+}
+
+@custom-variant group-hocus-visible {
+    :where(.group):is(:hover, :focus-visible) & {
+        @slot;
+    }
 }

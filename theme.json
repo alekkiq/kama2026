@@ -51,13 +51,18 @@
         },
         {
           "name": "Violet Dark",
-          "slug": "violet-Dark",
+          "slug": "violet-dark",
           "color": "#352052"
         },
         {
           "name": "White",
           "slug": "white",
           "color": "#FFFFFF"
+        },
+        {
+          "name": "Darker white",
+          "slug": "white-dark",
+          "color": "#F8F8F8"
         },
         {
           "name": "Black",
@@ -386,6 +391,9 @@
     }
   },
   "styles": {
+    "spacing": {
+      "blockGap": "1.5rem"
+    },
     "typography": {
       "fontFamily": "var(--wp--preset--font-family--body)",
       "fontSize": "var(--wp--preset--font-size--body)",
@@ -427,6 +435,9 @@
     },
     "blocks": {
       "core/button": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--accent)"
+        },
         "color": {
           "text": "var(--wp--preset--color--white)",
           "background": "var(--wp--preset--color--brand)"

@@ -36,7 +36,9 @@ function setupDetails() {
 document.addEventListener('DOMContentLoaded', detectLinksBlank);
 
 function detectLinksBlank() {
-    const blankLinks = document.querySelectorAll('a[target="_blank"]:not(.icon-link), #site-footer a[target="_blank"]:not(.icon-link)');
+    const blankLinks = document.querySelectorAll(
+        'a[target="_blank"]:not(.icon-link)'
+    );
 
     blankLinks.forEach(link => {
         link.setAttribute('aria-label', link.innerHTML + ' ' + localizeText.newwin);

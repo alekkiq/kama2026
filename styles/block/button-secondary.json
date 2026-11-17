@@ -8,8 +8,8 @@
   ],
   "styles": {
     "color": {
-      "background": "#003380",
-      "text": "#ffffff"
+      "background": "var(--wp--preset--color--violet)",
+      "text": "var(--wp--preset--color--white)"
     }
   }
 }

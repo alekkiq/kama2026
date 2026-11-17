@@ -61,8 +61,8 @@ add_filter( 'style_loader_src', 'ka_remove_wp_ver', 9999 );
 add_filter( 'script_loader_src', 'ka_remove_wp_ver', 9999 );
 
 // add_action('wp_enqueue_scripts', 'ka_enqueue_ajax_scripts');
-add_filter( 'wp_enqueue_scripts', 'ka_primary_enqueue', -9999 );
-add_filter( 'wp_enqueue_scripts', 'ka_default_enqueue' );
+add_action( 'enqueue_block_assets', 'ka_primary_enqueue' );
+add_action( 'wp_enqueue_scripts', 'ka_default_enqueue' );
 add_action( 'after_setup_theme', 'ka_editor_styles' );
 add_action( 'after_setup_theme', 'ka_conditional_block_styles' );
 add_action( 'enqueue_block_editor_assets', 'ka_editor_scripts' );

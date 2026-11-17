@@ -1,0 +1,358 @@
+# Copyright (C) 2026 Aleksi Putkonen
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: KaMA ry 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/kama2026\n"
+"POT-Creation-Date: 2026-11-17T21:29:23+00:00\n"
+"PO-Revision-Date: 2026-11-17 23:38+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fi_FI\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
+"X-Domain: kama\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "KaMA ry"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://kamary.fi"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Tailor-made theme built for the student association KaMA ry"
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Aleksi Putkonen"
+msgstr ""
+
+#: blocks/calendar/render.php:45 build/calendar/render.php:45
+#: inc/blocks/calendar.php:598
+msgid "No calendar entries."
+msgstr "Ei kalenterimerkintöjä."
+
+#: blocks/latest-posts/render.php:43 build/latest-posts/render.php:43
+msgid "No posts found!"
+msgstr "Julkaisuja ei löytynyt!"
+
+#: blocks/latest-posts/render.php:75 build/latest-posts/render.php:75
+msgid "Latest posts"
+msgstr "Viimeisimmät julkaisut"
+
+#: blocks/latest-posts/render.php:76 build/latest-posts/render.php:76
+msgid "Showing posts {first} to {last} of {total}"
+msgstr "Näytetään {total} julkaisusta {first} - {last}"
+
+#: inc/blocks/calendar.php:445
+msgid "Today's events"
+msgstr "Tämän päivän tapahtumat"
+
+#: inc/blocks/calendar.php:446
+msgid "Events for the day"
+msgstr "Päivän tapahtumat"
+
+#: inc/blocks/calendar.php:447
+msgid "No events today."
+msgstr "Ei tapahtumia tälle päivälle."
+
+#: inc/blocks/calendar.php:449
+msgid "Today"
+msgstr "Tänään"
+
+#: inc/blocks/calendar.php:451
+msgid "Previous month"
+msgstr "Edellinen kuukausi"
+
+#: inc/blocks/calendar.php:452
+msgid "Next month"
+msgstr "Seuraava kuukausi"
+
+#: inc/blocks/calendar.php:453
+msgid "Month"
+msgstr "Kuukausi"
+
+#: inc/blocks/calendar.php:454
+#, php-format
+msgid "+%d"
+msgstr "+%d"
+
+#: inc/blocks/calendar.php:455
+msgid "Show all entries"
+msgstr "Näytä kaikki"
+
+#: inc/blocks/calendar.php:456
+msgid "Show entries for this day"
+msgstr "Näytä kaikki kohdat tälle päivälle"
+
+#: inc/blocks/calendar.php:457
+msgid "Close"
+msgstr "Sulje"
+
+#: inc/blocks/calendar.php:458
+msgid "Colour key"
+msgstr "Värin tunnus"
+
+#: inc/blocks/calendar.php:459
+msgid "More information"
+msgstr "Lisää tietoa"
+
+#: inc/blocks/calendar.php:460
+msgid "No events on the selected day."
+msgstr "Valitulle päivälle ei löytynyt tapahtumia."
+
+#: inc/blocks/calendar.php:461
+msgid "Loading the calendar failed. Please try again."
+msgstr "Kalenterin lataus epäonnistui. Yritä uudestaan."
+
+#: inc/_config/register-blocks.php:17
+msgid "KaMA teema"
+msgstr ""
+
+#: blocks/calendar/block.json build/calendar/block.json
+msgctxt "block title"
+msgid "Kalenteri"
+msgstr ""
+
+#: blocks/calendar/block.json build/calendar/block.json
+msgctxt "block description"
+msgid "Näyttää tapahtumat, kalenterimerkinnät ja toimiston aukioloajat"
+msgstr ""
+
+#: blocks/latest-posts/block.json build/latest-posts/block.json
+msgctxt "block title"
+msgid "Viimeisimmät julkaisut"
+msgstr ""
+
+#: blocks/latest-posts/block.json build/latest-posts/block.json
+msgctxt "block description"
+msgid "Näyttää 3 viimeisintä julkaisua valituista artikkelityypeistä"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand Lightest"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand Light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand Dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Violet"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Violet Lightest"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Violet Light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Violet Dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Darker white"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Black"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light gray"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark gray"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Hero (Page Hero)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Gigantic (H1)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge (H2)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large (H3)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Big (H4)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Body"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Lead"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small/meta"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Button/Link"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Tag/overline"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Archivo"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Barlow Semi Condensed"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "DM Sans"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "X-Tiny (0.75rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Tiny (1rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small (1.5rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium (2rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium-Large (3rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large (4rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "X-Large (6rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XX-Large (8rem)"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "None"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Tiny"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "X Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Border radius size name"
+msgid "Full"
+msgstr ""
+
+#: styles/block/button-secondary.json
+msgctxt "Style variation name"
+msgid "Toissijainen väritys"
+msgstr ""
+
+#: styles/heading-narrow.json
+msgctxt "Style variation name"
+msgid "Kapea"
+msgstr ""
+
+#: styles/heading-wide.json
+msgctxt "Style variation name"
+msgid "Leveä"
+msgstr ""

@@ -7,51 +7,151 @@ Available variables:
 #}
 
 <div {{ wrapper_attributes }}
-        {% if carousel %}role="region" aria-roledescription="carousel" aria-label="{{ carousel_label|e }}"{% endif %}>
+        {% if carousel %}
+            role="region" aria-roledescription="carousel" aria-label="{{ carousel_label|e }}"
+        {% endif %}
+        style="--posts-gap: var(--wp--preset--spacing--md)">
+
     {% if carousel %}
-        <div class="kama-block-latest-posts__navigation">
+        <div class="kama-block-latest-posts__navigation
+                flex flex-row items-center justify-end sm:justify-center
+                gap-xs shrink-0">
+
             <button
-                    class="kama-block-latest-posts__button kama-block-latest-posts__button--prev"
+                    class="kama-block-latest-posts__button
+                        appearance-none cursor-pointer p-1
+                        bg-white text-brand-dark
+                        border-[3px] border-brand-dark rounded-md
+                        transition-colors duration-250
+                        hover:bg-brand-dark hover:text-white
+                        aria-[disabled=true]:opacity-40
+                        aria-[disabled=true]:cursor-not-allowed
+                        aria-[disabled=true]:hover:bg-white
+                        aria-[disabled=true]:hover:text-brand-dark"
                     type="button"
                     data-carousel-prev
                     aria-label="{{ pll('prev_post')|e }}"
                     aria-controls="{{ carousel_id }}-viewport"
                     aria-disabled="true">
-                <span aria-hidden="true">
+                <span class="block size-6 rotate-90">
                     {% include "icons/chevron.twig" %}
                 </span>
             </button>
+
             <button
-                    class="kama-block-latest-posts__button kama-block-latest-posts__button--next"
+                    class="kama-block-latest-posts__button
+                        appearance-none cursor-pointer p-1
+                        bg-white text-brand-dark
+                        border-[3px] border-brand-dark rounded-md
+                        transition-colors duration-250
+                        hover:bg-brand-dark hover:text-white
+                        aria-[disabled=true]:opacity-40
+                        aria-[disabled=true]:cursor-not-allowed
+                        aria-[disabled=true]:hover:bg-white
+                        aria-[disabled=true]:hover:text-brand-dark"
                     type="button"
                     data-carousel-next
                     aria-label="{{ pll('next_post')|e }}"
                     aria-controls="{{ carousel_id }}-viewport"
                     aria-disabled="false">
-                <span aria-hidden="true">
+                <span class="block size-6 -rotate-90">
                     {% include "icons/chevron.twig" %}
                 </span>
             </button>
         </div>
-        <p class="screen-reader-text" aria-live="polite" data-carousel-status
+
+        <p class="screen-reader-text"
+           aria-live="polite"
+           data-carousel-status
            data-status-text="{{ carousel_status_text|e }}"></p>
     {% endif %}
 
-    <div id="{{ carousel_id }}-viewport" class="kama-block-latest-posts__viewport">
-        <div class="kama-block-latest-posts__track">
+    <div id="{{ carousel_id }}-viewport"
+         class="kama-block-latest-posts__viewport min-w-0 max-w-full
+            {% if carousel %}
+                flex-1 overflow-x-auto overflow-y-hidden
+                snap-x snap-mandatory scroll-smooth overscroll-x-contain
+                [scrollbar-width:none] [-ms-overflow-style:none]
+                [&::-webkit-scrollbar]:hidden
+            {% endif %}">
+
+        <div class="kama-block-latest-posts__track min-w-0 max-w-full
+                gap-[var(--posts-gap)]
+                {% if carousel %}
+                    flex
+                {% else %}
+                    grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+                {% endif %}">
+
             {% for post in posts %}
-                <article class="kama-block-latest-posts__item">
-                    <a class="wrapper-link" href="{{ post.link|e }}">
-                        <div class="kama-block-latest-posts__item-image">
-                            <img src="{{ post.thumbnail.src }}" alt="{{ post.thumbnail.alt|default('')|e }}">
+                <article class="kama-block-latest-posts__item
+                            min-w-0 relative
+                            {% if carousel %}
+                                shrink-0 basis-full
+                                snap-start
+                                sm:basis-[calc((100%_-_var(--posts-gap))_/_2)]
+                                lg:basis-[calc((100%_-_var(--posts-gap)_-_var(--posts-gap))_/_3)]
+                            {% endif %}">
+
+                    <a class="wrapper-link group
+                            block h-full text-inherit no-underline
+                            focus-visible:outline-2
+                            focus-visible:outline-brand-dark
+                            focus-visible:outline-offset-4"
+                       href="{{ post.link }}">
+
+                        <div class="kama-block-latest-posts__item-image overflow-hidden">
+                            <img
+                                    class="block w-full aspect-[3_/_2] object-cover
+                                    transition-transform duration-300 ease
+                                    group-hocus:scale-[1.03]
+                                    motion-reduce:transition-none"
+                                    src="{{ post.thumbnail.src }}"
+                                    alt="{{ post.thumbnail.alt|default('')|e }}">
                         </div>
-                        <div class="kama-block-latest-posts__item-content">
+
+                        <div class="kama-block-latest-posts__item-content
+                                mt-xs flex flex-col items-start gap-y-2
+                                text-black">
+
                             {% if post.category %}
-                                <span class="post-category">{{ post.category|e }}</span>
+                                <span class="post-category
+                                        absolute top-0 inset-s-0 my-auto
+                                        w-fit rounded-ee-sm px-2 py-1
+                                        bg-violet text-white
+                                        font-accent text-tag font-semibold
+                                        tracking-[0.01em]
+                                        pointer-events-none">
+                                    {{ post.category|e }}
+                                </span>
                             {% endif %}
-                            <time class="post-date" datetime="{{ post.date('c') }}">{{ post.date|e }}</time>
-                            <h3 class="post-title">{{ post.title|e }}</h3>
-                            <span class="post-url">{{ pll('read_more')|e }}</span>
+
+                            <time class="post-date
+                                    border-s-3 border-brand-light ps-4
+                                    font-light tracking-[0.0375em]"
+                                  datetime="{{ post.date('c') }}">
+                                {{ post.date|e }}
+                            </time>
+
+                            <h3 class="post-title
+                                    transition-colors duration-200 ease
+                                    group-hocus:underline
+                                    group-hocus:decoration-2
+                                    group-hocus:underline-offset-[0.2em]
+                                    motion-reduce:transition-none">
+                                {{ post.title|e }}
+                            </h3>
+
+                            <span class="post-url arrow-link
+                                    mt-2 inline-flex items-center justify-center
+                                    text-lead font-medium
+                                    transition-all duration-250
+                                    group-hocus:underline
+                                    group-hocus:after:translate-x-[4px]
+                                    motion-reduce:transition-none">
+                                {{ pll('read_more')|e }}
+                            </span>
+
                         </div>
                     </a>
                 </article>

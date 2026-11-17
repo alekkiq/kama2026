@@ -44,10 +44,17 @@ if (!$query->have_posts()) {
     return;
 }
 
-$wrapper_class = 'kama-block-latest-posts';
+$is_carousel = $posts_to_show > 3;
 
-if ($posts_to_show > 3) {
-    $wrapper_class .= ' kama-block-latest-posts--carousel';
+$wrapper_class = 'kama-block-latest-posts min-w-0 max-w-full';
+
+if ($is_carousel) {
+    $wrapper_class .= '
+        kama-block-latest-posts--carousel
+        flex flex-col items-stretch
+        gap-y-sm gap-x-lg
+        sm:flex-row sm:items-start
+    ';
 }
 
 // Prepare Timber context.
@@ -58,12 +65,12 @@ $context['attributes'] = $attributes;
 $context['posts_to_show'] = $posts_to_show;
 
 $context['wrapper_attributes'] = get_block_wrapper_attributes([
-    'class' => $wrapper_class,
+    'class' => $wrapper_class . ' min-w-0 max-w-full',
 ]);
 
 $carousel_id = wp_unique_id('kama-latest-posts-');
 
-$context['carousel'] = $posts_to_show > 3;
+$context['carousel'] = $is_carousel;
 $context['carousel_id'] = $carousel_id;
 $context['carousel_label'] = __('Latest posts', 'kama');
 $context['carousel_status_text'] = __('Showing posts {first} to {last} of {total}', 'kama');

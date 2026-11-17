@@ -1,0 +1,76 @@
+<div class="min-w-0 flex flex-col min-h-0 py-4 px-3 rounded-md shadow-md
+        {% if is_today %} bg-violet-lightest{% else %} bg-brand-lightest{% endif %}">
+
+    <div class="ka-block-calendar__agenda-header
+            shrink-0 pb-2">
+
+        <h3
+            class="ka-block-calendar__agenda-title
+                wp-block-heading is-style-wide mb-1"
+            id="calendar-agenda-heading"
+            data-agenda-title
+            tabindex="-1"
+        >
+            {% if is_today %}
+                {{ strings.todays_events|e }}
+            {% else %}
+                {{ strings.events_of_day|e }}
+            {% endif %}
+        </h3>
+
+        <time class="text-lead ps-4 border-s-5 border-brand-light font-light">
+            {{ selected_date|date("d.m.Y") }}
+        </time>
+    </div>
+
+    <div
+        class="ka-block-calendar__agenda-content
+            flex flex-col gap-y-4 min-h-0 flex-auto
+        {% if agenda_has_items %} overflow-y-auto overscroll-contain{% else %} overflow-y-hidden{% endif %}"
+        data-agenda-content>
+        {% if agenda_has_items %}
+            {% for item in agenda_items %}
+                <article class="ka-block-calendar__agenda-item
+                            flex flex-col items-start justify-start
+                            bg-white px-2 pt-1 pb-2 rounded-sm shadow-sm">
+
+                    <h4 class="agenda-item-title
+                           ">
+                        {{ item.title|e }}
+                    </h4>
+
+                    {% if item.when %}
+                        <time class="agenda-item-time">
+                            {{ item.when|e }}
+                        </time>
+                    {% endif %}
+
+                    {% if item.description %}
+                        <p class="agenda-item-description
+                            text-small">
+                            {{ item.description|e }}
+                        </p>
+                    {% endif %}
+
+                    {% if item.ticket_url %}
+                        <a
+                            class="agenda-ticket-link
+                                mt-2 pt-1 border-t border-light-gray w-full"
+                            href="{{ item.ticket_url.link|e('html_attr') }}"
+                            target="{{ item.ticket_url.target }}"
+                        >
+                            {{ item.ticket_url.title }}
+                        </a>
+                    {% endif %}
+
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="ka-block-calendar__agenda-empty
+                    text-center menu:text-start
+                    font-semibold text-heading-sm italic leading-[1.2] mt-2">
+                {{ strings.empty_day|e }}
+            </p>
+        {% endif %}
+    </div>
+</div>

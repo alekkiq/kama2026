@@ -1,0 +1,143 @@
+<div class="calendar-month
+         p-1"
+     data-calendar-month="{{ month }}">
+
+    {#
+    <div class="calendar-weekdays
+            grid grid-cols-[repeat(7,_minmax(0,_1fr))] grid-rows-[repeat(6,_minmax(0,_auto)]"
+         aria-hidden="true">
+        {% for weekday in weekdays %}
+            <div class="calendar-weekday
+                    min-w-0 flex items-center justify-center
+                    capitalize font-semibold">
+                {{ weekday.short }}
+            </div>
+        {% endfor %}
+    </div>
+    #}
+
+    <div class="calendar-weeks
+        grid grid-cols-[repeat(7,_minmax(0,_1fr))] grid-rows-[repeat(6,_minmax(0,_auto))] gap-1.5">
+
+        {# weekday labels #}
+        {% for weekday in weekdays %}
+            <div class="calendar-weekday
+                min-w-0 flex items-center justify-center mb-4
+                capitalize font-bold">
+                {{ weekday.short }}
+            </div>
+        {% endfor %}
+
+        {# month days themselves #}
+        {% for week in weeks %}
+            {% for day in week %}
+                <div class="calendar-day group
+                    flex min-w-0 min-h-16 rounded-sm px-2 py-1 transition-colors duration-250
+                    {% if not day.in_month %} opacity-[0.35] bg-white-dark italic{% endif %}
+                    {% if day.is_today %} bg-violet-lightest{% endif %}
+                    {% if day.is_past %} opacity-50 bg-white-dark{% endif %}
+                    {% if day.items and day.in_month %} bg-brand-lightest{% if not day.is_past %} hover:bg-brand-light/50{% endif %}{% else %} pointer-events-none{% endif %}
+                    {% if day.date == selected_date %} is-selected{% endif %}"
+                     data-date="{{ day.date }}"
+                >
+                    {% if day.in_month %}
+
+                        {% if day.items and not day.is_past %} {# upcoming event days: interactive #}
+                            <button
+                                    type="button"
+                                    class="calendar-day__button
+                                    flex flex-col items-start justify-start
+                                    min-h-full min-w-0 w-full cursor-pointer hover:opacity-90"
+                                    data-calendar-day="{{ day.date }}"
+                                    aria-pressed="{{ day.date == selected_date ? 'true' : 'false' }}"
+                                    tabindex="{{ day.date == selected_date ? '0' : '-1' }}"
+                            >
+                            <span class="calendar-day__number
+                                text-tag group-hover:underline">
+                                {{ day.number }}
+                            </span>
+
+                                {# desktop: event titles #}
+                                <span class="calendar-day__items
+                                    hidden menu:flex min-w-0 w-full
+                                    flex-col items-start justify-start gap-y-1">
+                                {% for item in day.items %}
+                                    <span class="calendar-item
+                                            block min-w-0 w-full truncate
+                                            text-tag font-accent font-regular leading-snug text-start"
+                                          title="{{ item.title|e }}">
+                                        {{ item.title|e }}
+                                    </span>
+                                {% endfor %}
+                            </span>
+
+                                {# mobile: event indicators #}
+                                <span class="calendar-day__indicators
+                                    flex menu:hidden
+                                    items-center gap-1 mt-2 mx-auto">
+                                {% for item in day.items|slice(0, 3) %}
+                                    <span class="size-1.5 rounded-full bg-brand"
+                                          aria-hidden="true"></span>
+                                {% endfor %}
+                            </span>
+                            </button>
+
+                        {% elseif day.items and day.is_past %} {# past event days: informational only #}
+                            <div class="calendar-day__content
+                                flex flex-col items-start justify-start
+                                min-w-0 w-full">
+                            <span class="calendar-day__number text-tag">
+                                {{ day.number }}
+                            </span>
+
+                                {# desktop: event titles #}
+                                <span class="calendar-day__items
+                                    hidden menu:flex min-w-0 w-full
+                                    flex-col items-start justify-start gap-y-1">
+                                {% for item in day.items %}
+                                    <span class="calendar-item
+                                            block min-w-0 w-full truncate
+                                            text-tag font-accent font-regular leading-snug text-start"
+                                          title="{{ item.title|e }}">
+                                        {{ item.title|e }}
+                                    </span>
+                                {% endfor %}
+                            </span>
+
+                                {# mobile: event indicators #}
+                                <span class="calendar-day__indicators
+                                        flex menu:hidden
+                                        items-center gap-1 mt-2 mx-auto">
+                                    {% for item in day.items|slice(0, 3) %}
+                                        <span class="size-1.5 rounded-full bg-brand"
+                                              aria-hidden="true"></span>
+                                    {% endfor %}
+                                </span>
+                            </div>
+
+                        {% else %} {# days without events #}
+                            <span class="calendar-day__number
+                                    text-tag flex items-start justify-between flex-wrap w-full">
+                                <span class="{% if day.is_today %} underline underline-offset-2 font-medium{% endif %}">{{ day.number }}</span>
+                                {% if day.is_today %}
+                                    <span class="hidden menu:block">{{ strings.today_label|e }}</span>
+                                {% endif %}
+                            </span>
+                        {% endif %}
+
+                    {% else %} {# days outside the current month #}
+                        <span class="calendar-day__number text-[calc(var(--wp--preset--font-size--tiny)_*_0.80)] flex items-start justify-between w-full">
+                            <span class="{% if day.is_today %} underline underline-offset-2 font-medium{% endif %}">
+                                {{ day.number }}
+                            </span>
+                            {% if day.is_today %}
+                                <span>{{ strings.today_label|e }}</span>
+                            {% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+</div>

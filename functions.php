@@ -30,12 +30,6 @@ require_once "inc/_config/register-menus.php";
 require_once "inc/_config/setup-search.php";
 require_once "inc/_config/wp-cleanup.php";
 require_once "inc/_config/register-pll-strings.php";
-require_once "inc/_config/register-blocks.php";
-
-/**
- * Classes
- */
-require_once "inc/class/class-disclosure-nav-menu.php";
 
 /**
  * Custom post-types and taxonomies
@@ -49,6 +43,17 @@ foreach (glob(__DIR__ . "/inc/post-types/register-*.php") as $file) require_once
 require_once "inc/options/framework.php";
 require_once "inc/options/register-options-pages.php";
 require_once "inc/options/helpers.php";
+
+/**
+ * Blocks and block specific code
+ */
+require_once "inc/_config/register-blocks.php";
+require_once "inc/blocks/calendar.php";
+
+/**
+ * Classes
+ */
+require_once "inc/class/class-disclosure-nav-menu.php";
 
 /**
  * Helper functionality

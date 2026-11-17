@@ -1,3 +1,33 @@
-.kama-block-calendar {
+/*
+    Primarily styled with tailwind in the twig template.
+    Only add rules here if something is hard with tailwind.
+*/
+.ka-block-calendar {
 
+    .calendar-day {
+        &.is-selected {
+            outline: 2px solid var(--wp--preset--color--brand);
+
+            .calendar-day__number {
+                font-weight: 700;
+            }
+        }
+    }
+
+    .ka-block-calendar__agenda {
+        &.is-loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    .ka-block-calendar__agenda {
+        align-self: start;
+    }
+
+    .ka-block-calendar__agenda > div {
+        max-height: var(--calendar-height);
+    }
 }

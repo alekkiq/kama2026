@@ -1,0 +1,18 @@
+// rankmath seo breadcrumbs styling
+
+.rank-math-breadcrumb {
+  width: fit-content;
+  margin-inline: auto;
+
+  > p {
+    display: inline-flex;
+    column-gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    a {
+      color: currentColor;
+    }
+  }
+}

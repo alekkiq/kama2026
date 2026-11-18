@@ -1,0 +1,32 @@
+{# Individual page navigation item #}
+
+<a href="{{ node.url }}"
+   class="
+       block border-s-3 border-transparent
+       px-3 py-2
+       text-sm text-brand-dark no-underline
+       transition-colors duration-150
+       hover:bg-brand-light
+       {% if node.is_current %}
+            border-s-brand font-bold text-brand
+       {% endif %}
+       {% if is_root %}
+           mb-2 text-base font-bold
+       {% endif %}
+   "
+   {% if node.is_current %}aria-current="page"{% endif %}>
+    {{ node.title }}
+</a>
+
+{% if node.children %}
+    <ul class="ms-4 border-s-3 border-brand-light ps-2">
+        {% for child in node.children %}
+            <li>
+                {% include "parts/side-menu/sidebar-item.twig" with {
+                    node: child,
+                    is_root: false
+                } only %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

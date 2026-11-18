@@ -1,3 +1,4 @@
+// layout resets
 .wrapper > *,
 .wrapper > .wp-block-image, // Fix core inline style that sets x margin to 0 for images.
 .wrapper > figure, // Fix core inline style that sets x margin to 0 for tables, galleries and pullquotes.
@@ -16,6 +17,20 @@
   &.ignore-parent {
     max-width: none !important;
   }
+}
+
+.wrapper.page-layout {
+  max-width: var(--theme--layout--wideSize);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--wp--style--block-gap);
+}
+
+.wrapper.page-layout > * {
+  max-width: none;
+  width: auto;
+  margin-inline: 0;
+  min-width: 0;
 }
 
 .alignnone,

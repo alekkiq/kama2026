@@ -83,3 +83,67 @@ add_action(
     10,
     3
 );
+
+
+/**
+ * Build contextual page navigation.
+ *
+ * Finds the top-level ancestor of the current page
+ * and returns its complete descendant hierarchy.
+ */
+function ka_get_page_section_navigation(int $post_id): ?array
+{
+    $current_page = get_post($post_id);
+
+    if (!$current_page || $current_page->post_type !== 'page') {
+        return null;
+    }
+
+    // Find the highest-level ancestor.
+    $ancestors = get_post_ancestors($current_page);
+
+    $root_id = $ancestors
+        ? (int) end($ancestors)
+        : (int) $current_page->ID;
+
+    $root_page = get_post($root_id);
+
+    if (!$root_page) {
+        return null;
+    }
+
+    // Retrieve all descendants, ordered by menu_order.
+    $descendants = get_pages([
+        'child_of'    => $root_id,
+        'post_type'   => 'page',
+        'post_status' => 'publish',
+        'sort_column' => 'menu_order,post_title',
+        'sort_order'  => 'ASC',
+    ]);
+
+    // Group pages by their parent ID.
+    $children_by_parent = [];
+
+    foreach ($descendants as $page) {
+        $children_by_parent[$page->post_parent][] = $page;
+    }
+
+    // Recursively build the navigation tree.
+    $build_node = function ($page) use (&$build_node, $children_by_parent, $post_id) {
+        $children = [];
+
+        foreach ($children_by_parent[$page->ID] ?? [] as $child) {
+            $children[] = $build_node($child);
+        }
+
+        return [
+            'id'         => $page->ID,
+            'title'      => get_the_title($page),
+            'url'        => get_permalink($page),
+            'is_current' => (int) $page->ID === $post_id,
+            'children'   => $children,
+        ];
+    };
+
+    return $build_node($root_page);
+}

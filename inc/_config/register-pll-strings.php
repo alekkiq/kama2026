@@ -19,6 +19,9 @@ function ka_strings(): array {
         'header_navigation_label'     => [ 'Päävalikko', 'Header' ],
         'header_language_label'       => [ 'Kieli / Language', 'Header' ],
 
+        // Page side menu
+        'side_menu_label'             => [ 'Sivuvalikko', 'Sidemenu' ],
+
         // Socials menu
         'socials_heading'             => [ 'Seuraa meitä', 'Common' ],
         'socials_nav_label'           => [ 'Sosiaalinen media', 'Common' ],

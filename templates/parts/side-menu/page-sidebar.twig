@@ -1,0 +1,48 @@
+{# sidebar menu for all pages excluding front page #}
+
+{% if page_sidebar %}
+
+    {# Desktop navigation #}
+    <nav class="page-sidebar hidden menu:block
+            self-start
+            menu:rounded-sm bg-brand-lightest
+            p-3"
+         aria-label="Sivunavigaatio">
+
+        {% include "parts/side-menu/sidebar-item.twig" with {
+            node: page_sidebar,
+            is_root: true
+        } only %}
+
+    </nav>
+
+    {# Mobile navigation #}
+    <details class="page-sidebar-mobile menu:hidden
+                group rounded-sm bg-brand-lightest p-3"
+             {% if post.post_parent %}open{% endif %}>
+
+        <summary class="list-none cursor-pointer rounded-sm
+                        flex items-center justify-between
+                        px-3 py-2 font-semibold text-brand-dark
+                        hover:bg-brand-light
+                        [&::-webkit-details-marker]:hidden">
+            <span>{{ pll("side_menu_label")|e }}</span>
+            <span class="size-4 transition-transform duration-200 group-open:rotate-180">
+                {% include "icons/chevron.twig" %}
+            </span>
+        </summary>
+
+        <nav class="mt-2" aria-label="Sivunavigaatio">
+            <ul>
+                <li>
+                    {% include "parts/side-menu/sidebar-item.twig" with {
+                        node: page_sidebar,
+                        is_root: true
+                    } only %}
+                </li>
+            </ul>
+        </nav>
+
+    </details>
+
+{% endif %}

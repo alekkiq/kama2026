@@ -1,7 +1,7 @@
 /**
  * Details element a11y setup.
  */
-document.addEventListener('DOMContentLoaded', setupDetails);
+// document.addEventListener('DOMContentLoaded', setupDetails);
 
 function setupDetails() {
     const details = document.querySelectorAll('details');

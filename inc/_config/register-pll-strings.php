@@ -21,6 +21,7 @@ function ka_strings(): array {
 
         // Page side menu
         'side_menu_label'             => [ 'Sivuvalikko', 'Sidemenu' ],
+        'side_navigation_label'       => [ 'Sivunavigaatio', 'Sidemenu' ],
 
         // Socials menu
         'socials_heading'             => [ 'Seuraa meitä', 'Common' ],

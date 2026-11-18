@@ -7,7 +7,7 @@
             self-start
             menu:rounded-sm bg-brand-lightest
             p-3"
-         aria-label="Sivunavigaatio">
+         aria-label="{{ pll("side_navigation_label")|e }}">
 
         {% include "parts/side-menu/sidebar-item.twig" with {
             node: page_sidebar,
@@ -32,7 +32,7 @@
             </span>
         </summary>
 
-        <nav class="mt-2" aria-label="Sivunavigaatio">
+        <nav class="mt-2" aria-label="{{ pll("side_navigation_label")|e }}">
             <ul>
                 <li>
                     {% include "parts/side-menu/sidebar-item.twig" with {

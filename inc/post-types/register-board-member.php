@@ -65,7 +65,14 @@ add_action("add_meta_boxes_board_member", function () {
 
 add_filter("enter_title_here", function ($text, $post) {
     if ($post->post_type === "board_member") {
-        return "Hallituslaisen koko nimi";
+        return "Hallituslaisen etu- ja sukunimi";
     }
     return $text;
+}, 10, 2);
+
+// add "board-role" taxonomy for polylang translation
+add_filter("pll_get_taxonomies", function ($taxonomies, $is_settings) {
+    $taxonomies["board_role"] = "board_role";
+
+    return $taxonomies;
 }, 10, 2);

@@ -6,12 +6,13 @@
         {% include "parts/page/page-hero.twig" %}
 
         <div class="page-layout alignwide
-                grid grid-cols-1
+                grid grid-cols-1 mb-8 menu:mb-12
                 gap-x-8 lg:gap-x-12 gap-y-6
                 menu:grid-cols-[240px_minmax(0,_1fr)]">
 
-
-            {% include "parts/side-menu/page-sidebar.twig" %}
+            <div class="border-y-1 border-light-gray py-4 menu:py-0 menu:border-none">
+                {% include "parts/side-menu/page-sidebar.twig" %}
+            </div>
 
             <article id="editor-content" class="min-w-0">
                 {{ post.content }}

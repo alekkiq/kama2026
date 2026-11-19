@@ -14,5 +14,9 @@
     a {
       color: currentColor;
     }
+
+    & .last {
+      font-style: italic;
+    }
   }
 }

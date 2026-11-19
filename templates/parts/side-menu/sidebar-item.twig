@@ -1,17 +1,20 @@
 {# Individual page navigation item #}
 
 <a href="{{ node.url }}"
-   class="
-       block border-s-3 border-transparent
-       px-3 py-2
+   class="block break-words
+       border-s-3 border-s-brand-light
+       px-3 py-2 rounded-e-md leading-snug
        text-sm text-brand-dark no-underline
        transition-colors duration-150
-       hover:bg-brand-light
+       hover:bg-brand-light hover:underline
        {% if node.is_current %}
-            border-s-brand font-bold text-brand
+            !border-s-brand !font-bold underline
        {% endif %}
        {% if is_root %}
-           mb-2 text-base font-bold
+           text-base font-medium border-s-transparent rounded-md
+       {% endif %}
+       {% if is_root and node.is_current %}
+            border-none
        {% endif %}
    "
    {% if node.is_current %}aria-current="page"{% endif %}>
@@ -19,7 +22,7 @@
 </a>
 
 {% if node.children %}
-    <ul class="ms-4 border-s-3 border-brand-light ps-2">
+    <ul class="ps-4">
         {% for child in node.children %}
             <li>
                 {% include "parts/side-menu/sidebar-item.twig" with {

@@ -20,8 +20,8 @@ function ka_strings(): array {
         'header_language_label'       => [ 'Kieli / Language', 'Header' ],
 
         // Page side menu
-        'side_menu_label'             => [ 'Sivuvalikko', 'Sidemenu' ],
-        'side_navigation_label'       => [ 'Sivunavigaatio', 'Sidemenu' ],
+        'side_menu_label'             => [ 'Alasivuvalikko', 'Sidemenu' ],
+        'side_navigation_label'       => [ 'Alasivunavigaatio', 'Sidemenu' ],
 
         // Socials menu
         'socials_heading'             => [ 'Seuraa meitä', 'Common' ],

@@ -1,0 +1,16 @@
+<div {{ wrapper_attributes }}>
+    {% if roles %}
+        <div class="ka-block-board-roles">
+            {% for role in roles %}
+                <section class="ka-block-board-roles__role
+                            mb-8">
+                    <h3 class="wp-block-heading is-style-wide mb-6">{{ role.term.name }}</h3>
+
+                    {% if role.term.description %}
+                        <p>{{ role.term.description }}</p>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

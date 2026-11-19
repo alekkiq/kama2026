@@ -54,7 +54,9 @@
                     </ul>
                 </section>
 
-                <hr class="border-light-gray">
+                {% if not loop.last %}
+                    <hr class="border-light-gray">
+                {% endif %}
             {% endfor %}
         </div>
     {% endif %}

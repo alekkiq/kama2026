@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "kama/board-roles",
+  "title": "Hallitusroolit & kuvaukset",
+  "category": "kama",
+  "icon": "portfolio",
+  "description": "Listaa kaikki määritellyt hallitusroolit. Roolien muokkaus tapahtuu valikossa 'Hallituksen jäsenet' > 'Roolit' > ...",
+  "textdomain": "kama",
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}

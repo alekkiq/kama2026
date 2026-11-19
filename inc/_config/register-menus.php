@@ -91,59 +91,62 @@ add_action(
  * Finds the top-level ancestor of the current page
  * and returns its complete descendant hierarchy.
  */
-function ka_get_page_section_navigation(int $post_id): ?array
-{
-    $current_page = get_post($post_id);
+function ka_get_page_section_navigation($menu, int $post_id): ?array {
+    if (!$menu) return null;
 
-    if (!$current_page || $current_page->post_type !== 'page') {
+    // Recursively find the current page and its ancestor path
+    $find_path = function ($items, array $path = []) use (&$find_path, $post_id) {
+        foreach ($items as $item) {
+            $current_path = [...$path, $item];
+
+            // Match the current WordPress page
+            if (
+                $item->object === 'page' &&
+                (int) $item->object_id === $post_id
+            ) {
+                return $current_path;
+            }
+
+            if (!empty($item->children)) {
+                $result = $find_path($item->children, $current_path);
+
+                if ($result !== null) {
+                    return $result;
+                }
+            }
+        }
+
+        return null;
+    };
+
+    $path = $find_path($menu->items);
+
+    if (!$path) {
         return null;
     }
 
-    // Find the highest-level ancestor.
-    $ancestors = get_post_ancestors($current_page);
+    // The first item in the path is the top-level menu item
+    $root_item = $path[0];
 
-    $root_id = $ancestors
-        ? (int) end($ancestors)
-        : (int) $current_page->ID;
-
-    $root_page = get_post($root_id);
-
-    if (!$root_page) {
-        return null;
-    }
-
-    // Retrieve all descendants, ordered by menu_order.
-    $descendants = get_pages([
-        'child_of'    => $root_id,
-        'post_type'   => 'page',
-        'post_status' => 'publish',
-        'sort_column' => 'menu_order,post_title',
-        'sort_order'  => 'ASC',
-    ]);
-
-    // Group pages by their parent ID.
-    $children_by_parent = [];
-
-    foreach ($descendants as $page) {
-        $children_by_parent[$page->post_parent][] = $page;
-    }
-
-    // Recursively build the navigation tree.
-    $build_node = function ($page) use (&$build_node, $children_by_parent, $post_id) {
+    // Recursively build the navigation tree
+    $build_node = function ($item) use (&$build_node, $post_id) {
         $children = [];
 
-        foreach ($children_by_parent[$page->ID] ?? [] as $child) {
+        foreach ($item->children ?? [] as $child) {
             $children[] = $build_node($child);
         }
 
         return [
-            'id'         => $page->ID,
-            'title'      => get_the_title($page),
-            'url'        => get_permalink($page),
-            'is_current' => (int) $page->ID === $post_id,
+            'id'         => (int) ($item->object_id ?: $item->id),
+            'title'      => $item->title,
+            'url'        => $item->url,
+            'is_current' => (
+                $item->object === 'page' &&
+                (int) $item->object_id === $post_id
+            ),
             'children'   => $children,
         ];
     };
 
-    return $build_node($root_page);
+    return $build_node($root_item);
 }

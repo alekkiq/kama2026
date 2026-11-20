@@ -14,23 +14,21 @@
                                     w-full flex flex-col items-center justify-center gap-y-3">
 
                                 {# board member image #}
-                                <div class="relative w-full max-w-[300px] aspect-square
+                                <div class="kama-block-board-members__member-image
+                                         relative w-full max-w-[300px] aspect-square
                                          overflow-hidden rounded-full bg-white
-                                         border-2 border-light-gray shadow-sm">
-                                    {# decorative logo on the background of photo #}
-                                    <div
-                                        style="mask-image: url({{ theme.link }}/assets/img/logo/simple/transparent_small.png);"
-                                        class="absolute inset-0 z-0 bg-brand/15
-                                            mask-contain mask-center mask-no-repeat"
-                                    ></div>
+                                         border-2 border-light-gray
+                                         bg-center bg-contain bg-no-repeat">
                                     {% if member.image %}
                                         {% set image = Image(member.image) %}
                                         <img
-                                            src="{{ image.src }}"
+                                            src="{{ image.src|resize(300, 300) }}"
+                                            srcset="{{ image.src|resize(300, 300) }} 1x, {{ image.src|resize(600, 600) }} 2x"
+                                            width="300" height="300"
                                             alt="{{ image.alt ?: member.name }}"
                                             loading="lazy"
-                                            class="relative z-10 w-full h-full object-cover"
-                                        >
+                                            decoding="async"
+                                            class="relative z-10 w-full h-full object-cover">
                                     {% endif %}
                                 </div>
 

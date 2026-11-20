@@ -2,3 +2,9 @@
     Primarily styled with tailwind in the twig template.
     Only add rules here if something is hard with tailwind.
 */
+
+.kama-block-board-members {
+    .kama-block-board-members__member-image {
+        background: #fff var(--watermark-url) center / contain no-repeat;
+    }
+}

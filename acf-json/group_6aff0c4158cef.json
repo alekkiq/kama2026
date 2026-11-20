@@ -1,0 +1,49 @@
+{
+    "key": "group_6aff0c4158cef",
+    "title": "Nykyinen hallitus",
+    "fields": [
+        {
+            "key": "field_6aff0c42ae492",
+            "label": "",
+            "name": "on_current_board",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Merkitse tämä, jos kyseinen henkilö on kuluvan vuoden hallituksessa. Hallituskauden jälkeen klikkaa tämä pois, jos henkilö alumnisoituu.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "On kuluvan vuoden hallituksen jäsen (tai varajäsen)",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "board_member"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1795099835
+}

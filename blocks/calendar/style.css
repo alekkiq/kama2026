@@ -14,7 +14,8 @@
         }
     }
 
-    .ka-block-calendar__agenda {
+    .ka-block-calendar__agenda,
+    [data-calendar-content] {
         &.is-loading {
             opacity: 0.6;
             pointer-events: none;

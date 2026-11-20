@@ -1,4 +1,4 @@
-<div class="min-w-0 flex flex-col min-h-0 py-4 px-3 rounded-md shadow-md
+<div class="min-w-0 flex flex-col min-h-0 py-4 px-3 rounded-md
         {% if is_today %} bg-violet-lightest{% else %} bg-brand-lightest{% endif %}">
 
     <div class="ka-block-calendar__agenda-header
@@ -18,14 +18,14 @@
             {% endif %}
         </h3>
 
-        <time class="text-lead ps-4 border-s-5 border-brand-light font-light">
+        <time class="text-lead ps-4 border-s-3 border-brand-light font-light">
             {{ selected_date|date("d.m.Y") }}
         </time>
     </div>
 
     <div
         class="ka-block-calendar__agenda-content
-            flex flex-col gap-y-4 min-h-0 flex-auto
+            flex flex-col gap-y-2 min-h-0 flex-auto
         {% if agenda_has_items %} overflow-y-auto overscroll-contain{% else %} overflow-y-hidden{% endif %}"
         data-agenda-content>
         {% if agenda_has_items %}

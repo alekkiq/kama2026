@@ -2,20 +2,6 @@
          p-1"
      data-calendar-month="{{ month }}">
 
-    {#
-    <div class="calendar-weekdays
-            grid grid-cols-[repeat(7,_minmax(0,_1fr))] grid-rows-[repeat(6,_minmax(0,_auto)]"
-         aria-hidden="true">
-        {% for weekday in weekdays %}
-            <div class="calendar-weekday
-                    min-w-0 flex items-center justify-center
-                    capitalize font-semibold">
-                {{ weekday.short }}
-            </div>
-        {% endfor %}
-    </div>
-    #}
-
     <div class="calendar-weeks
         grid grid-cols-[repeat(7,_minmax(0,_1fr))] grid-rows-[repeat(6,_minmax(0,_auto))] gap-1.5">
 

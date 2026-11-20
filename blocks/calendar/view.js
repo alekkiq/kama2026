@@ -196,6 +196,8 @@ function initCalendars() {
             if (month === currentMonth || isBusy) return;
 
             setBusy(true);
+            calendarContent.classList.add("is-loading");
+            calendarContent.setAttribute("aria-busy", "true");
 
             try {
                 const url = new URL(
@@ -242,6 +244,8 @@ function initCalendars() {
 
             } finally {
                 setBusy(false);
+                calendarContent.classList.remove("is-loading");
+                calendarContent.removeAttribute("aria-busy");
             }
         }
 

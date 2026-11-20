@@ -8,5 +8,11 @@
             document.documentElement.classList.add('no-animate');
         }
     </script>
+    <style>
+        :root {
+            --theme-url: {{ theme.link }};
+            --watermark-url: url({{ theme.link ~ "/assets/img/logo/simple/watermark.svg"}})
+        }
+    </style>
     {{ function('wp_head') }}
 </head>

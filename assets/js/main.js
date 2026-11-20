@@ -3,8 +3,13 @@
  * this is the file that will be compiled and enqueued in the theme.
  */
 
+// necessary imports
 import "./accessibility.js";
 import "./disclosure-menu.js";
+
+import "./alert-banner.js";
+import "./decorations.js";
+import "./animations.js";
 
 const header = document.querySelector('#site-header');
 const menu = document.querySelector('#mobile-menu');
@@ -23,6 +28,3 @@ window.addEventListener('scroll', updateMenuHeight, { passive: true });
 window.addEventListener('resize', updateMenuHeight);
 
 updateMenuHeight();
-
-import "./alert-banner.js";
-import "./decorations.js";

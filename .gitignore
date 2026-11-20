@@ -4,6 +4,7 @@ npm-debug.log
 yarn.lock
 vendor
 assets/dist/
+build/
 .env
 
 # IDE specific folders

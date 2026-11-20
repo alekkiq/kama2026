@@ -1,7 +1,32 @@
 /**
- * Background binary 0s and 1s low opacity decoration
+ * This file contains necessary javascript for elements that are intended
+ * as purely decorative. Add nothing else!
  */
 
+/**
+ * Hero heading underline width fix
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    const h1 = document.getElementById('hero-heading');
+    if (!h1) return; // pages without a hero heading
+
+    const update = () => {
+        const range = document.createRange();
+        range.selectNodeContents(h1);
+        const rects = [...range.getClientRects()];
+        if (!rects.length) return;
+        const widest = Math.max(...rects.map((r) => r.width));
+        h1.style.setProperty('--text-w', `${widest}px`);
+    };
+
+    update();
+    new ResizeObserver(update).observe(h1);
+    document.fonts?.ready.then(update);
+});
+
+/**
+ * Background binary 0s and 1s low opacity decoration
+ */
 document.addEventListener('DOMContentLoaded', () => {
     const els = [...document.querySelectorAll('[data-parallax]')];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');

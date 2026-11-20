@@ -59,3 +59,9 @@
   // 3.4.0: Fix spacing for small screens and 200% font size.
   width: 100% !important;
 }
+
+#editor-content.is-layout-constrained {
+  > :not(.alignfull):not(.alignleft):not(.alignright) {
+    margin-inline: 0 !important;
+  }
+}

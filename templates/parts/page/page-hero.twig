@@ -9,7 +9,8 @@
          ),
          url('{{ theme.link }}/assets/img/hero-bg.png');">
 
-    <div class="alignwide flex flex-col gap-y-4 menu:gap-y-6">
+    <div class="alignwide is-layout-constrained
+            flex flex-col gap-y-4 menu:gap-y-6">
         {# breadcrumbs only if page has a parent #}
         {% if post.post_parent %}
             <div class="text-white text-small inline-flex items-center justify-center mx-auto">

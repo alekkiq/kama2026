@@ -45,6 +45,7 @@ export default defineConfig({
                 main: resolve(themeRoot, 'assets/js/main.js'),
                 tailwind: resolve(themeRoot, 'assets/css/tailwind.css'),
                 styles: resolve(themeRoot, 'assets/css/main.scss'),
+                editor: resolve(themeRoot, 'assets/css/editor.css'),
                 ...blockEntries
             },
             output: {

@@ -1,0 +1,10 @@
+/*
+Styles for the editor views
+*/
+
+.editor-post-title__input {
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    font-size: var(--wp--preset--font-size--heading-md);
+    border-bottom: 1px solid var(--wp--preset--color--dark-gray);
+}

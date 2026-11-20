@@ -100,14 +100,25 @@ Available variables:
                             focus-visible:outline-offset-4"
                        href="{{ post.link }}">
 
-                        <div class="kama-block-latest-posts__item-image overflow-hidden">
+                        {% set has_thumb = post.thumbnail is not empty %}
+                        <div class="kama-block-latest-posts__item-image overflow-hidden {{ not has_thumb ? ' bg-cover bg-center' : '' }}"
+                            {% if not has_thumb %}
+                                style="
+                                    background-image: linear-gradient(
+                                    rgb(10 25 43 / 66.6%),
+                                    rgb(10 25 43 / 66.6%)
+                                    ),
+                                    url('{{ theme.link }}/assets/img/hero-bg.png');"
+                            {% endif %}
+                        >
                             <img
-                                    class="block w-full aspect-[3_/_2] object-cover
-                                    transition-transform duration-300 ease
-                                    group-hocus:scale-[1.03]
-                                    motion-reduce:transition-none"
-                                    src="{{ post.thumbnail.src }}"
-                                    alt="{{ post.thumbnail.alt|default('')|e }}">
+                                class="block w-full aspect-[3_/_2]
+                                   {{ has_thumb ? 'object-cover' : 'object-contain p-4' }}
+                                   transition-transform duration-300 ease
+                                   group-hocus:scale-[1.03]
+                                   motion-reduce:transition-none"
+                                src="{{ has_thumb ? post.thumbnail.src : theme.link ~ '/assets/img/logo/simple/small.png' }}"
+                                alt="{{ has_thumb ? post.thumbnail.alt|default('')|e : '' }}">
                         </div>
 
                         <div class="kama-block-latest-posts__item-content

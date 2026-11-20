@@ -28,11 +28,11 @@
 }
 
 .skip-link {
-  @apply -left-96;
+  left: -24rem;
 
   &:focus {
-    @apply left-0.5;
-    @apply right-auto;
+    inset-inline-start: 0.125rem;
+    inset-inline-end: auto;
   }
 }
 

@@ -39,7 +39,7 @@
                     {% else %}
                         <span class="text-lead font-medium">{{- hours.season -}}:</span>
                         <ul>
-                            {% for date in hours.dates|slice(0, 3) %}
+                            {% for date in hours.dates|slice(0, option("office_hours_shown")|number_format(0, '.', '')) %}
                                 <li class="font-bold">{{ date|e }}, {{ hours.time }}</li>
                             {% endfor %}
                         </ul>

@@ -62,6 +62,7 @@ ka_register_options_page([
             'fields' => [
                 [ 'name' => 'office_season_en', 'label' => 'Lukukausi (EN)', 'placeholder' => 'Autumn 2026' ],
                 [ 'name' => 'office_season_fi', 'label' => 'Lukukausi (FI)', 'placeholder' => 'Syksy 2026' ],
+                [ 'name' => 'office_hours_shown', 'label' => 'Montako näytetään korkeintaan (Footer)?', 'type' => 'number' ],
                 [ 'name' => 'office_start', 'label' => 'Alkaa',    'type' => 'time' ],
                 [ 'name' => 'office_end',   'label' => 'Päättyy',  'type' => 'time' ],
                 [
@@ -69,7 +70,7 @@ ka_register_options_page([
                     'label'        => 'Päivämäärät',
                     'type'         => 'textarea',
                     'rows'         => 10,
-                    'instructions' => 'One date per line, format <code>YYYY-MM-DD</code>. Invalid lines are dropped, dates are sorted automatically, and past dates are hidden on the site.',
+                    'instructions' => 'Lisää toimiston päivämääriä tähän 1 per rivi muodossa <code>YYYY-MM-DD</code>. Väärässä muodossa olevia aikoja ei näytetä, ja menneet ajat otetaan automaattisesti pois näkyvistä.',
                     'placeholder'  => "2026-09-09\n2026-09-24",
                     'sanitize_callback' => function ($value) {
                         $dates = [];

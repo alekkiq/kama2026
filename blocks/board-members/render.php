@@ -34,7 +34,7 @@ $groups = [
         "members" => [],
     ],
     "board" => [
-        "title"   => __("Hallitus", "kama"),
+        "title"   => __("Muu hallitus", "kama"),
         "members" => [],
     ],
     "deputies" => [

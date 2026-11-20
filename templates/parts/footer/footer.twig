@@ -20,7 +20,7 @@
         <div class="footer-right grid gap-x-4 gap-y-10 menu:gap-y-4 my-auto lg:grid-cols-[minmax(0,20rem)_auto] items-start menu:justify-end">
             {# Contact info #}
             <section class="flex flex-col text-center h-full gap-y-5 menu:text-start bg-white/5 px-8 py-4 menu:py-6 rounded-md">
-                <h3 class="wp-block-heading is-style-wide is-style-wide--1">{{- pll("footer_contact_heading") -}}</h3>
+                <h3 class="wp-block-heading font-stretch-semi-expanded">{{- pll("footer_contact_heading") -}}</h3>
                 <div class="flex flex-col gap-y-2">
                     <p>{{- option("email")|e -}}</p>
                     <p>{{- option("campus")|e -}}</p>
@@ -31,7 +31,7 @@
             {# Office hours #}
             {% set hours = office_hours() %}
             <section class="flex flex-col text-center h-full gap-y-5 menu:text-start bg-white/5 px-8 py-4 menu:py-6 rounded-md">
-                <h3 class="wp-block-heading is-style-wide is-style-wide--1">{{- pll("footer_hours_heading") -}}</h3>
+                <h3 class="wp-block-heading font-stretch-semi-expanded">{{- pll("footer_hours_heading") -}}</h3>
                 <div class="flex flex-col gap-y-2">
                     {% if not hours.dates %}
                         <span class="text-lead font-medium">{{- pll("footer_hours_tba") -}}</span>

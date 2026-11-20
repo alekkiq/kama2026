@@ -14,5 +14,10 @@
             --watermark-url: url({{ theme.link ~ "/assets/img/logo/simple/watermark.svg"}})
         }
     </style>
+
+    {#
+        RankMath SEO handles most of the other stuff required in the <head>
+    #}
+
     {{ function('wp_head') }}
 </head>

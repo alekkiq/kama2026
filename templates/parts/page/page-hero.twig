@@ -1,6 +1,6 @@
-<div class="page-hero alignfull
+<div class="page-hero alignfull wrapper
         relative isolate flex flex-col items-center justify-center
-        min-h-[40dvh] pt-6 pb-10 mb-4 menu:mb-8 lg:mb-12 xl:mb-16 bg-brand-dark
+        min-h-[45dvh] pt-6 pb-10 mb-4 menu:mb-8 lg:mb-12 xl:mb-16 bg-brand-dark
         bg-cover bg-center bg-no-repeat"
      style="
          background-image: linear-gradient(
@@ -13,7 +13,7 @@
             flex flex-col gap-y-4 menu:gap-y-6">
         {# breadcrumbs only if page has a parent #}
         {% if post.post_parent %}
-            <div class="text-white text-small inline-flex items-center justify-center mx-auto">
+            <div class="text-white text-small inline-flex items-center justify-center mx-auto !w-max">
                 {% include "parts/header/breadcrumbs.twig" %}
             </div>
         {% endif %}

@@ -101,7 +101,8 @@ Available variables:
                        href="{{ post.link }}">
 
                         {% set has_thumb = post.thumbnail is not empty %}
-                        <div class="kama-block-latest-posts__item-image overflow-hidden {{ not has_thumb ? ' bg-cover bg-center' : '' }}"
+                        <div class="kama-block-latest-posts__item-image
+                                overflow-hidden rounded-ss-lg rounded-ee-lg {{ not has_thumb ? ' bg-cover bg-center' : '' }}"
                             {% if not has_thumb %}
                                 style="
                                     background-image: linear-gradient(
@@ -128,7 +129,7 @@ Available variables:
                             {% if post.category %}
                                 <span class="post-category
                                         absolute top-0 inset-s-0 my-auto
-                                        w-fit rounded-ee-sm px-2 py-1
+                                        w-fit rounded-ee-sm rounded-ss-lg px-2 py-1
                                         bg-violet text-white
                                         font-accent text-tag font-semibold
                                         tracking-[0.01em]

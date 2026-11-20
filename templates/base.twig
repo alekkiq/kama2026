@@ -35,7 +35,9 @@
                 {% endblock %}
             </div>
 
-            <div id="site-footer" class="footer-container alignfull bg-brand">
+            <div id="site-footer" class="footer-container alignfull
+                                    bg-brand relative [--edge:4rem] md:[--edge:6rem] mt-[calc(var(--edge)_+_1.5rem)] menu:mt-[calc(var(--edge)_+_3rem)]">
+                {% include "parts/decoration/footer-edge.twig" with { edge: 1} %}
                 {% include "parts/footer/footer.twig" %}
             </div>
         </div>

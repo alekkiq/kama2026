@@ -1,8 +1,9 @@
-<footer class="wrapper w-full pb-6 relative text-white overflow-clip isolate">
+<footer class="wrapper w-full pb-6 relative text-white isolate">
     {# decorative: clips the logo slightly on mobile #}
-    <div class="alignfull absolute top-0 bg-white h-12 w-full menu:hidden"></div>
-
-    <div class="alignwide relative grid items-center justify-center gap-x-8 gap-y-10 pb-8 menu:py-8 menu:grid-cols-[24rem_1fr]">
+    {#
+        <div class="alignfull absolute top-0 bg-white h-12 w-full menu:hidden"></div>
+    #}
+    <div class="alignwide relative grid items-center justify-center gap-x-8 gap-y-10 pb-8 pt-2 menu:py-8 menu:grid-cols-[24rem_1fr]">
 
         {# Brand and socials menu #}
         <div class="footer-left w-fit flex flex-col items-center justify-center text-center gap-y-4 text-white">
@@ -49,10 +50,10 @@
 
         {# Decorative watermark on the background #}
         <div aria-hidden="true"
-             class="pointer-events-none select-none absolute -z-[10] -right-24 -bottom-24 w-[24rem] aspect-square
+             class="pointer-events-none select-none absolute -z-[10] -right-36 menu:-right-24 -bottom-16 menu:-top-4 w-[24rem] aspect-square
             bg-[color-mix(in_srgb,white_3%,var(--wp--preset--color--brand))]"
-             style="-webkit-mask: url({{ theme.link }}/assets/img/logo/simple/transparent_reverse.png) center / contain no-repeat;
-                     mask: url({{ theme.link }}/assets/img/logo/simple/transparent_reverse.png) center / contain no-repeat;"></div>
+             style="-webkit-mask: url({{ theme.link }}/assets/img/logo/simple/vector.svg) center / contain no-repeat;
+                     mask: url({{ theme.link }}/assets/img/logo/simple/vector.svg) center / contain no-repeat;"></div>
     </div>
 
     <div class="alignwide flex flex-col menu:flex-row items-center justify-between py-4 border-t border-white">

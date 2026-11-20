@@ -403,8 +403,14 @@ unset($ka_name);
 /**
  * UI strings and date formats per language. Languages without their own list fall back to Finnish.
  */
-
 function ka_calendar_ui(string $lang): array {
+    static $cache = [];
+
+    $lang = ka_calendar_lang($lang);
+    if (isset($cache[$lang])) {
+        return $cache[$lang];
+    }
+
     $translations = [
         "fi" => [
             "months" => [
@@ -438,30 +444,51 @@ function ka_calendar_ui(string $lang): array {
 
     $ui = $translations[$lang] ?? $translations["fi"];
 
-    return array_merge($ui, [
-        "date_format"  => get_option("date_format"),
-        "time_format"  => get_option("time_format"),
+    $strings = ka_calendar_with_locale($lang, fn() => [
+        "date_format"     => get_option("date_format"),
+        "time_format"     => get_option("time_format"),
 
-        "todays_events"=> __("Today's events", "kama"),
-        "events_of_day" => __("Events for the day", "kama"),
+        "todays_events"   => __("Today's events", "kama"),
+        "events_of_day"   => __("Events for the day", "kama"),
         "no_events_today" => __("No events today.", "kama"),
-
-        "today_label"        => __("Today", "kama"),
-
-        "prev"         => __("Previous month", "kama"),
-        "next"         => __("Next month", "kama"),
-        "select_label" => __("Month", "kama"),
-        "more"         => __("+%d", "kama"),
-        "more_label"   => __("Show all entries", "kama"),
-        "day_open"     => __("Show entries for this day", "kama"),
-        "close"        => __("Close", "kama"),
-        "legend"       => __("Colour key", "kama"),
-        "read_more"    => __("More information", "kama"),
-        "empty_day"    => __("No events on the selected day.", "kama"),
-        "error"        => __("Loading the calendar failed. Please try again.", "kama"),
+        "today_label"     => __("Today", "kama"),
+        "prev"            => __("Previous month", "kama"),
+        "next"            => __("Next month", "kama"),
+        "select_label"    => __("Month", "kama"),
+        "more"            => __("+%d", "kama"),
+        "more_label"      => __("Show all entries", "kama"),
+        "day_open"        => __("Show entries for this day", "kama"),
+        "close"           => __("Close", "kama"),
+        "legend"          => __("Colour key", "kama"),
+        "read_more"       => __("More information", "kama"),
+        "empty_day"       => __("No events on the selected day.", "kama"),
+        "error"           => __("Loading the calendar failed. Please try again.", "kama"),
     ]);
+
+    return $cache[$lang] = array_merge($ui, $strings);
 }
 
+/**
+ * Runs $fn with WordPress's locale switched to the Polylang language $lang.
+ */
+function ka_calendar_with_locale(string $lang, callable $fn) {
+    $locale = null;
+
+    if (function_exists("PLL") && PLL()->model) {
+        $language = PLL()->model->get_language($lang);
+        $locale   = $language ? $language->locale : null;
+    }
+
+    $switched = $locale ? switch_to_locale($locale) : false;
+
+    try {
+        return $fn();
+    } finally {
+        if ($switched) {
+            restore_previous_locale();
+        }
+    }
+}
 
 /**
  * First day of the earliest and of the latest month the calendar may show (site timezone).
@@ -591,11 +618,9 @@ function ka_calendar_day_context(string $date, string $lang = ""): array {
     return [
         "selected_date"    => $date,
         "is_today"         => $date === $today,
-        "items"            => $items,
-        "has_items"        => !empty($items),
-        "strings"           => $ui,
+        "agenda_items"     => $items,
         "agenda_has_items" => !empty($items),
-        "empty_text"        => __("No calendar entries.", "kama"),
+        "strings"          => $ui,
     ];
 }
 
@@ -669,7 +694,7 @@ function ka_calendar_month_context(string $month, string $lang): array {
         "weeks"       => array_chunk($cells, 7),
         "max_visible" => KA_CALENDAR_MAX_VISIBLE,
         "strings"     => $ui,
-    ];
+    ] + ka_calendar_month_navigation($month, $lang);
 }
 
 /* =========================================================================
@@ -717,25 +742,16 @@ add_action("rest_api_init", function () {
             "lang"  => ["required" => false],
         ],
         "callback" => function (WP_REST_Request $request) {
-            $month = (string) $request["month"];
-            $lang  = (string) $request["lang"];
-
-            $context = Timber::context();
-
-            $context += ka_calendar_month_context($month, $lang);
-            $context += ka_calendar_month_navigation($month, $lang);
+            $context = Timber::context() + ka_calendar_month_context((string) $request["month"], (string) $request["lang"]);
 
             return rest_ensure_response([
-                "month"             => $context["month"],
-                "label"             => $context["label"],
-                "html"              => Timber::compile(
-                    "blocks/calendar/calendar-month.twig",
-                    $context
-                ),
-                "prev_month"        => $context["prev_month"],
-                "next_month"        => $context["next_month"],
-                "prev_month_label"  => $context["prev_month_label"],
-                "next_month_label"  => $context["next_month_label"],
+                "month"            => $context["month"],
+                "label"            => $context["label"],
+                "html"             => Timber::compile("blocks/calendar/calendar-month.twig", $context),
+                "prev_month"       => $context["prev_month"],
+                "next_month"       => $context["next_month"],
+                "prev_month_label" => $context["prev_month_label"],
+                "next_month_label" => $context["next_month_label"],
             ]);
         },
     ]);
@@ -751,28 +767,13 @@ add_action("rest_api_init", function () {
             "lang" => ["required" => false],
         ],
         "callback" => function (WP_REST_Request $request) {
-            $date = (string) $request["date"];
-            $lang = (string) $request["lang"];
-
-            $agenda = ka_calendar_day_context($date, $lang);
-
-            $context = Timber::context();
-
-            $context["selected_date"]    = $agenda["selected_date"];
-            $context["is_today"]         = $agenda["is_today"];
-            $context["agenda_items"]     = $agenda["items"];
-            $context["agenda_has_items"] = $agenda["has_items"];
-            $context["strings"]          = $agenda["strings"];
-            $context["empty_text"]       = $agenda["empty_text"];
+            $day = ka_calendar_day_context((string) $request["date"], (string) $request["lang"]);
 
             return rest_ensure_response([
-                "date"      => $agenda["selected_date"],
-                "has_items" => $agenda["has_items"],
-                "is_today"  => $agenda["is_today"],
-                "html"      => Timber::compile(
-                    "blocks/calendar/calendar-agenda.twig",
-                    $context
-                ),
+                "date"      => $day["selected_date"],
+                "has_items" => $day["agenda_has_items"],
+                "is_today"  => $day["is_today"],
+                "html"      => Timber::compile("blocks/calendar/calendar-agenda.twig", Timber::context() + $day),
             ]);
         },
     ]);

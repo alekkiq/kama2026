@@ -25,6 +25,12 @@
     }
   }
 
+  &:hover, &:focus-visible {
+    .wp-block-button__link {
+      text-decoration: underline;
+    }
+  }
+
   // specific style tweaks
   &.is-style-default {
     .wp-block-button__link {

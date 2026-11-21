@@ -1,0 +1,74 @@
+<div class="post-hero alignfull wrapper
+        relative z-[1] isolate flex flex-col items-center justify-center
+        min-h-[42.5dvh] pt-6 pb-14 bg-brand-dark
+        bg-cover bg-center bg-no-repeat
+        {% if not post.thumbnail %} !py-6{% endif %}"
+     style="
+             background-image: linear-gradient(
+             rgb(10 25 43 / 66.6%),
+             rgb(10 25 43 / 66.6%)
+             ),
+             url('{{ theme.link }}/assets/img/hero-bg.png');">
+
+    <div class="alignwide is-layout-constrained
+            relative
+            flex flex-col gap-y-4 menu:gap-y-6">
+        <div class="text-white text-small inline-flex items-center justify-center mx-auto !w-max">
+            {% include "parts/header/breadcrumbs.twig" %}
+        </div>
+
+        {# Post categories #}
+        {% if post.categories %}
+            <ul class="flex items-center justify-center flex-wrap gap-2
+                    !max-w-1/2 !mt-0">
+                {% for category in post.categories %}
+                    <li>
+                        <a
+                            href="{{ site.link }}/{{ category.slug }}"
+                            class="block bg-brand text-white no-underline
+                                px-4 py-1 rounded-full border border-transparent
+                                font-accent uppercase font-medium text-tag
+                                transition-colors duration-250
+                                hover:bg-brand-dark hover:underline hover:border-white">
+                            {{- category.name -}}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {# Post heading #}
+        <h1 id="hero-heading"
+            class="wp-block-heading
+                !mt-0 !mb-12 relative font-stretch-expanded
+                !text-[calc(var(--wp--preset--font-size--heading-xl)_*_0.75)]
+                text-white text-center
+                text-balance hyphens-auto [hyphenate-limit-chars:12_5_5] break-words
+                after:absolute after:h-[4px] after:w-[calc(var(--text-w,100%)*0.5)] after:bg-white after:rounded-full
+                after:inset-x-0 after:-bottom-6 after:mx-auto">
+            {{- post.title -}}
+        </h1>
+
+        {# Post meta (date, reading time, author(?) #}
+        <div class="flex items-center justify-center gap-x-6 !mt-0 !mb-6
+                text-white">
+            <time class="inline-flex items-center gap-x-2">
+                <span class="block size-5">
+                    {% include "icons/calendar.twig" %}
+                </span>
+                {{- post.date -}}
+            </time>
+            <span aria-hidden="true" class="w-[2px] h-[1em] bg-white"></span>
+            {% if post.meta('post_author_board') %}
+                {% set author = post.meta('post_author_board') %}
+                <span class="inline-flex items-center gap-x-2">
+                    <span class="block size-5">
+                        {% include "icons/user.twig" %}
+                    </span>
+                    {{- author.post_title|e -}}
+                </span>
+            {% endif %}
+        </div>
+
+    </div>
+</div>

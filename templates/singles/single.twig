@@ -1,0 +1,26 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <main class="wrapper single {{ post.post_type }}-{{ post.id }} single-{{ post.post_type }}">
+        {# hero #}
+        {% include "parts/single/post-hero.twig" %}
+
+        {% if post.thumbnail %}
+            <div class="-mt-12 mb-6 relative z-[2]">
+                <img
+                    src="{{ post.thumbnail.src }}"
+                    alt="{{ post.thumbnail.alt }}"
+                    class="object-cover object-top aspect-[5_/_3] rounded-lg">
+            </div>
+        {% endif %}
+        <article id="editor-content"
+                 class="is-layout-constrained
+                    min-w-0 menu:bg-white border-light-gray
+                    menu:px-4 menu:py-6 menu:border-2 menu:rounded-b-xl
+                    lg:px-8">
+            {{ post.content }}
+        </article>
+
+        {% include "parts/single/attachments.twig" %}
+    </main>
+{% endblock %}

@@ -1,5 +1,10 @@
-{# RankMath SEO breadcrumbs block #}
+{#
+    RankMath SEO breadcrumbs block
+    Styling varies a bit depending on if rendered on a page vs post
+#}
 
-<span aria-hidden="true" class="pe-3 font-semibold">[</span>
-{{ fn('rank_math_the_breadcrumbs') }}
-<span aria-hidden="true" class="ps-3 font-semibold">]</span>
+<div class="inline-flex items-center justify-center">
+    <span aria-hidden="true" class="pe-3 font-semibold">[</span>
+    {{ fn('rank_math_the_breadcrumbs') }}
+    <span aria-hidden="true" class="ps-3 font-semibold">]</span>
+</div>

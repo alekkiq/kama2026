@@ -1,0 +1,64 @@
+{
+    "key": "group_6b00a65686af3",
+    "title": "Kirjoittaja",
+    "fields": [
+        {
+            "key": "field_6b00a6571e432",
+            "label": "Julkaisun kirjoittaja",
+            "name": "post_author_board",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "Sivuston hallintaan ei ole määritelty jokaiselle hallituslaiselle omaa käyttäjää, joten valitse tästä kenen hallituslaisen \"nimissä\" julkaisu on.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "board_member"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "return_format": "object",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "event"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1795204871
+}

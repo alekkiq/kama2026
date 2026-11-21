@@ -9,12 +9,32 @@
 
 // phpcs:disable
 add_filter( 'allowed_block_types_all', 'ka_set_default_blocks', 10, 2 );
+add_filter( 'use_block_editor_for_post_type', 'ka_set_classic_editor_for_post_types', 10, 2 );
 // add_filter( 'allowed_block_types_all', 'ka_set_wc_blocks', 15, 2 );
 // add_filter( 'allowed_block_types_all', 'ka_set_ld_blocks', 15, 2 );
 // add_filter( 'allowed_block_types_all', 'ka_set_cap_based_blocks', 15, 2 );
 // phpcs:enable
 // add_filter( 'block_editor_settings_all', 'ka_default_block_template' );
 
+/**
+ * Disable the gutenberg block editor from post types.
+ *
+ * Post-types to disable: Post (Default), Event (Custom)
+ *
+ * @param $use_block_editor
+ * @param $post_type Post type to turn to classic editor
+ * @return $use_block_editor
+ */
+function ka_set_classic_editor_for_post_types( $use_block_editor, $post_type ) {
+    $post_types = [
+        "post",
+        "event",
+    ];
+
+    if (in_array($post_type, $post_types, true)) return false;
+
+    return $use_block_editor;
+}
 
 /**
  * Filters the settings to pass to the block editor for all editor type.

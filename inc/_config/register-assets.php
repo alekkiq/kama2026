@@ -65,6 +65,7 @@ add_action( 'enqueue_block_assets', 'ka_primary_enqueue' );
 add_action( 'wp_enqueue_scripts', 'ka_default_enqueue' );
 add_action( 'after_setup_theme', 'ka_editor_styles' );
 add_action( 'after_setup_theme', 'ka_conditional_block_styles' );
+add_action( 'admin_enqueue_scripts', 'ka_admin_enqueue_scripts' );
 add_action( 'enqueue_block_editor_assets', 'ka_editor_scripts' );
 
 /**
@@ -198,6 +199,35 @@ function ka_conditional_block_styles(): void {
     }
 }
 
+add_action('wp_enqueue_scripts', function () {
+    if (!is_singular(['post', 'event'])) {
+        return;
+    }
+
+    if (has_blocks(get_post()->post_content)) {
+        return;
+    }
+
+    $directory = get_theme_file_path('/assets/dist/css/blocks/');
+
+    foreach (glob($directory . '*.css') as $file) {
+        $block_file = pathinfo($file, PATHINFO_FILENAME);
+
+        $src = ka_asset_url(
+            'assets/css/_blocks/' . $block_file . '.scss'
+        );
+
+        if (!$src) {
+            continue;
+        }
+
+        wp_enqueue_style(
+            'theme-' . str_replace('-', '-', $block_file),
+            $src
+        );
+    }
+});
+
 /**
  * Load supplemental block editor styles.
  */
@@ -221,4 +251,34 @@ function ka_editor_scripts() {
         wp_get_theme()->get( 'Version' ),
         true
     );
+}
+
+/**
+ * Enqueue admin only editor JS
+ */
+function ka_admin_enqueue_scripts($hook) {
+    if (!in_array($hook, ["post.php", "post-new.php"], true)) return;
+
+    $screen = get_current_screen();
+
+    if (!$screen || !in_array($screen->post_type, ["post", "event"], true)) return;
+
+    wp_enqueue_media();
+
+    $directory = get_template_directory() . "/assets/js/admin";
+    $uri = get_template_directory_uri() . "/assets/js/admin";
+
+    if (!is_dir($directory)) return;
+
+    foreach (glob($directory . "/*.js") as $file) {
+        $filename = basename($file, ".js");
+
+        wp_enqueue_script(
+            "ka-admin-" . $filename,
+            $uri . "/" . basename($file),
+            [],
+            filemtime($file),
+            true
+        );
+    }
 }

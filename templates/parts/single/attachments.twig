@@ -1,0 +1,49 @@
+{% if attachment_groups %}
+    <section class="post-attachments
+                flex flex-col gap-y-4 bg-white
+                my-6 menu:px-4 menu:py-6 lg:px-4
+                menu:border-2 menu:rounded-xl border-light-gray menu:border-2">
+        <h3 class="wp-block-heading font-stretch-semi-expanded">
+            {{- pll('attachments')|e -}}
+        </h3>
+        {% for group in attachment_groups %}
+            <details class="post-attachments__group
+                        group rounded-sm border-2 border-light-gray">
+                <summary class="list-none cursor-pointer rounded-sm
+                            flex items-center justify-between
+                            px-4 py-3 font-semibold
+                            hover:bg-white-dark
+                            [&::-webkit-details-marker]:hidden">
+                    {{- group.title -}}
+                    <span class="size-4 transition-transform duration-200 group-open:rotate-180">
+                        {% include "icons/chevron.twig" %}
+                    </span>
+                </summary>
+
+                <div class="post-attachments__content
+                        flex flex-col gap-4
+                        px-4 py-3">
+                    {% for file in group.files %}
+                        <div class="flex flex-col gap-y-4">
+                            {% if file.mime_type == 'application/pdf' %}
+                                <iframe
+                                    src="{{ file.url }}"
+                                    title="{{ file.title }}"
+                                    class="aspect-[2_/_1] w-full"
+                                ></iframe>
+                            {% endif %}
+
+                            <div class="flex items-center justify-between flex-wrap">
+                                <a href="{{ file.url }}" target="_blank" rel="noopener">{{ file.title }}</a>
+                                <a href="{{ file.url }}" download>{{- pll('download')|e -}}</a>
+                            </div>
+                        </div>
+                        {% if not loop.last %}
+                            <hr class="border-light-gray">
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </details>
+        {% endfor %}
+    </section>
+{% endif %}

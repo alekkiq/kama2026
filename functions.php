@@ -45,7 +45,12 @@ require_once "inc/options/register-options-pages.php";
 require_once "inc/options/helpers.php";
 
 /**
- * Blocks and block specific code
+ * Admin panel related imports
+ */
+require_once "inc/admin/attachments.php";
+
+/**
+ * Blocks and block specific imports
  */
 require_once "inc/_config/register-blocks.php";
 require_once "inc/blocks/calendar.php";

@@ -40,7 +40,11 @@ function ka_strings(): array {
         'footer_credits'              => [ 'Tiedot', 'Footer' ],
 
         'scroll_top_label'            => [ 'Palaa alkuun', 'Common' ],
-        'read_more'                   => [ 'Lue lisää', 'Common' ]
+        'read_more'                   => [ 'Lue lisää', 'Common' ],
+
+        // Posts/Events
+        'attachments'                 => [ 'Liitteet', 'Post' ],
+        'download'                    => [ 'Lataa tiedosto', 'Post' ],
     ];
 }
 

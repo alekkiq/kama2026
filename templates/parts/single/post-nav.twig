@@ -3,14 +3,14 @@
         {% for p in [post.prev, post.next] %}
             {% if p %}
                 <a href="{{ p.link }}"
-                   class="block rounded-xl border-2 border-light-gray bg-white p-4 no-underline
+                   class="group block text-black rounded-xl border-2 border-light-gray bg-white p-4 no-underline
                           transition-colors hover:border-brand
                           {{ loop.last ? 'menu:text-right' : '' }}">
                     <span class="block font-accent uppercase text-tag opacity-70">
                         {{ loop.first ? pll('previous') : pll('next') }}
                     </span>
                     <span class="inline-flex items-center gap-x-3">
-                        <span class="font-semibold">{{ p.title }}</span>
+                        <span class="font-semibold group-hocus:underline">{{ p.title }}</span>
                         <span class="size-4 block">{% include "icons/arrow-angled.twig" %}</span>
                     </span>
                 </a>

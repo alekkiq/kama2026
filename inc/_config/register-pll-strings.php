@@ -41,10 +41,20 @@ function ka_strings(): array {
 
         'scroll_top_label'            => [ 'Palaa alkuun', 'Common' ],
         'read_more'                   => [ 'Lue lisää', 'Common' ],
+        'previous'                    => [ 'Edellinen', 'Common' ],
+        'next'                        => [ 'Seuraava', 'Common' ],
 
         // Posts/Events
         'attachments'                 => [ 'Liitteet', 'Post' ],
+        'attachments_intro'           => [ 'Julkaisun liitetiedostot', 'Post' ],
         'download'                    => [ 'Lataa tiedosto', 'Post' ],
+        'keywords'                    => [ 'Avainsanat', 'Post' ],
+        'reading_minutes'             => [ 'minuutti', 'Post' ],
+
+        // Events
+        'event_date'                  => [ 'Päivämäärä', 'Event' ],
+        'event_time'                  => [ 'Kellonaika', 'Event' ],
+        'event_location'              => [ 'Paikka', 'Event' ],
     ];
 }
 

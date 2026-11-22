@@ -109,3 +109,25 @@ function ka_banner(): array {
         "external_link" => ka_get_option("banner_link_external"),
     ];
 }
+
+/**
+ * Reading time of posts
+ */
+function ka_reading_time($post_id = null): int {
+    $post_id = $post_id ?: get_the_ID();
+    if (!$post_id) {
+        return 0;
+    }
+
+    $content = get_post_field('post_content', $post_id);
+    $text    = wp_strip_all_tags(strip_shortcodes($content));
+
+    // Unicode-aware split: str_word_count() mishandles ä, ö and å.
+    $words = preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY);
+    $count = $words ? count($words) : 0;
+
+    // Words per minute; Finnish words are long, so default below the English ~200.
+    $wpm = (int) apply_filters('ka_reading_wpm', 180);
+
+    return max(1, (int) ceil($count / max(1, $wpm)));
+}

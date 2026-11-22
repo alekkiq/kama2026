@@ -1,0 +1,38 @@
+{% set date_value = post.meta('start_date') %}
+{% if post.meta('multiple_days') and post.meta('end_date') %}
+    {% set date_value = date_value ~ ' – ' ~ post.meta('end_date') %}
+{% endif %}
+
+{% if post.meta('all_day') %}
+    {% set time_value = pll('event_all_day') %}
+{% elseif post.meta('start_time') %}
+    {% set time_value = post.meta('start_time')|slice(0, 5) %}
+    {% if post.meta('end_time') %}
+        {% set time_value = time_value ~ ' – ' ~ post.meta('end_time')|slice(0, 5) %}
+    {% endif %}
+{% else %}
+    {% set time_value = '' %}
+{% endif %}
+
+{% set facts = [
+    { icon: 'calendar', label: pll('event_date'),  value: date_value },
+    { icon: 'clock',    label: pll('event_time'),  value: time_value },
+    { icon: 'map-pin',  label: pll('event_location'), value: post.meta('event_location') },
+] %}
+
+<dl class="grid gap-4 menu:grid-cols-3 px-4 py-5 menu:px-8
+           bg-white-dark border-y-2 border-light-gray rounded-b-lg">
+    {% for fact in facts %}
+        {% if fact.value %}
+            <div class="flex items-end gap-x-3">
+                <span class="block size-5 mb-[1px] shrink-0 text-brand text-current" aria-hidden="true">
+                    {% include "icons/" ~ fact.icon ~ ".twig" %}
+                </span>
+                <div>
+                    <dt class="font-accent uppercase text-tag opacity-70">{{ fact.label }}</dt>
+                    <dd class="font-semibold text-small">{{ fact.value }}</dd>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+</dl>

@@ -1,0 +1,20 @@
+{% if post.prev or post.next %}
+    <nav aria-label="{{ pll('more_posts') }}" class="grid gap-4 menu:grid-cols-2 my-6">
+        {% for p in [post.prev, post.next] %}
+            {% if p %}
+                <a href="{{ p.link }}"
+                   class="block rounded-xl border-2 border-light-gray bg-white p-4 no-underline
+                          transition-colors hover:border-brand
+                          {{ loop.last ? 'menu:text-right' : '' }}">
+                    <span class="block font-accent uppercase text-tag opacity-70">
+                        {{ loop.first ? pll('previous') : pll('next') }}
+                    </span>
+                    <span class="inline-flex items-center gap-x-3">
+                        <span class="font-semibold">{{ p.title }}</span>
+                        <span class="size-4 block">{% include "icons/arrow-angled.twig" %}</span>
+                    </span>
+                </a>
+            {% endif %}
+        {% endfor %}
+    </nav>
+{% endif %}

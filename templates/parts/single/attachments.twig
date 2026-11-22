@@ -1,46 +1,51 @@
 {% if attachment_groups %}
-    <section class="post-attachments
-                flex flex-col gap-y-4 bg-white
-                my-6 menu:px-4 menu:py-6 lg:px-4
-                menu:border-2 menu:rounded-xl border-light-gray menu:border-2">
-        <h3 class="wp-block-heading font-stretch-semi-expanded">
-            {{- pll('attachments')|e -}}
-        </h3>
+    <section class="post-attachments flex flex-col gap-y-4 bg-white my-6
+                    menu:px-4 menu:py-6 menu:border-2 menu:rounded-xl border-light-gray menu:shadow-md">
+        <div>
+            <h2 class="wp-block-heading font-stretch-semi-expanded !mb-1">
+                {{- pll('attachments')|e -}}
+            </h2>
+            <p class="text-small opacity-80">{{ pll('attachments_intro') }}</p>
+        </div>
+
         {% for group in attachment_groups %}
-            <details class="post-attachments__group
-                        group rounded-sm border-2 border-light-gray">
-                <summary class="list-none cursor-pointer rounded-sm
-                            flex items-center justify-between
-                            px-4 py-3 font-semibold
-                            hover:bg-white-dark
-                            [&::-webkit-details-marker]:hidden">
-                    {{- group.title -}}
+            <details class="post-attachments__group group rounded-sm border-2 border-light-gray"
+                     {% if attachment_groups|length == 1 %}open{% endif %}>
+                <summary class="list-none cursor-pointer rounded-sm flex items-center justify-between
+                                px-4 py-3 font-semibold hover:bg-white-dark
+                                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+                                [&::-webkit-details-marker]:hidden">
+                    <span>{{ group.title }}
+                        <span class="font-normal opacity-70">({{ group.files|length }})</span>
+                    </span>
                     <span class="size-4 transition-transform duration-200 group-open:rotate-180">
                         {% include "icons/chevron.twig" %}
                     </span>
                 </summary>
 
-                <div class="post-attachments__content
-                        flex flex-col gap-4
-                        px-4 py-3">
+                <div class="flex flex-col gap-4 px-4 py-3">
                     {% for file in group.files %}
-                        <div class="flex flex-col gap-y-4">
-                            {% if file.mime_type == 'application/pdf' %}
-                                <iframe
-                                    src="{{ file.url }}"
-                                    title="{{ file.title }}"
-                                    class="aspect-[2_/_1] w-full"
-                                ></iframe>
-                            {% endif %}
-
-                            <div class="flex items-center justify-between flex-wrap">
-                                <a href="{{ file.url }}" target="_blank" rel="noopener">{{ file.title }}</a>
-                                <a href="{{ file.url }}" download>{{- pll('download')|e -}}</a>
+                        <div class="flex flex-col gap-y-3">
+                            <div class="flex items-center gap-x-3">
+                                <span class="grid place-items-center size-10 shrink-0 rounded-md
+                                             bg-brand/10 text-brand font-accent uppercase text-tag">
+                                    {{- file.url|split('?')|first|split('.')|last|upper -}}
+                                </span>
+                                <a href="{{ file.url }}" target="_blank" rel="noopener"
+                                   class="grow min-w-0 font-medium">{{ file.title }}</a>
+                                <a href="{{ file.url }}" download
+                                   class="shrink-0 rounded-full bg-brand text-white no-underline
+                                          px-4 py-2 transition-colors hover:bg-brand-dark">
+                                    {{- pll('download')|e -}}
+                                </a>
                             </div>
+
+                            {% if file.mime_type == 'application/pdf' %}
+                                <iframe src="{{ file.url }}" title="{{ file.title }}" loading="lazy"
+                                        class="hidden menu:block aspect-[2_/_1] w-full"></iframe>
+                            {% endif %}
                         </div>
-                        {% if not loop.last %}
-                            <hr class="border-light-gray">
-                        {% endif %}
+                        {% if not loop.last %}<hr class="border-light-gray">{% endif %}
                     {% endfor %}
                 </div>
             </details>

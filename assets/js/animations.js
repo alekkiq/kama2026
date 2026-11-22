@@ -33,18 +33,19 @@ const ANIMATIONS = {
     },
 
     "ka-grow-y": {
-        from: { scaleY: 0 },
-        to: { scaleY: 1, transformOrigin: "top" },
+        from: { scaleY: 0, transformOrigin: "top" },
+        to: { scaleY: 1 },
         duration: 0.8,
     },
 
     "ka-grow-x": {
-        from: { scaleX: 0 },
-        to: { scaleX: 1, transformOrigin: "left" },
+        from: { scaleX: 0, transformOrigin: "left" },
+        to: { scaleX: 1 },
         duration: 0.8,
     },
 };
 
+// Classes for setting animation delays (after the element enters the viewport)
 const ANIMATION_DELAYS = {
     "ka-delay-100": 0.1,
     "ka-delay-200": 0.2,
@@ -53,7 +54,7 @@ const ANIMATION_DELAYS = {
     "ka-delay-500": 0.5,
 };
 
-/* classes to use for setting own durations */
+// Classes for setting animation durations
 const ANIMATION_DURATIONS = {
     "ka-duration-250": 0.25,
     "ka-duration-300": 0.3,
@@ -66,6 +67,8 @@ const ANIMATION_DURATIONS = {
     "ka-duration-1200": 1.2,
 };
 
+const getAnimationClass = element =>
+    Object.keys(ANIMATIONS).find(name => element.classList.contains(name));
 
 // Animation
 const animateElement = (element, animation) => {
@@ -91,29 +94,30 @@ const animateElement = (element, animation) => {
     );
 };
 
-// Init
+// Initialize the animations
 const initAnimations = () => {
     // Respect reduced motion preferences
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const selector = Object.keys(ANIMATIONS)
-                                .map(className => `.${className}`)
-                                .join(", ");
+        .map(className => `.${className}`)
+        .join(", ");
 
     const elements = document.querySelectorAll(selector);
 
     if (!elements.length) return;
 
+    // Apply the starting state up front to avoid a flash of visible content
+    elements.forEach(element => {
+        const className = getAnimationClass(element);
+        if (className) gsap.set(element, ANIMATIONS[className].from);
+    });
+
     // Fallback for browsers without IntersectionObserver
     if (!("IntersectionObserver" in window)) {
         elements.forEach(element => {
-            const className = Object.keys(ANIMATIONS).find(name =>
-                element.classList.contains(name)
-            );
-
-            if (className) {
-                animateElement(element, ANIMATIONS[className]);
-            }
+            const className = getAnimationClass(element);
+            if (className) animateElement(element, ANIMATIONS[className]);
         });
 
         return;
@@ -125,10 +129,7 @@ const initAnimations = () => {
                 if (!entry.isIntersecting) return;
 
                 const element = entry.target;
-
-                const className = Object.keys(ANIMATIONS).find(name =>
-                    element.classList.contains(name)
-                );
+                const className = getAnimationClass(element);
 
                 if (className) {
                     animateElement(element, ANIMATIONS[className]);
@@ -147,8 +148,7 @@ const initAnimations = () => {
     elements.forEach(element => observer.observe(element));
 };
 
-
-// Activate animations
+// Activate animations when the page is ready
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initAnimations);
 } else {

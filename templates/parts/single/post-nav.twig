@@ -4,7 +4,7 @@
             {% if p %}
                 <a href="{{ p.link }}"
                    class="group block text-black rounded-xl border-2 border-light-gray bg-white p-4 no-underline
-                          transition-colors hover:border-brand
+                          transition-colors hover:border-brand menu:shadow-md
                           {{ loop.last ? 'menu:text-right' : '' }}">
                     <span class="block font-accent uppercase text-tag opacity-70">
                         {{ loop.first ? pll('previous') : pll('next') }}

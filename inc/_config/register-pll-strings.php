@@ -47,7 +47,7 @@ function ka_strings(): array {
         // Posts/Events
         'attachments'                 => [ 'Liitteet', 'Post' ],
         'attachments_intro'           => [ 'Julkaisun liitetiedostot', 'Post' ],
-        'download'                    => [ 'Lataa tiedosto', 'Post' ],
+        'download'                    => [ 'Lataa', 'Post' ],
         'keywords'                    => [ 'Avainsanat', 'Post' ],
         'reading_minutes'             => [ 'minuutti', 'Post' ],
 

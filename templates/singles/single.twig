@@ -5,7 +5,7 @@
     <main class="wrapper single {{ post.post_type }}-{{ post.id }} single-{{ post.post_type }}">
         {% include "parts/single/post-hero.twig" %}
 
-        <div class="relative z-[2] mb-6 {{ post.thumbnail ? '-mt-12' : 'mt-6' }}
+        <div class="relative z-[2] mb-6 {{ post.thumbnail ? '-mt-12' : '' }}
                     menu:bg-white menu:rounded-xl menu:overflow-hidden
                     menu:shadow-md">
             {% if post.thumbnail %}
@@ -38,6 +38,7 @@
         </div>
 
         {% include "parts/single/attachments.twig" %}
+        <hr class="border-light-gray my-4">
         {% include "parts/single/post-nav.twig" %}
     </main>
 {% endblock %}

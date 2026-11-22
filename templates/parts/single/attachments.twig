@@ -1,5 +1,5 @@
 {% if attachment_groups %}
-    <section class="post-attachments flex flex-col gap-y-4 bg-white my-6
+    <section class="post-attachments flex flex-col gap-y-4 menu:bg-white my-6
                     menu:px-4 menu:py-6 menu:border-2 menu:rounded-xl border-light-gray menu:shadow-md">
         <div>
             <h2 class="wp-block-heading font-stretch-semi-expanded !mb-1">
@@ -9,7 +9,7 @@
         </div>
 
         {% for group in attachment_groups %}
-            <details class="post-attachments__group group rounded-sm border-2 border-light-gray"
+            <details class="post-attachments__group group rounded-sm border-2 border-light-gray bg-white"
                      {% if attachment_groups|length == 1 %}open{% endif %}>
                 <summary class="list-none cursor-pointer rounded-sm flex items-center justify-between
                                 px-4 py-3 font-semibold hover:bg-white-dark
@@ -32,7 +32,7 @@
                                     {{- file.url|split('?')|first|split('.')|last|upper -}}
                                 </span>
                                 <a href="{{ file.url }}" target="_blank" rel="noopener"
-                                   class="grow min-w-0 font-medium">{{ file.title }}</a>
+                                   class="grow min-w-0 font-medium hyphens-auto">{{ file.title }}{% if file.mime_type == 'application/pdf' %}.pdf{% endif %}</a>
                                 <a href="{{ file.url }}" download
                                    class="shrink-0 rounded-full bg-brand text-white no-underline
                                           px-4 py-2 transition-colors hover:bg-brand-dark">

@@ -1,13 +1,28 @@
 {% macro digits(rows, cols) %}
-    {% for r in 1..rows %}<div>{% for c in 1..cols %}{{ random(1) }}{% endfor %}</div>{% endfor %}
+    {%- for r in 1..rows -%}
+        {%- for c in 1..cols -%}{{ random(1) }}{%- endfor -%}
+        {%- if not loop.last -%}{{ "\n" }}{%- endif -%}
+    {%- endfor -%}
 {% endmacro %}
+
+{% macro block(side, top, speed) %}
+    {% import _self as deco %}
+    {# Half-ellipse centred on the page edge = the "D" shape #}
+    {% set sideClasses = side == 'left'
+        ? 'left-0 [mask-image:radial-gradient(ellipse_100%_50%_at_0%_50%,#000_20%,transparent_100%)]'
+        : 'right-0 text-right [mask-image:radial-gradient(ellipse_100%_50%_at_100%_50%,#000_20%,transparent_100%)]' %}
+    <div class="absolute w-[75vw] h-[70svh] overflow-hidden [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] text-xl/[1.4] tracking-[0.2em] whitespace-pre will-change-transform text-[color:color-mix(in_srgb,var(--wp--preset--color--black)_5%,transparent)] data-[deco-hidden]:invisible {{ sideClasses }}"
+         data-deco-side="{{ side }}"
+         data-parallax="{{ speed }}"
+         style="top: {{ top }}">{{ deco.digits(26, 34) }}</div>
+{% endmacro %}
+
 {% import _self as deco %}
 
-<div aria-hidden="true" class="page-deco block -z-50">
-    {# left side #}
-    <div class="deco-digits deco-digits--left"  data-parallax="0.25" style="top: 4%">{{ deco.digits(26, 34) }}</div>
-    <div class="deco-digits deco-digits--left"  data-parallax="0.4"  style="top: 55%">{{ deco.digits(26, 34) }}</div>
-    {# right side #}
-    <div class="deco-digits deco-digits--right" data-parallax="0.3"  style="top: 25%">{{ deco.digits(26, 34) }}</div>
-    <div class="deco-digits deco-digits--right" data-parallax="0.2"  style="top: 75%">{{ deco.digits(26, 34) }}</div>
+{# Starts transparent; JS sets data-ready after the first layout pass. .no-js visitors see it immediately. #}
+<div aria-hidden="true" class="page-deco absolute inset-0 -z-10 overflow-clip pointer-events-none select-none print:hidden opacity-0 transition-opacity duration-500 data-[ready]:opacity-100 [.no-js_&]:opacity-100">
+    {{ deco.block('left',  '4%',  0.25) }}
+    {{ deco.block('left',  '55%', 0.4) }}
+    {{ deco.block('right', '25%', 0.3) }}
+    {{ deco.block('right', '75%', 0.2) }}
 </div>

@@ -7,38 +7,38 @@ const ANIMATION_DEFAULTS = {
 };
 
 const ANIMATIONS = {
-    "ka-fade-in": {
+    "kama-fade-in": {
         from: { autoAlpha: 0 },
         to: { autoAlpha: 1 },
     },
 
-    "ka-fade-up": {
+    "kama-fade-up": {
         from: { autoAlpha: 0, y: 24 },
         to: { autoAlpha: 1, y: 0 },
     },
 
-    "ka-fade-down": {
+    "kama-fade-down": {
         from: { autoAlpha: 0, y: -24 },
         to: { autoAlpha: 1, y: 0 },
     },
 
-    "ka-fade-left": {
+    "kama-fade-left": {
         from: { autoAlpha: 0, x: 24 },
         to: { autoAlpha: 1, x: 0 },
     },
 
-    "ka-fade-right": {
+    "kama-fade-right": {
         from: { autoAlpha: 0, x: -24 },
         to: { autoAlpha: 1, x: 0 },
     },
 
-    "ka-grow-y": {
+    "kama-grow-y": {
         from: { scaleY: 0, transformOrigin: "top" },
         to: { scaleY: 1 },
         duration: 0.8,
     },
 
-    "ka-grow-x": {
+    "kama-grow-x": {
         from: { scaleX: 0, transformOrigin: "left" },
         to: { scaleX: 1 },
         duration: 0.8,
@@ -47,24 +47,24 @@ const ANIMATIONS = {
 
 // Classes for setting animation delays (after the element enters the viewport)
 const ANIMATION_DELAYS = {
-    "ka-delay-100": 0.1,
-    "ka-delay-200": 0.2,
-    "ka-delay-300": 0.3,
-    "ka-delay-400": 0.4,
-    "ka-delay-500": 0.5,
+    "kama-delay-100": 0.1,
+    "kama-delay-200": 0.2,
+    "kama-delay-300": 0.3,
+    "kama-delay-400": 0.4,
+    "kama-delay-500": 0.5,
 };
 
 // Classes for setting animation durations
 const ANIMATION_DURATIONS = {
-    "ka-duration-250": 0.25,
-    "ka-duration-300": 0.3,
-    "ka-duration-350": 0.35,
-    "ka-duration-400": 0.4,
-    "ka-duration-500": 0.5,
-    "ka-duration-650": 0.65, // default
-    "ka-duration-700": 0.7,
-    "ka-duration-1000": 1.0,
-    "ka-duration-1200": 1.2,
+    "kama-duration-250": 0.25,
+    "kama-duration-300": 0.3,
+    "kama-duration-350": 0.35,
+    "kama-duration-400": 0.4,
+    "kama-duration-500": 0.5,
+    "kama-duration-650": 0.65, // default
+    "kama-duration-700": 0.7,
+    "kama-duration-1000": 1.0,
+    "kama-duration-1200": 1.2,
 };
 
 const getAnimationClass = element =>

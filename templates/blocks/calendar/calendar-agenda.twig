@@ -1,11 +1,11 @@
 <div class="min-w-0 flex flex-col min-h-0 p-4 rounded-md
         {% if is_today %} bg-violet-lightest{% else %} bg-brand-lightest{% endif %}">
 
-    <div class="ka-block-calendar__agenda-header
+    <div class="kama-block-calendar__agenda-header
             shrink-0 pb-2">
 
         <h3
-            class="ka-block-calendar__agenda-title
+            class="kama-block-calendar__agenda-title
                 wp-block-heading is-style-wide mb-2"
             id="calendar-agenda-heading"
             data-agenda-title
@@ -24,13 +24,13 @@
     </div>
 
     <div
-        class="ka-block-calendar__agenda-content
+        class="kama-block-calendar__agenda-content
             flex flex-col gap-y-2 min-h-0 flex-auto
         {% if agenda_has_items %} overflow-y-auto overscroll-contain{% else %} overflow-y-hidden{% endif %}"
         data-agenda-content>
         {% if agenda_has_items %}
             {% for item in agenda_items %}
-                <article class="ka-block-calendar__agenda-item
+                <article class="kama-block-calendar__agenda-item
                             flex flex-col items-start justify-start
                             bg-white px-2 pt-1 pb-2 rounded-sm shadow-sm">
 
@@ -66,7 +66,7 @@
                 </article>
             {% endfor %}
         {% else %}
-            <p class="ka-block-calendar__agenda-empty
+            <p class="kama-block-calendar__agenda-empty
                     font-semibold text-heading-sm italic leading-[1.2] mt-2">
                 {{ strings.empty_day|e }}
             </p>

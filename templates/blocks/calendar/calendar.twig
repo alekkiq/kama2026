@@ -4,21 +4,21 @@ Calendar block
 
 <div {{ wrapper_attributes }}>
 
-    <div class="ka-block-calendar__layout
+    <div class="kama-block-calendar__layout
             grid grid-cols-[minmax(0,_1fr)] menu:grid-cols-[minmax(0,_2fr)_minmax(16rem,_1fr)] items-stretch gap-x-lg gap-y-xs">
 
-        <div class="ka-block-calendar__content
+        <div class="kama-block-calendar__content
                 min-w-0">
 
-            <div class="ka-block-calendar__header
+            <div class="kama-block-calendar__header
                     mb-9">
-                <nav class="ka-block-calendar__navigation
+                <nav class="kama-block-calendar__navigation
                         flex items-center justify-between"
                      aria-label="{{ strings.calendar_navigation|e }}">
 
                     <button
                             type="button"
-                            class="ka-block-calendar__button ka-block-calendar__button--prev
+                            class="kama-block-calendar__button kama-block-calendar__button--prev
                                 inline-flex items-center justify-center gap-x-1
                                 p-1 menu:px-3 border-3 border-brand-dark rounded-md
                                 capitalize text-brand-dark bg-white
@@ -36,7 +36,7 @@ Calendar block
                     </button>
 
                     <h2
-                        class="ka-block-calendar__month-label
+                        class="kama-block-calendar__month-label
                             capitalize !text-heading-md font-bold"
                         data-calendar-month-label
                     >
@@ -45,7 +45,7 @@ Calendar block
 
                     <button
                             type="button"
-                            class="ka-block-calendar__button ka-block-calendar__button--next
+                            class="kama-block-calendar__button kama-block-calendar__button--next
                                 inline-flex items-center justify-center gap-x-1
                                 p-1 menu:px-3 border-3 border-brand-dark rounded-md
                                 capitalize text-brand-dark bg-white
@@ -71,7 +71,7 @@ Calendar block
         </div>
 
         <aside
-                class="ka-block-calendar__agenda menu:mt-19.5"
+                class="kama-block-calendar__agenda menu:mt-19.5"
                 aria-labelledby="calendar-agenda-heading"
                 data-calendar-agenda
         >

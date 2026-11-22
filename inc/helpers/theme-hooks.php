@@ -7,8 +7,8 @@
  * @since 3.5.1
  */
 
-add_filter( 'excerpt_length', 'ka_excerpt_length', 999 );
-add_filter( 'excerpt_more', 'ka_excerpt_more' );
+add_filter( 'excerpt_length', 'kama_excerpt_length', 999 );
+add_filter( 'excerpt_more', 'kama_excerpt_more' );
 
 /**
  * Filters the maximum number of words in a post excerpt.
@@ -17,7 +17,7 @@ add_filter( 'excerpt_more', 'ka_excerpt_more' );
  *
  * @return $length
  */
-function ka_excerpt_length( $length ) {
+function kama_excerpt_length( $length ) {
     return 30;
 }
 
@@ -27,6 +27,6 @@ function ka_excerpt_length( $length ) {
  * @param string $more The string shown within the more link..
  * @return $more
  */
-function ka_excerpt_more( $more ) {
+function kama_excerpt_more( $more ) {
     return '&hellip;';
 }

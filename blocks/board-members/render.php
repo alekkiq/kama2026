@@ -2,7 +2,7 @@
 
 $context = Timber::context();
 
-$lang = ka_lang();
+$lang = kama_lang();
 
 // Organizational roles.
 $leadership_roles = [
@@ -157,7 +157,7 @@ $context["groups"] = array_values(array_filter(
 ));
 
 $context["wrapper_attributes"] = get_block_wrapper_attributes([
-    "class"                 => "ka-block-board-members min-w-0 max-w-full w-full",
+    "class"                 => "kama-block-board-members min-w-0 max-w-full w-full",
 ]);
 
 Timber::render(

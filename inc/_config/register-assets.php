@@ -15,7 +15,7 @@
  * @param string $entry Entry path relative to the theme root.
  * @return string|false Asset URL, or false if unavailable.
  */
-function ka_asset_url(string $entry): string|false
+function kama_asset_url(string $entry): string|false
 {
     static $manifest = null;
 
@@ -49,7 +49,7 @@ function ka_asset_url(string $entry): string|false
     );
 }
 
-function ka_remove_wp_ver( $src ) {
+function kama_remove_wp_ver( $src ) {
     if ( strpos( $src, '/ka/' ) && strpos( $src, 'ver=' ) ) {
         $src = remove_query_arg( 'ver', $src );
     }
@@ -57,25 +57,25 @@ function ka_remove_wp_ver( $src ) {
     return $src;
 }
 
-add_filter( 'style_loader_src', 'ka_remove_wp_ver', 9999 );
-add_filter( 'script_loader_src', 'ka_remove_wp_ver', 9999 );
+add_filter( 'style_loader_src', 'kama_remove_wp_ver', 9999 );
+add_filter( 'script_loader_src', 'kama_remove_wp_ver', 9999 );
 
-// add_action('wp_enqueue_scripts', 'ka_enqueue_ajax_scripts');
-add_action( 'enqueue_block_assets', 'ka_primary_enqueue' );
-add_action( 'wp_enqueue_scripts', 'ka_default_enqueue' );
-add_action( 'after_setup_theme', 'ka_editor_styles' );
-add_action( 'after_setup_theme', 'ka_conditional_block_styles' );
-add_action( 'admin_enqueue_scripts', 'ka_admin_enqueue_scripts' );
-add_action( 'enqueue_block_editor_assets', 'ka_editor_scripts' );
+// add_action('wp_enqueue_scripts', 'kama_enqueue_ajax_scripts');
+add_action( 'enqueue_block_assets', 'kama_primary_enqueue' );
+add_action( 'wp_enqueue_scripts', 'kama_default_enqueue' );
+add_action( 'after_setup_theme', 'kama_editor_styles' );
+add_action( 'after_setup_theme', 'kama_conditional_block_styles' );
+add_action( 'admin_enqueue_scripts', 'kama_admin_enqueue_scripts' );
+add_action( 'enqueue_block_editor_assets', 'kama_editor_scripts' );
 
 /**
  * Enqueue PRIMARY scripts and styles (will be run as soon as possible).
  */
-function ka_primary_enqueue() {
-    $tailwind = ka_asset_url('assets/css/tailwind.css');
+function kama_primary_enqueue() {
+    $tailwind = kama_asset_url('assets/css/tailwind.css');
 
     wp_enqueue_style( // phpcs:ignore
-        'ka-preflight',
+        'kama-preflight',
         $tailwind,
         [],
         null
@@ -85,22 +85,22 @@ function ka_primary_enqueue() {
 /**
  * Enqueue scripts and styles.
  */
-function ka_default_enqueue() {
-    $styles = ka_asset_url('assets/css/main.scss');
+function kama_default_enqueue() {
+    $styles = kama_asset_url('assets/css/main.scss');
 
     // Main style.
     wp_enqueue_style( // phpcs:ignore
         'ka',
         $styles,
-        ['ka-preflight'],
+        ['kama-preflight'],
         null
     );
 
     // A11y overlay search.
     if ( function_exists( 'a11y_overlaysearch_button' ) ) {
         wp_enqueue_style( // phpcs:ignore
-            'ka_overlay-search',
-            ka_asset_url( 'assets/css/overlay-search.css' )
+            'kama_overlay-search',
+            kama_asset_url( 'assets/css/overlay-search.css' )
         );
     }
 
@@ -108,8 +108,8 @@ function ka_default_enqueue() {
     // update: included in main.js
     // if ( has_nav_menu( 'primary_menu' ) ) {
     //     wp_enqueue_script( // phpcs:ignore
-    //         'ka-navigation',
-    //         ka_asset_url( 'assets/js/disclosure-menu.js' ),
+    //         'kama-navigation',
+    //         kama_asset_url( 'assets/js/disclosure-menu.js' ),
     //         array(),
     //         '',
     //         true
@@ -119,7 +119,7 @@ function ka_default_enqueue() {
     // Main js, run in footer.
     wp_enqueue_script( // phpcs:ignore
         'ka',
-        ka_asset_url( 'assets/js/main.js' ),
+        kama_asset_url( 'assets/js/main.js' ),
         array( 'wp-i18n' ),
         '',
         true
@@ -150,7 +150,7 @@ function ka_default_enqueue() {
 /*
 * Load additional block styles.
 */
-function ka_conditional_block_styles(): void {
+function kama_conditional_block_styles(): void {
 
     $theme_directory = get_theme_file_path( '/assets/dist/css/blocks/' );
 
@@ -181,7 +181,7 @@ function ka_conditional_block_styles(): void {
         $block_name = $matches[1] . '/' . $matches[2];
 
         // Vite manifest entry, e.g. blocks/core-button.
-        $src = ka_asset_url(
+        $src = kama_asset_url(
             'assets/css/_blocks/' . $block_file . '.scss'
         );
 
@@ -200,7 +200,7 @@ function ka_conditional_block_styles(): void {
 }
 
 add_action('wp_enqueue_scripts', function () {
-    if (!is_singular(ka_article_post_types())) {
+    if (!is_singular(kama_article_post_types())) {
         return;
     }
 
@@ -213,7 +213,7 @@ add_action('wp_enqueue_scripts', function () {
     foreach (glob($directory . '*.css') as $file) {
         $block_file = pathinfo($file, PATHINFO_FILENAME);
 
-        $src = ka_asset_url(
+        $src = kama_asset_url(
             'assets/css/_blocks/' . $block_file . '.scss'
         );
 
@@ -231,7 +231,7 @@ add_action('wp_enqueue_scripts', function () {
 /**
  * Load supplemental block editor styles.
  */
-function ka_editor_styles() {
+function kama_editor_styles() {
     add_theme_support( 'editor-styles' );
     add_editor_style( '/assets/dist/css/editor.css' );
 }
@@ -243,9 +243,9 @@ add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 /**
  * Enqueue supplemental block editor styles.
  */
-function ka_editor_scripts() {
+function kama_editor_scripts() {
     wp_enqueue_script(
-        'ka-block-editor-script',
+        'kama-block-editor-script',
         get_theme_file_uri( '/assets/js/editor-script-block.js' ),
         array( 'wp-blocks', 'wp-dom' ),
         wp_get_theme()->get( 'Version' ),
@@ -256,12 +256,12 @@ function ka_editor_scripts() {
 /**
  * Enqueue admin only editor JS
  */
-function ka_admin_enqueue_scripts($hook) {
+function kama_admin_enqueue_scripts($hook) {
     if (!in_array($hook, ["post.php", "post-new.php"], true)) return;
 
     $screen = get_current_screen();
 
-    if (!$screen || !in_array($screen->post_type, ka_article_post_types(), true)) return;
+    if (!$screen || !in_array($screen->post_type, kama_article_post_types(), true)) return;
 
     wp_enqueue_media();
 
@@ -274,7 +274,7 @@ function ka_admin_enqueue_scripts($hook) {
         $filename = basename($file, ".js");
 
         wp_enqueue_script(
-            "ka-admin-" . $filename,
+            "kama-admin-" . $filename,
             $uri . "/" . basename($file),
             [],
             filemtime($file),

@@ -11,16 +11,16 @@ defined("ABSPATH") || exit;
 
 // Post types that are publicly readable on the site
 // -> if a new post type is to be added, add the slug here too
-define('KA_ARTICLE_POST_TYPES', [
+define('kama_ARTICLE_POST_TYPES', [
     'post',
     'event'
 ]);
 
-function ka_article_post_types(): array {
-    return apply_filters('ka_article_post_types', KA_ARTICLE_POST_TYPES);
+function kama_article_post_types(): array {
+    return apply_filters('kama_article_post_types', kama_ARTICLE_POST_TYPES);
 }
 
-function ka_register_post_type(string $slug, string $singular, string $plural, array $args = []): void {
+function kama_register_post_type(string $slug, string $singular, string $plural, array $args = []): void {
     $labels = [
         "name"               => $plural,
         "singular_name"      => $singular,
@@ -52,7 +52,7 @@ function ka_register_post_type(string $slug, string $singular, string $plural, a
 }
 
 add_action('init', function () {
-    foreach (ka_article_post_types() as $type) {
+    foreach (kama_article_post_types() as $type) {
         remove_post_type_support($type, 'comments');
         remove_post_type_support($type, 'trackbacks');
         remove_post_type_support($type, 'revisions');

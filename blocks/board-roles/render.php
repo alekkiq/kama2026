@@ -65,7 +65,7 @@ usort($roles, function ($a, $b) {
 $context["roles"] = $roles;
 
 $context["wrapper_attributes"] = get_block_wrapper_attributes([
-    "class" => "ka-block-board-roles min-w-0 max-w-full w-full",
+    "class" => "kama-block-board-roles min-w-0 max-w-full w-full",
 ]);
 
 Timber::render(

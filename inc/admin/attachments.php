@@ -5,31 +5,31 @@
  * Attachment Groups
  */
 
-function ka_register_attachment_groups_meta_box() {
+function kama_register_attachment_groups_meta_box() {
     add_meta_box(
-        "ka_attachment_groups",
+        "kama_attachment_groups",
         "Liitteet",
-        "ka_render_attachment_groups_meta_box",
-        ka_article_post_types(),
+        "kama_render_attachment_groups_meta_box",
+        kama_article_post_types(),
         "normal",
         "default"
     );
 }
-add_action("add_meta_boxes", "ka_register_attachment_groups_meta_box");
+add_action("add_meta_boxes", "kama_register_attachment_groups_meta_box");
 
 
 /**
  * Render attachment groups.
  */
-function ka_render_attachment_groups_meta_box($post) {
+function kama_render_attachment_groups_meta_box($post) {
     wp_nonce_field(
-        "ka_save_attachment_groups",
-        "ka_attachment_groups_nonce"
+        "kama_save_attachment_groups",
+        "kama_attachment_groups_nonce"
     );
 
     $groups = get_post_meta(
         $post->ID,
-        "_ka_attachment_groups",
+        "_kama_attachment_groups",
         true
     );
 
@@ -38,56 +38,56 @@ function ka_render_attachment_groups_meta_box($post) {
     }
     ?>
 
-    <div class="ka-attachment-groups">
+    <div class="kama-attachment-groups">
 
-        <div class="ka-attachment-groups__list">
+        <div class="kama-attachment-groups__list">
 
             <?php foreach ($groups as $index => $group): ?>
-                <?php ka_render_attachment_group($group, $index); ?>
+                <?php kama_render_attachment_group($group, $index); ?>
             <?php endforeach; ?>
 
         </div>
 
-        <template class="ka-attachment-group-template">
-            <?php ka_render_attachment_group([], "__INDEX__"); ?>
+        <template class="kama-attachment-group-template">
+            <?php kama_render_attachment_group([], "__INDEX__"); ?>
         </template>
 
-        <button type="button" class="button ka-attachment-groups__add">
+        <button type="button" class="button kama-attachment-groups__add">
             Lisää liiteryhmä
         </button>
 
     </div>
 
     <style>
-        .ka-attachment-group {
+        .kama-attachment-group {
             margin-block: 12px;
             padding: 12px;
             background: #f6f7f7;
             border: 1px solid #c3c4c7;
             border-radius: 4px;
         }
-        .ka-attachment-group__header {
+        .kama-attachment-group__header {
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        .ka-attachment-group__header input[type="text"] {
+        .kama-attachment-group__header input[type="text"] {
             flex: 1 1 auto;
             max-width: 25em;
         }
-        .ka-attachment-group__handle {
+        .kama-attachment-group__handle {
             color: #787c82;
             cursor: grab;
         }
-        .ka-attachment-group__files {
+        .kama-attachment-group__files {
             display: grid;
             gap: 6px;
             margin: 12px 0;
         }
-        .ka-attachment-group__files:empty {
+        .kama-attachment-group__files:empty {
             display: none;
         }
-        .ka-attachment-group__file {
+        .kama-attachment-group__file {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -97,20 +97,20 @@ function ka_render_attachment_groups_meta_box($post) {
             border: 1px solid #dcdcde;
             border-radius: 2px;
         }
-        .ka-attachment-group__thumb {
+        .kama-attachment-group__thumb {
             flex: none;
             width: 36px;
             height: 36px;
             object-fit: cover;
         }
-        .ka-attachment-group__file-name {
+        .kama-attachment-group__file-name {
             flex: 1;
             min-width: 0;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        .ka-attachment-group__file .button-link-delete {
+        .kama-attachment-group__file .button-link-delete {
             margin-inline-start: auto;
         }
     </style>
@@ -122,7 +122,7 @@ function ka_render_attachment_groups_meta_box($post) {
 /**
  * Render an individual attachment group.
  */
-function ka_render_attachment_group($group, $index) {
+function kama_render_attachment_group($group, $index) {
     $title = $group["title"] ?? "";
     $files = $group["files"] ?? [];
 
@@ -131,24 +131,24 @@ function ka_render_attachment_group($group, $index) {
     }
     ?>
 
-    <div class="ka-attachment-group">
+    <div class="kama-attachment-group">
 
-        <div class="ka-attachment-group__header">
-            <span class="ka-attachment-group__handle dashicons dashicons-menu" aria-hidden="true"></span>
+        <div class="kama-attachment-group__header">
+            <span class="kama-attachment-group__handle dashicons dashicons-menu" aria-hidden="true"></span>
 
             <label class="screen-reader-text">Ryhmän nimi</label>
             <input type="text"
-                   name="ka_attachment_groups[<?php echo esc_attr($index); ?>][title]"
+                   name="kama_attachment_groups[<?php echo esc_attr($index); ?>][title]"
                    value="<?php echo esc_attr($title); ?>"
                    placeholder="Ryhmän nimi (esim. sääntömuutos esitys)"
                    class="regular-text">
 
-            <button type="button" class="button-link button-link-delete ka-attachment-group__remove">
+            <button type="button" class="button-link button-link-delete kama-attachment-group__remove">
                 Poista ryhmä
             </button>
         </div>
 
-        <ul class="ka-attachment-group__files">
+        <ul class="kama-attachment-group__files">
             <?php foreach ($files as $attachment_id): ?>
                 <?php
                 $attachment = get_post($attachment_id);
@@ -156,22 +156,22 @@ function ka_render_attachment_group($group, $index) {
                     continue;
                 }
                 ?>
-                <li class="ka-attachment-group__file" data-attachment-id="<?php echo esc_attr($attachment_id); ?>">
-                    <?php echo wp_get_attachment_image($attachment_id, [36, 36], true, ["class" => "ka-attachment-group__thumb"]); ?>
-                    <span class="ka-attachment-group__file-name">
+                <li class="kama-attachment-group__file" data-attachment-id="<?php echo esc_attr($attachment_id); ?>">
+                    <?php echo wp_get_attachment_image($attachment_id, [36, 36], true, ["class" => "kama-attachment-group__thumb"]); ?>
+                    <span class="kama-attachment-group__file-name">
                     <?php echo esc_html(get_the_title($attachment_id)); ?>
                 </span>
-                    <button type="button" class="button-link button-link-delete ka-attachment-group__remove-file">
+                    <button type="button" class="button-link button-link-delete kama-attachment-group__remove-file">
                         Poista
                     </button>
                     <input type="hidden"
-                           name="ka_attachment_groups[<?php echo esc_attr($index); ?>][files][]"
+                           name="kama_attachment_groups[<?php echo esc_attr($index); ?>][files][]"
                            value="<?php echo esc_attr($attachment_id); ?>">
                 </li>
             <?php endforeach; ?>
         </ul>
 
-        <button type="button" class="button ka-attachment-group__add-files">
+        <button type="button" class="button kama-attachment-group__add-files">
             Lisää tiedostoja ryhmään
         </button>
     </div>
@@ -183,14 +183,14 @@ function ka_render_attachment_group($group, $index) {
 /**
  * Save attachment groups.
  */
-function ka_save_attachment_groups($post_id) {
+function kama_save_attachment_groups($post_id) {
     if (
-        !isset($_POST["ka_attachment_groups_nonce"]) ||
+        !isset($_POST["kama_attachment_groups_nonce"]) ||
         !wp_verify_nonce(
             sanitize_text_field(
-                wp_unslash($_POST["ka_attachment_groups_nonce"])
+                wp_unslash($_POST["kama_attachment_groups_nonce"])
             ),
-            "ka_save_attachment_groups"
+            "kama_save_attachment_groups"
         )
     ) {
         return;
@@ -207,12 +207,12 @@ function ka_save_attachment_groups($post_id) {
         return;
     }
 
-    if (!in_array(get_post_type($post_id), ka_article_post_types(), true)) {
+    if (!in_array(get_post_type($post_id), kama_article_post_types(), true)) {
         return;
     }
 
-    $submitted = isset($_POST["ka_attachment_groups"])
-        ? wp_unslash($_POST["ka_attachment_groups"])
+    $submitted = isset($_POST["kama_attachment_groups"])
+        ? wp_unslash($_POST["kama_attachment_groups"])
         : [];
 
     if (!is_array($submitted)) {
@@ -249,14 +249,14 @@ function ka_save_attachment_groups($post_id) {
     }
 
     if (!$groups) {
-        delete_post_meta($post_id, "_ka_attachment_groups");
+        delete_post_meta($post_id, "_kama_attachment_groups");
         return;
     }
 
     update_post_meta(
         $post_id,
-        "_ka_attachment_groups",
+        "_kama_attachment_groups",
         $groups
     );
 }
-add_action("save_post", "ka_save_attachment_groups");
+add_action("save_post", "kama_save_attachment_groups");

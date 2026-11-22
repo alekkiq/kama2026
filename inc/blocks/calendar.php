@@ -8,7 +8,7 @@
  * Events and calendar items share one flat ACF field group
  * with unprefixed meta keys.
  *
- * Depends on helpers.php: ka_get_option(), ka_office_dates(), ka_lang().
+ * Depends on helpers.php: kama_get_option(), kama_office_dates(), kama_lang().
  *
  * Contents:
  *   1. Language (Polylang) helpers and labels
@@ -21,10 +21,10 @@
 
 defined("ABSPATH") || exit;
 
-const KA_CALENDAR_PREFIX = "";
-const KA_CALENDAR_MONTHS_BACK  = 3;
-const KA_CALENDAR_MONTHS_AHEAD = 6;
-const KA_CALENDAR_MAX_VISIBLE  = 3; // entries shown per day cell before "+N"
+const kama_CALENDAR_PREFIX = "";
+const kama_CALENDAR_MONTHS_BACK  = 3;
+const kama_CALENDAR_MONTHS_AHEAD = 6;
+const kama_CALENDAR_MAX_VISIBLE  = 3; // entries shown per day cell before "+N"
 
 /* =========================================================================
  * 1. Language (Polylang) helpers and labels
@@ -35,7 +35,7 @@ const KA_CALENDAR_MAX_VISIBLE  = 3; // entries shown per day cell before "+N"
  * Order: the requested language, the current Polylang language, the default language.
  * Without Polylang, falls back to "fi".
  */
-function ka_calendar_lang(?string $lang = null): string {
+function kama_calendar_lang(?string $lang = null): string {
     if (!function_exists("pll_languages_list")) {
         return "fi";
     }
@@ -59,7 +59,7 @@ function ka_calendar_lang(?string $lang = null): string {
  * Calendar item types are keyed by term slug, so renamed terms don't matter here.
  * Languages without their own list fall back to Finnish.
  */
-function ka_calendar_labels(string $lang): array {
+function kama_calendar_labels(string $lang): array {
     $labels = [
         "fi" => [
             "event"          => "Tapahtuma",
@@ -91,19 +91,19 @@ function ka_calendar_labels(string $lang): array {
 
 /* --- Office hours (options page) ----------------------------------------- */
 
-function ka_calendar_office_hours(string $from, string $to, string $lang): array {
-    $start = ka_get_option("office_start");
-    $end   = ka_get_option("office_end");
+function kama_calendar_office_hours(string $from, string $to, string $lang): array {
+    $start = kama_get_option("office_start");
+    $end   = kama_get_option("office_end");
 
     if (!$start || !$end) {
         return [];
     }
 
     $tz    = wp_timezone();
-    $title = ka_calendar_labels($lang)["office-hours"];
+    $title = kama_calendar_labels($lang)["office-hours"];
     $items = [];
 
-    foreach (array_keys(ka_office_dates()) as $date) {
+    foreach (array_keys(kama_office_dates()) as $date) {
         // $from and $to are Y-m-d strings, so plain string comparison works
         if ($date < $from || $date > $to) {
             continue;
@@ -130,7 +130,7 @@ function ka_calendar_office_hours(string $from, string $to, string $lang): array
 /**
  * Published posts of $post_type in language $lang whose dates overlap $from..$to (Y-m-d, inclusive).
  */
-function ka_calendar_dated_posts(string $post_type, string $from, string $to, string $lang): array {
+function kama_calendar_dated_posts(string $post_type, string $from, string $to, string $lang): array {
     $f = str_replace("-", "", $from);
     $t = str_replace("-", "", $to);
 
@@ -144,7 +144,7 @@ function ka_calendar_dated_posts(string $post_type, string $from, string $to, st
 
             // The entry must start on or before the end of the requested range.
             [
-                "key"     => KA_CALENDAR_PREFIX . "start_date",
+                "key"     => kama_CALENDAR_PREFIX . "start_date",
                 "value"   => $t,
                 "compare" => "<=",
                 "type"    => "CHAR",
@@ -160,12 +160,12 @@ function ka_calendar_dated_posts(string $post_type, string $from, string $to, st
                 [
                     "relation" => "AND",
                     [
-                        "key"     => KA_CALENDAR_PREFIX . "multiple_days",
+                        "key"     => kama_CALENDAR_PREFIX . "multiple_days",
                         "value"   => "1",
                         "compare" => "=",
                     ],
                     [
-                        "key"     => KA_CALENDAR_PREFIX . "end_date",
+                        "key"     => kama_CALENDAR_PREFIX . "end_date",
                         "value"   => $f,
                         "compare" => ">=",
                         "type"    => "CHAR",
@@ -178,17 +178,17 @@ function ka_calendar_dated_posts(string $post_type, string $from, string $to, st
                     [
                         "relation" => "OR",
                         [
-                            "key"     => KA_CALENDAR_PREFIX . "multiple_days",
+                            "key"     => kama_CALENDAR_PREFIX . "multiple_days",
                             "value"   => "0",
                             "compare" => "=",
                         ],
                         [
-                            "key"     => KA_CALENDAR_PREFIX . "multiple_days",
+                            "key"     => kama_CALENDAR_PREFIX . "multiple_days",
                             "compare" => "NOT EXISTS",
                         ],
                     ],
                     [
-                        "key"     => KA_CALENDAR_PREFIX . "start_date",
+                        "key"     => kama_CALENDAR_PREFIX . "start_date",
                         "value"   => $f,
                         "compare" => ">=",
                         "type"    => "CHAR",
@@ -215,9 +215,9 @@ function ka_calendar_dated_posts(string $post_type, string $from, string $to, st
  * Reads the date fields of one post into ["start", "end", "allDay"],
  * or null if it has no valid start date.
  */
-function ka_calendar_when(int $post_id): ?array {
+function kama_calendar_when(int $post_id): ?array {
     $tz   = wp_timezone();
-    $meta = fn(string $key): string => (string) get_post_meta($post_id, KA_CALENDAR_PREFIX . $key, true);
+    $meta = fn(string $key): string => (string) get_post_meta($post_id, kama_CALENDAR_PREFIX . $key, true);
 
     $sd = $meta("start_date");
     if (!preg_match('/^\d{8}$/', $sd)) {
@@ -265,11 +265,11 @@ function ka_calendar_when(int $post_id): ?array {
 
 /* --- Calendar items (manual entries) ------------------------------------- */
 
-function ka_calendar_items(string $from, string $to, string $lang): array {
+function kama_calendar_items(string $from, string $to, string $lang): array {
     $items = [];
 
-    foreach (ka_calendar_dated_posts("calendar_item", $from, $to, $lang) as $post) {
-        $when = ka_calendar_when($post->ID);
+    foreach (kama_calendar_dated_posts("calendar_item", $from, $to, $lang) as $post) {
+        $when = kama_calendar_when($post->ID);
         if (!$when) {
             continue;
         }
@@ -281,7 +281,7 @@ function ka_calendar_items(string $from, string $to, string $lang): array {
                 "source"      => "calendar_item",
                 "type"        => ($terms && !is_wp_error($terms)) ? $terms[0]->slug : "other",
                 "title"       => get_the_title($post),
-                "description" => (string) get_post_meta($post->ID, KA_CALENDAR_PREFIX . "description", true),
+                "description" => (string) get_post_meta($post->ID, kama_CALENDAR_PREFIX . "description", true),
             ] + $when + ["url" => ""];
     }
 
@@ -290,11 +290,11 @@ function ka_calendar_items(string $from, string $to, string $lang): array {
 
 /* --- Events -------------------------------------------------------------- */
 
-function ka_calendar_events(string $from, string $to, string $lang): array {
+function kama_calendar_events(string $from, string $to, string $lang): array {
     $items = [];
 
-    foreach (ka_calendar_dated_posts("event", $from, $to, $lang) as $post) {
-        $when = ka_calendar_when($post->ID);
+    foreach (kama_calendar_dated_posts("event", $from, $to, $lang) as $post) {
+        $when = kama_calendar_when($post->ID);
         if (!$when) {
             continue;
         }
@@ -304,7 +304,7 @@ function ka_calendar_events(string $from, string $to, string $lang): array {
                 "source"      => "event",
                 "type"        => "event",
                 "title"       => get_the_title($post),
-                "description" => (string) get_post_meta($post->ID, KA_CALENDAR_PREFIX . "description", true),
+                "description" => (string) get_post_meta($post->ID, kama_CALENDAR_PREFIX . "description", true),
                 "ticket_url" => get_field("kide_link", $post->ID),
             ] + $when + ["url" => get_permalink($post)];
     }
@@ -318,23 +318,23 @@ function ka_calendar_events(string $from, string $to, string $lang): array {
 
 /**
  * All calendar entries between $from and $to (Y-m-d, inclusive) in language $lang,
- * sorted by start. Pass ka_lang() when calling from templates; empty means
+ * sorted by start. Pass kama_lang() when calling from templates; empty means
  * the current or default Polylang language.
  */
-function ka_calendar_range(string $from, string $to, string $lang = ""): array {
-    $lang   = ka_calendar_lang($lang);
-    $key    = "ka_cal_" . md5(get_option("ka_calendar_cache_v", "1") . "|$from|$to|$lang");
+function kama_calendar_range(string $from, string $to, string $lang = ""): array {
+    $lang   = kama_calendar_lang($lang);
+    $key    = "kama_cal_" . md5(get_option("kama_calendar_cache_v", "1") . "|$from|$to|$lang");
     $cached = get_transient($key);
     if (is_array($cached)) {
         return $cached;
     }
 
-    $labels = ka_calendar_labels($lang);
+    $labels = kama_calendar_labels($lang);
 
     $items = array_merge(
-        ka_calendar_events($from, $to, $lang),
-        ka_calendar_items($from, $to, $lang),
-        ka_calendar_office_hours($from, $to, $lang)
+        kama_calendar_events($from, $to, $lang),
+        kama_calendar_items($from, $to, $lang),
+        kama_calendar_office_hours($from, $to, $lang)
     );
 
     foreach ($items as &$item) {
@@ -357,24 +357,24 @@ function ka_calendar_range(string $from, string $to, string $lang = ""): array {
  * which also covers all languages at once.
  * ========================================================================= */
 
-function ka_calendar_bust_cache(): void {
-    update_option("ka_calendar_cache_v", (string) microtime(true), false);
+function kama_calendar_bust_cache(): void {
+    update_option("kama_calendar_cache_v", (string) microtime(true), false);
 }
 
-function ka_calendar_post_types(): array {
+function kama_calendar_post_types(): array {
     return ["event", "calendar_item"];
 }
 
 // Priority 20: after ACF has written its meta during save_post.
-foreach (ka_calendar_post_types() as $ka_type) {
-    add_action("save_post_$ka_type", "ka_calendar_bust_cache", 20);
+foreach (kama_calendar_post_types() as $kama_type) {
+    add_action("save_post_$kama_type", "kama_calendar_bust_cache", 20);
 }
-unset($ka_type);
+unset($kama_type);
 
 // Covers publish, unpublish and trash
 add_action("transition_post_status", function ($new, $old, $post) {
-    if ($new !== $old && in_array($post->post_type, ka_calendar_post_types(), true)) {
-        ka_calendar_bust_cache();
+    if ($new !== $old && in_array($post->post_type, kama_calendar_post_types(), true)) {
+        kama_calendar_bust_cache();
     }
 }, 10, 3);
 
@@ -382,16 +382,16 @@ add_action("transition_post_status", function ($new, $old, $post) {
 // fires when Polylang changes a post's language.
 add_action("set_object_terms", function ($object_id, $terms, $tt_ids, $taxonomy) {
     if ($taxonomy === "calendar_item_type" || $taxonomy === "language") {
-        ka_calendar_bust_cache();
+        kama_calendar_bust_cache();
     }
 }, 10, 4);
 
 // Office hours options (first save fires add_option_*, later saves update_option_*)
-foreach (["office_dates", "office_start", "office_end"] as $ka_name) {
-    add_action("update_option_options_$ka_name", "ka_calendar_bust_cache");
-    add_action("add_option_options_$ka_name", "ka_calendar_bust_cache");
+foreach (["office_dates", "office_start", "office_end"] as $kama_name) {
+    add_action("update_option_options_$kama_name", "kama_calendar_bust_cache");
+    add_action("add_option_options_$kama_name", "kama_calendar_bust_cache");
 }
-unset($ka_name);
+unset($kama_name);
 
 /* =========================================================================
  * 5. Month view
@@ -403,10 +403,10 @@ unset($ka_name);
 /**
  * UI strings and date formats per language. Languages without their own list fall back to Finnish.
  */
-function ka_calendar_ui(string $lang): array {
+function kama_calendar_ui(string $lang): array {
     static $cache = [];
 
-    $lang = ka_calendar_lang($lang);
+    $lang = kama_calendar_lang($lang);
     if (isset($cache[$lang])) {
         return $cache[$lang];
     }
@@ -444,7 +444,7 @@ function ka_calendar_ui(string $lang): array {
 
     $ui = $translations[$lang] ?? $translations["fi"];
 
-    $strings = ka_calendar_with_locale($lang, fn() => [
+    $strings = kama_calendar_with_locale($lang, fn() => [
         "date_format"     => get_option("date_format"),
         "time_format"     => get_option("time_format"),
 
@@ -471,7 +471,7 @@ function ka_calendar_ui(string $lang): array {
 /**
  * Runs $fn with WordPress's locale switched to the Polylang language $lang.
  */
-function ka_calendar_with_locale(string $lang, callable $fn) {
+function kama_calendar_with_locale(string $lang, callable $fn) {
     $locale = null;
 
     if (function_exists("PLL") && PLL()->model) {
@@ -493,32 +493,32 @@ function ka_calendar_with_locale(string $lang, callable $fn) {
 /**
  * First day of the earliest and of the latest month the calendar may show (site timezone).
  */
-function ka_calendar_month_bounds(): array {
+function kama_calendar_month_bounds(): array {
     $this_month = (new DateTimeImmutable("first day of this month", wp_timezone()))->setTime(0, 0);
 
     return [
-        $this_month->modify("-" . KA_CALENDAR_MONTHS_BACK . " months"),
-        $this_month->modify("+" . KA_CALENDAR_MONTHS_AHEAD . " months"),
+        $this_month->modify("-" . kama_CALENDAR_MONTHS_BACK . " months"),
+        $this_month->modify("+" . kama_CALENDAR_MONTHS_AHEAD . " months"),
     ];
 }
 
-function ka_calendar_valid_month(string $month): bool {
+function kama_calendar_valid_month(string $month): bool {
     if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
         return false;
     }
-    [$min, $max] = ka_calendar_month_bounds();
+    [$min, $max] = kama_calendar_month_bounds();
     return $month >= $min->format("Y-m") && $month <= $max->format("Y-m");
 }
 
 /**
  * Options for the month select: [["value" => "2026-11", "label" => "Marraskuu 2026"], ...]
  */
-function ka_calendar_month_options(string $lang): array {
-    $ui      = ka_calendar_ui($lang);
-    [$min]   = ka_calendar_month_bounds();
+function kama_calendar_month_options(string $lang): array {
+    $ui      = kama_calendar_ui($lang);
+    [$min]   = kama_calendar_month_bounds();
     $options = [];
 
-    for ($i = 0; $i <= KA_CALENDAR_MONTHS_BACK + KA_CALENDAR_MONTHS_AHEAD; $i++) {
+    for ($i = 0; $i <= kama_CALENDAR_MONTHS_BACK + kama_CALENDAR_MONTHS_AHEAD; $i++) {
         $m         = $min->modify("+$i months");
         $options[] = [
             "value" => $m->format("Y-m"),
@@ -529,7 +529,7 @@ function ka_calendar_month_options(string $lang): array {
     return $options;
 }
 
-function ka_calendar_month_navigation(string $month, string $lang): array {
+function kama_calendar_month_navigation(string $month, string $lang): array {
     $tz = wp_timezone();
 
     $current = DateTimeImmutable::createFromFormat("!Y-m", $month, $tz);
@@ -538,12 +538,12 @@ function ka_calendar_month_navigation(string $month, string $lang): array {
         return [];
     }
 
-    [$min_month, $max_month] = ka_calendar_month_bounds();
+    [$min_month, $max_month] = kama_calendar_month_bounds();
 
     $prev = $current->modify("-1 month");
     $next = $current->modify("+1 month");
 
-    $ui = ka_calendar_ui($lang);
+    $ui = kama_calendar_ui($lang);
 
     $can_prev = $prev >= $min_month;
     $can_next = $next <= $max_month;
@@ -563,7 +563,7 @@ function ka_calendar_month_navigation(string $month, string $lang): array {
 /**
  * Turns one normalized calendar entry into the fields the Twig template needs.
  */
-function ka_calendar_entry_view(array $entry, array $ui, array $labels): array {
+function kama_calendar_entry_view(array $entry, array $ui, array $labels): array {
     $date = fn(DateTimeInterface $d): string => $d->format($ui["date_format"]);
     $time = fn(DateTimeInterface $d): string => $d->format($ui["time_format"]);
 
@@ -601,17 +601,17 @@ function ka_calendar_entry_view(array $entry, array $ui, array $labels): array {
 /**
  * Gets the context of a singular calendar day
  */
-function ka_calendar_day_context(string $date, string $lang = ""): array {
-    $lang = ka_calendar_lang($lang);
+function kama_calendar_day_context(string $date, string $lang = ""): array {
+    $lang = kama_calendar_lang($lang);
 
-    $ui     = ka_calendar_ui($lang);
-    $labels = ka_calendar_labels($lang);
+    $ui     = kama_calendar_ui($lang);
+    $labels = kama_calendar_labels($lang);
 
     $today   = wp_date("Y-m-d");
-    $entries = ka_calendar_range($date, $date, $lang);
+    $entries = kama_calendar_range($date, $date, $lang);
 
     $items = array_map(
-        fn($entry) => ka_calendar_entry_view($entry, $ui, $labels),
+        fn($entry) => kama_calendar_entry_view($entry, $ui, $labels),
         $entries
     );
 
@@ -628,10 +628,10 @@ function ka_calendar_day_context(string $date, string $lang = ""): array {
  * Everything the month Twig template needs for $month ("Y-m") in $lang.
  */
 
-function ka_calendar_month_context(string $month, string $lang): array {
-    $lang   = ka_calendar_lang($lang);
-    $ui     = ka_calendar_ui($lang);
-    $labels = ka_calendar_labels($lang);
+function kama_calendar_month_context(string $month, string $lang): array {
+    $lang   = kama_calendar_lang($lang);
+    $ui     = kama_calendar_ui($lang);
+    $labels = kama_calendar_labels($lang);
     $tz     = wp_timezone();
 
     $first = DateTimeImmutable::createFromFormat("!Y-m", $month, $tz);
@@ -641,7 +641,7 @@ function ka_calendar_month_context(string $month, string $lang): array {
     // Spread entries over the days they cover (multi-day entries repeat on every day)
     $by_day = [];
 
-    foreach (ka_calendar_range($first->format("Y-m-d"), $last->format("Y-m-d"), $lang) as $entry) {
+    foreach (kama_calendar_range($first->format("Y-m-d"), $last->format("Y-m-d"), $lang) as $entry) {
         $start = DateTimeImmutable::createFromFormat("!Y-m-d", substr($entry["start"], 0, 10), $tz);
         $end   = DateTimeImmutable::createFromFormat("!Y-m-d", substr($entry["end"], 0, 10), $tz);
 
@@ -649,7 +649,7 @@ function ka_calendar_month_context(string $month, string $lang): array {
             continue;
         }
 
-        $view = ka_calendar_entry_view($entry, $ui, $labels);
+        $view = kama_calendar_entry_view($entry, $ui, $labels);
 
         for ($d = max($start, $first); $d <= min($end, $last); $d = $d->modify("+1 day")) {
             $by_day[$d->format("Y-m-d")][] = $view;
@@ -692,9 +692,9 @@ function ka_calendar_month_context(string $month, string $lang): array {
         "label"       => $ui["months"][(int) $first->format("n") - 1] . " " . $first->format("Y"),
         "weekdays"    => $weekdays,
         "weeks"       => array_chunk($cells, 7),
-        "max_visible" => KA_CALENDAR_MAX_VISIBLE,
+        "max_visible" => kama_CALENDAR_MAX_VISIBLE,
         "strings"     => $ui,
-    ] + ka_calendar_month_navigation($month, $lang);
+    ] + kama_calendar_month_navigation($month, $lang);
 }
 
 /* =========================================================================
@@ -715,7 +715,7 @@ add_action("rest_api_init", function () {
         "args"                => [
             "from" => ["required" => true, "validate_callback" => $is_ymd],
             "to"   => ["required" => true, "validate_callback" => $is_ymd],
-            // Validated against Polylang's languages by ka_calendar_lang()
+            // Validated against Polylang's languages by kama_calendar_lang()
             "lang" => ["required" => false],
         ],
         "callback"            => function (WP_REST_Request $request) {
@@ -724,10 +724,10 @@ add_action("rest_api_init", function () {
 
             $days = (strtotime($to) - strtotime($from)) / DAY_IN_SECONDS;
             if ($days < 0 || $days > 400) {
-                return new WP_Error("ka_calendar_range", "Invalid date range.", ["status" => 400]);
+                return new WP_Error("kama_calendar_range", "Invalid date range.", ["status" => 400]);
             }
 
-            return rest_ensure_response(ka_calendar_range($from, $to, (string) $request["lang"]));
+            return rest_ensure_response(kama_calendar_range($from, $to, (string) $request["lang"]));
         },
     ]);
 
@@ -737,12 +737,12 @@ add_action("rest_api_init", function () {
         "args"                => [
             "month" => [
                 "required"          => true,
-                "validate_callback" => fn($value): bool => ka_calendar_valid_month((string) $value),
+                "validate_callback" => fn($value): bool => kama_calendar_valid_month((string) $value),
             ],
             "lang"  => ["required" => false],
         ],
         "callback" => function (WP_REST_Request $request) {
-            $context = Timber::context() + ka_calendar_month_context((string) $request["month"], (string) $request["lang"]);
+            $context = Timber::context() + kama_calendar_month_context((string) $request["month"], (string) $request["lang"]);
 
             return rest_ensure_response([
                 "month"            => $context["month"],
@@ -767,7 +767,7 @@ add_action("rest_api_init", function () {
             "lang" => ["required" => false],
         ],
         "callback" => function (WP_REST_Request $request) {
-            $day = ka_calendar_day_context((string) $request["date"], (string) $request["lang"]);
+            $day = kama_calendar_day_context((string) $request["date"], (string) $request["lang"]);
 
             return rest_ensure_response([
                 "date"      => $day["selected_date"],

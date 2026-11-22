@@ -1,6 +1,6 @@
 <?php
 add_action("init", function() {
-    ka_register_post_type("sponsor", "Yhteistyökumppani", "Yhteistyökumppanit", [
+    kama_register_post_type("sponsor", "Yhteistyökumppani", "Yhteistyökumppanit", [
         "labels" => [
             "menu_name"          => "Yhteistyökumppanit",
             "add_new"            => "Lisää uusi",

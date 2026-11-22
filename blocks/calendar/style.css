@@ -2,7 +2,7 @@
     Primarily styled with tailwind in the twig template.
     Only add rules here if something is hard with tailwind.
 */
-.ka-block-calendar {
+.kama-block-calendar {
 
     .calendar-day {
         &.is-selected {
@@ -14,7 +14,7 @@
         }
     }
 
-    .ka-block-calendar__agenda,
+    .kama-block-calendar__agenda,
     [data-calendar-content] {
         &.is-loading {
             opacity: 0.6;
@@ -24,11 +24,11 @@
 }
 
 @media (min-width: 992px) {
-    .ka-block-calendar__agenda {
+    .kama-block-calendar__agenda {
         align-self: start;
     }
 
-    .ka-block-calendar__agenda > div {
+    .kama-block-calendar__agenda > div {
         max-height: var(--calendar-height);
     }
 }

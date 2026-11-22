@@ -1,6 +1,6 @@
 <?php
 add_action("init", function() {
-    ka_register_post_type("board_member", "Hallituksen jäsen", "Hallituksen jäsenet", [
+    kama_register_post_type("board_member", "Hallituksen jäsen", "Hallituksen jäsenet", [
         "labels" => [
             "menu_name"          => "Hallituksen jäsenet",
             "add_new"            => "Lisää uusi",

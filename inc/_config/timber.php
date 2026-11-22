@@ -30,9 +30,9 @@ add_filter('timber/context', function ($context) {
     $context['is_home'] = is_home();
     $context['is_archive'] = is_archive();
     $context['is_front_page'] = is_front_page();
-    $context['is_post'] = is_singular(ka_article_post_types());
+    $context['is_post'] = is_singular(kama_article_post_types());
 
-    $context['article_types'] = ka_article_post_types();
+    $context['article_types'] = kama_article_post_types();
 
     // menus
     $menus = [];
@@ -44,9 +44,9 @@ add_filter('timber/context', function ($context) {
     $context['menus'] = $menus;
 
     // languages from polylang
-    $language = ka_lang();
+    $language = kama_lang();
     if (function_exists('pll_the_languages')) {
-        // $context['languages'] = ka_languages();
+        // $context['languages'] = kama_languages();
         $context['home_url'] = pll_home_url($language);
         $context['lang'] = $language;
     }
@@ -62,18 +62,18 @@ add_filter('timber/twig', function ($twig) {
     $twig->addFunction(new \Twig\TwigFunction('esc_x', 'esc_x'));
 
     // Add polylang translator for pll string translations
-    $twig->addFunction(new \Twig\TwigFunction('pll', 'ka_pll'));
+    $twig->addFunction(new \Twig\TwigFunction('pll', 'kama_pll'));
 
-    $twig->addFunction(new \Twig\TwigFunction('languages', 'ka_languages'));
+    $twig->addFunction(new \Twig\TwigFunction('languages', 'kama_languages'));
 
     // Options pages (see inc/options/)
-    $twig->addFunction( new \Twig\TwigFunction( 'option', 'ka_get_option' ) );
-    $twig->addFunction( new \Twig\TwigFunction( 'option_l', 'ka_get_option_l'));
-    $twig->addFunction( new \Twig\TwigFunction( 'office_hours', 'ka_office_hours' ) );
-    $twig->addFunction( new \Twig\TwigFunction( 'alert_banner', 'ka_banner'));
+    $twig->addFunction( new \Twig\TwigFunction( 'option', 'kama_get_option' ) );
+    $twig->addFunction( new \Twig\TwigFunction( 'option_l', 'kama_get_option_l'));
+    $twig->addFunction( new \Twig\TwigFunction( 'office_hours', 'kama_office_hours' ) );
+    $twig->addFunction( new \Twig\TwigFunction( 'alert_banner', 'kama_banner'));
 
     // Post related functions
-    $twig->addFunction( new \Twig\TwigFunction( 'reading_time', 'ka_reading_time'));
+    $twig->addFunction( new \Twig\TwigFunction( 'reading_time', 'kama_reading_time'));
 
     return $twig;
 });

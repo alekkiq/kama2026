@@ -253,7 +253,7 @@ function initCalendars() {
             agenda.querySelector("[data-calendar-error]")?.remove();
 
             const error = document.createElement("p");
-            error.className = "ka-block-calendar__error";
+            error.className = "kama-block-calendar__error";
             error.dataset.calendarError = "";
             error.setAttribute("role", "alert");
             error.textContent = message;

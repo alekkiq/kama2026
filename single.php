@@ -18,7 +18,7 @@ $context["post"] = $post;
 // add attachments from custom meta box
 $groups = get_post_meta(
     get_the_ID(),
-    "_ka_attachment_groups",
+    "_kama_attachment_groups",
     true
 );
 

@@ -13,7 +13,7 @@ defined("ABSPATH") || exit;
 
 const KAMA_OPTIONS_PREFIX = "options_";
 
-function ka_options_registry(?array $add = null): array {
+function kama_options_registry(?array $add = null): array {
     static $pages = [];
 
     if ($add) {
@@ -23,7 +23,7 @@ function ka_options_registry(?array $add = null): array {
     return $pages;
 }
 
-function ka_register_options_page(array $args): void {
+function kama_register_options_page(array $args): void {
     $args = wp_parse_args($args, [
         "page_title"  => "Options",
         "menu_title"  => "",
@@ -37,13 +37,13 @@ function ka_register_options_page(array $args): void {
     ]);
     $args["menu_title"] = $args["menu_title"] ?: $args["page_title"];
 
-    ka_options_registry($args);
+    kama_options_registry($args);
 }
 
 add_action("admin_menu", function() {
-    foreach (ka_options_registry() as $page) {
+    foreach (kama_options_registry() as $page) {
         $render = function () use ($page) {
-            ka_options_render_page($page);
+            kama_options_render_page($page);
         };
 
         if ($page["parent_slug"]) {
@@ -65,18 +65,18 @@ add_action("admin_menu", function() {
 
         if ($hook) {
             add_action("load-$hook", function() use ($page) {
-                ka_options_handle_save($page);
+                kama_options_handle_save($page);
             });
         }
     }
 });
 
-function ka_get_option(string $field_name, $default = "") {
+function kama_get_option(string $field_name, $default = "") {
     $value = get_option(KAMA_OPTIONS_PREFIX . $field_name, null);
     return (null === $value || "" === $value) ? $default : $value;
 }
 
-function ka_options_sanitize_field(array $field, $value) {
+function kama_options_sanitize_field(array $field, $value) {
     if (isset($field["sanitize_callback"]) && is_callable($field["sanitize_callback"])) {
         return call_user_func($field["sanitize_callback"], $value);
     }
@@ -104,28 +104,28 @@ function ka_options_sanitize_field(array $field, $value) {
     }
 }
 
-function ka_options_handle_save(array $page): void {
-    if ("POST" !== ($_SERVER["REQUEST_METHOD"] ?? "") || !isset($_POST["ka_options_nonce"])) {
+function kama_options_handle_save(array $page): void {
+    if ("POST" !== ($_SERVER["REQUEST_METHOD"] ?? "") || !isset($_POST["kama_options_nonce"])) {
         return;
     }
 
-    $nonce = sanitize_text_field(wp_unslash($_POST["ka_options_nonce"]));
+    $nonce = sanitize_text_field(wp_unslash($_POST["kama_options_nonce"]));
 
-    if (!wp_verify_nonce($nonce, "ka_options_" . $page["menu_slug"])) {
+    if (!wp_verify_nonce($nonce, "kama_options_" . $page["menu_slug"])) {
         wp_die(esc_html__("Security check failed.", "ka"), "", ["response" => 403,]);
     }
     if (!current_user_can($page["capability"])) {
         wp_die(esc_html__("You do not have permission to perform this action.", "ka"), "", ["response" => 403,]);
     }
 
-    $input = isset($_POST["ka_fields"]) ? wp_unslash($_POST["ka_fields"]) : [];
+    $input = isset($_POST["kama_fields"]) ? wp_unslash($_POST["kama_fields"]) : [];
 
     foreach ($page["sections"] as $section) {
         foreach ($section["fields"] as $field) {
             $raw = $input[$field["name"]] ?? "";
             update_option(
                 KAMA_OPTIONS_PREFIX . $field["name"],
-                ka_options_sanitize_field($field, $raw),
+                kama_options_sanitize_field($field, $raw),
                 false
             );
         }
@@ -135,13 +135,13 @@ function ka_options_handle_save(array $page): void {
     exit;
 }
 
-function ka_options_render_field(array $field): void {
+function kama_options_render_field(array $field): void {
     $name = $field["name"];
     $type = $field["type"] ?? "text";
-    $id = "ka-field-$name";
+    $id = "kama-field-$name";
     $value = get_option(KAMA_OPTIONS_PREFIX . $name, $field["default"] ?? "");
     $attrs = sprintf(
-        'id="%s" name="ka_fields[%s]" placeholder="%s"',
+        'id="%s" name="kama_fields[%s]" placeholder="%s"',
         esc_attr( $id ),
         esc_attr( $name ),
         esc_attr( $field["placeholder"] ?? "" )
@@ -149,7 +149,7 @@ function ka_options_render_field(array $field): void {
 
     if ($type === "checkbox") {
         printf(
-            '<label><input type="checkbox" id="%s" name="ka_fields[%s]" value="1" %s> %s</label>',
+            '<label><input type="checkbox" id="%s" name="kama_fields[%s]" value="1" %s> %s</label>',
             esc_attr($id), esc_attr($name), checked($value, "1", false),
             esc_html($field["checkbox_label"] ?? "Yes")
         );
@@ -171,7 +171,7 @@ function ka_options_render_field(array $field): void {
     }
 }
 
-function ka_options_render_page(array $page): void {
+function kama_options_render_page(array $page): void {
     ?>
     <div class="wrap">
         <h1><?php echo esc_html( $page['page_title'] ); ?></h1>
@@ -181,7 +181,7 @@ function ka_options_render_page(array $page): void {
         <?php endif; ?>
 
         <form method="post" action="">
-            <?php wp_nonce_field( 'ka_options_' . $page['menu_slug'], 'ka_options_nonce' ); ?>
+            <?php wp_nonce_field( 'kama_options_' . $page['menu_slug'], 'kama_options_nonce' ); ?>
 
             <div id="poststuff">
                 <div id="post-body" class="metabox-holder columns-2">
@@ -206,11 +206,11 @@ function ka_options_render_page(array $page): void {
                                         <?php foreach ( $section['fields'] as $field ) : ?>
                                             <tr>
                                                 <th scope="row">
-                                                    <label for="ka-field-<?php echo esc_attr( $field['name'] ); ?>">
+                                                    <label for="kama-field-<?php echo esc_attr( $field['name'] ); ?>">
                                                         <?php echo esc_html( $field['label'] ); ?>
                                                     </label>
                                                 </th>
-                                                <td><?php ka_options_render_field( $field ); ?></td>
+                                                <td><?php kama_options_render_field( $field ); ?></td>
                                             </tr>
                                         <?php endforeach; ?>
                                     </table>

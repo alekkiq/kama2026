@@ -10,7 +10,7 @@
 defined("ABSPATH") || exit;
 
 /* Top-level "Association info", which is also the Billing page */
-ka_register_options_page([
+kama_register_options_page([
     'page_title'    => 'Laskutustiedot',
     'menu_title'    => 'Yhdistyksen yleiset tiedot',
     'submenu_title' => 'Laskutustiedot',
@@ -33,7 +33,7 @@ ka_register_options_page([
 ]);
 
 /* Subpage: contact info */
-ka_register_options_page([
+kama_register_options_page([
     'page_title'  => 'Yhteystiedot',
     'menu_slug'   => 'association-contact',
     'parent_slug' => 'association-info',
@@ -52,7 +52,7 @@ ka_register_options_page([
 ]);
 
 /* Subpage: office hours */
-ka_register_options_page([
+kama_register_options_page([
     'page_title'  => 'Toimiston aukioloajat',
     'menu_slug'   => 'association-office-hours',
     'parent_slug' => 'association-info',
@@ -91,7 +91,7 @@ ka_register_options_page([
     ],
 ]);
 
-ka_register_options_page([
+kama_register_options_page([
     'page_title' => 'Ilmoitusbanneri',
     'menu_title' => 'Ilmoitusbanneri',
     'menu_slug'  => 'site-banner',

@@ -8,13 +8,13 @@
  */
 
 // phpcs:disable
-add_filter( 'allowed_block_types_all', 'ka_set_default_blocks', 10, 2 );
-add_filter( 'use_block_editor_for_post_type', 'ka_set_classic_editor_for_post_types', 10, 2 );
-// add_filter( 'allowed_block_types_all', 'ka_set_wc_blocks', 15, 2 );
-// add_filter( 'allowed_block_types_all', 'ka_set_ld_blocks', 15, 2 );
-// add_filter( 'allowed_block_types_all', 'ka_set_cap_based_blocks', 15, 2 );
+add_filter( 'allowed_block_types_all', 'kama_set_default_blocks', 10, 2 );
+add_filter( 'use_block_editor_for_post_type', 'kama_set_classic_editor_for_post_types', 10, 2 );
+// add_filter( 'allowed_block_types_all', 'kama_set_wc_blocks', 15, 2 );
+// add_filter( 'allowed_block_types_all', 'kama_set_ld_blocks', 15, 2 );
+// add_filter( 'allowed_block_types_all', 'kama_set_cap_based_blocks', 15, 2 );
 // phpcs:enable
-// add_filter( 'block_editor_settings_all', 'ka_default_block_template' );
+// add_filter( 'block_editor_settings_all', 'kama_default_block_template' );
 
 /**
  * Disable the gutenberg block editor from post types.
@@ -25,7 +25,7 @@ add_filter( 'use_block_editor_for_post_type', 'ka_set_classic_editor_for_post_ty
  * @param $post_type Post type to turn to classic editor
  * @return $use_block_editor
  */
-function ka_set_classic_editor_for_post_types( $use_block_editor, $post_type ) {
+function kama_set_classic_editor_for_post_types( $use_block_editor, $post_type ) {
     $post_types = [
         "post",
         "event",
@@ -42,7 +42,7 @@ function ka_set_classic_editor_for_post_types( $use_block_editor, $post_type ) {
  * @param array $settings Default editor settings.
  * @return $settings
  */
-function ka_default_block_template( $settings ) {
+function kama_default_block_template( $settings ) {
     // $settings['defaultBlockTemplate'] = file_get_contents( get_theme_file_path( 'templates/block-template.html' ) );
     return $settings;
 }
@@ -59,7 +59,7 @@ function ka_default_block_template( $settings ) {
  * @link https://wordpress.org/support/article/blocks/
  * @link https://developer.wordpress.org/reference/hooks/allowed_block_types_all/
  */
-function ka_set_default_blocks( $allowed_block_types, $editor_context ) {
+function kama_set_default_blocks( $allowed_block_types, $editor_context ) {
 
     // DO not use whitelist if block editor context is not detected.
     if ( empty( $editor_context->post ) ) {

@@ -1,7 +1,7 @@
 <?php
 
 add_action("init", function () {
-    ka_register_post_type("calendar_item", "Kalenterimerkintä", "Kalenterimerkinnät", [
+    kama_register_post_type("calendar_item", "Kalenterimerkintä", "Kalenterimerkinnät", [
         "labels" => [
             "menu_name"          => "Kalenterimerkinnät",
             "add_new"            => "Lisää uusi",
@@ -46,7 +46,7 @@ add_action("init", function () {
 
 // Seed the type terms once. The calendar keys off the slugs, so renaming terms is safe.
 add_action("init", function () {
-    if (get_option("ka_calendar_terms_version") === "1") {
+    if (get_option("kama_calendar_terms_version") === "1") {
         return;
     }
 
@@ -63,7 +63,7 @@ add_action("init", function () {
         }
     }
 
-    update_option("ka_calendar_terms_version", "1");
+    update_option("kama_calendar_terms_version", "1");
 }, 20); // after the taxonomy is registered at priority 10
 
 add_filter("enter_title_here", function ($text, $post) {

@@ -7,15 +7,15 @@
  * @since 3.5.0
  */
 
-add_action( 'admin_footer', 'ka_admin_styles' );
-add_action( 'wp_footer', 'ka_footer_styles', 100 );
+add_action( 'admin_footer', 'kama_admin_styles' );
+add_action( 'wp_footer', 'kama_footer_styles', 100 );
 
 /**
  * Add custom styles to admin view.
  */
-function ka_admin_styles() {
+function kama_admin_styles() {
     echo '<style>
-	/* Styles added via ka_admin_styles() function. */
+	/* Styles added via kama_admin_styles() function. */
 	';
 
     // Makedefault post title smaller in editor (should be displayed via block).
@@ -42,9 +42,9 @@ function ka_admin_styles() {
  *
  * @return void
  */
-function ka_footer_styles() {
+function kama_footer_styles() {
     echo '<style>
-	/* Styles added via ka_footer_styles() function. */
+	/* Styles added via kama_footer_styles() function. */
 	';
 
     // Detect margin top 0.

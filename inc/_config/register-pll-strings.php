@@ -9,7 +9,7 @@
  * @since 1.0.0
  */
 
-function ka_strings(): array {
+function kama_strings(): array {
     return [
         // key                        => [ source text, group ]
 
@@ -61,21 +61,21 @@ function ka_strings(): array {
 add_action('init', function () {
     if (!function_exists('pll_register_string')) return;
 
-    foreach (ka_strings() as $key => [$value, $group]) {
+    foreach (kama_strings() as $key => [$value, $group]) {
         pll_register_string($key, $value, $group );
     }
 });
 
-function ka_lang(): string {
+function kama_lang(): string {
     $lang = function_exists("pll_current_language") ? pll_current_language() : false;
     return $lang ?: (function_exists("pll_default_language") ? pll_default_language() : "fi");
 }
 
-function ka_languages(): array {
+function kama_languages(): array {
     if (!function_exists('pll_the_languages')) return [];
     return array_values(pll_the_languages(['raw' => 1]) ?: []);
 }
-function ka_pll(string $key): string {
-    $source = ka_strings()[ $key ][0] ?? $key;   // unknown key: show the key itself
+function kama_pll(string $key): string {
+    $source = kama_strings()[ $key ][0] ?? $key;   // unknown key: show the key itself
     return function_exists( 'pll__' ) ? pll__( $source ) : $source;
 }

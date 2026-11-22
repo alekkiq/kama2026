@@ -1,6 +1,6 @@
 <?php
 add_action("init", function() {
-    ka_register_post_type("event", "Tapahtuma", "Tapahtumat", [
+    kama_register_post_type("event", "Tapahtuma", "Tapahtumat", [
         "labels" => [
             "menu_name"          => "Tapahtumat",
             "add_new"            => "Lisää uusi",

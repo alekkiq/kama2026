@@ -91,7 +91,7 @@ add_action(
  * Finds the top-level ancestor of the current page
  * and returns its complete descendant hierarchy.
  */
-function ka_get_page_section_navigation($menu, int $post_id): ?array {
+function kama_get_page_section_navigation($menu, int $post_id): ?array {
     if (!$menu) return null;
 
     // Recursively find the current page and its ancestor path

@@ -7,4 +7,5 @@ Styles for the editor views
     padding-bottom: 1rem;
     font-size: var(--wp--preset--font-size--heading-md);
     border-bottom: 1px solid var(--wp--preset--color--dark-gray);
+    color: var(--wp--preset--color--dark-gray);
 }

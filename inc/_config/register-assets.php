@@ -200,7 +200,7 @@ function ka_conditional_block_styles(): void {
 }
 
 add_action('wp_enqueue_scripts', function () {
-    if (!is_singular(['post', 'event'])) {
+    if (!is_singular(ka_article_post_types())) {
         return;
     }
 
@@ -261,7 +261,7 @@ function ka_admin_enqueue_scripts($hook) {
 
     $screen = get_current_screen();
 
-    if (!$screen || !in_array($screen->post_type, ["post", "event"], true)) return;
+    if (!$screen || !in_array($screen->post_type, ka_article_post_types(), true)) return;
 
     wp_enqueue_media();
 

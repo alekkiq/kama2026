@@ -19,7 +19,7 @@ add_action("init", function() {
         ],
         "menu_icon"     => "dashicons-calendar-alt",
         "menu_position" => 5,
-        "supports"      => ["title", "thumbnail"],
+        "supports"      => ["title", "editor", "thumbnail"],
         "rewrite"       => [ "slug" => "events" ],
     ]);
 

@@ -30,7 +30,9 @@ add_filter('timber/context', function ($context) {
     $context['is_home'] = is_home();
     $context['is_archive'] = is_archive();
     $context['is_front_page'] = is_front_page();
-    $context['is_post'] = is_singular(['post', 'announcement', 'event']);
+    $context['is_post'] = is_singular(ka_article_post_types());
+
+    $context['article_types'] = ka_article_post_types();
 
     // menus
     $menus = [];
@@ -69,6 +71,9 @@ add_filter('timber/twig', function ($twig) {
     $twig->addFunction( new \Twig\TwigFunction( 'option_l', 'ka_get_option_l'));
     $twig->addFunction( new \Twig\TwigFunction( 'office_hours', 'ka_office_hours' ) );
     $twig->addFunction( new \Twig\TwigFunction( 'alert_banner', 'ka_banner'));
+
+    // Post related functions
+    $twig->addFunction( new \Twig\TwigFunction( 'reading_time', 'ka_reading_time'));
 
     return $twig;
 });

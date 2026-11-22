@@ -1,7 +1,7 @@
 <?php
 
 // Get selected post types.
-$allowed_post_types = ['post', 'event'];
+$allowed_post_types = ka_article_post_types();
 
 $post_types = $attributes['postTypes'] ?? $allowed_post_types;
 

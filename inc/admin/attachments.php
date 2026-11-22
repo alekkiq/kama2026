@@ -6,16 +6,14 @@
  */
 
 function ka_register_attachment_groups_meta_box() {
-    foreach (["post", "event"] as $post_type) {
-        add_meta_box(
-            "ka_attachment_groups",
-            "Liitteet",
-            "ka_render_attachment_groups_meta_box",
-            $post_type,
-            "normal",
-            "default"
-        );
-    }
+    add_meta_box(
+        "ka_attachment_groups",
+        "Liitteet",
+        "ka_render_attachment_groups_meta_box",
+        ka_article_post_types(),
+        "normal",
+        "default"
+    );
 }
 add_action("add_meta_boxes", "ka_register_attachment_groups_meta_box");
 
@@ -50,14 +48,72 @@ function ka_render_attachment_groups_meta_box($post) {
 
         </div>
 
-        <button
-            type="button"
-            class="button ka-attachment-groups__add"
-        >
+        <template class="ka-attachment-group-template">
+            <?php ka_render_attachment_group([], "__INDEX__"); ?>
+        </template>
+
+        <button type="button" class="button ka-attachment-groups__add">
             Lisää liiteryhmä
         </button>
 
     </div>
+
+    <style>
+        .ka-attachment-group {
+            margin-block: 12px;
+            padding: 12px;
+            background: #f6f7f7;
+            border: 1px solid #c3c4c7;
+            border-radius: 4px;
+        }
+        .ka-attachment-group__header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ka-attachment-group__header input[type="text"] {
+            flex: 1 1 auto;
+            max-width: 25em;
+        }
+        .ka-attachment-group__handle {
+            color: #787c82;
+            cursor: grab;
+        }
+        .ka-attachment-group__files {
+            display: grid;
+            gap: 6px;
+            margin: 12px 0;
+        }
+        .ka-attachment-group__files:empty {
+            display: none;
+        }
+        .ka-attachment-group__file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 6px 8px;
+            background: #fff;
+            border: 1px solid #dcdcde;
+            border-radius: 2px;
+        }
+        .ka-attachment-group__thumb {
+            flex: none;
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+        }
+        .ka-attachment-group__file-name {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .ka-attachment-group__file .button-link-delete {
+            margin-inline-start: auto;
+        }
+    </style>
 
     <?php
 }
@@ -75,71 +131,49 @@ function ka_render_attachment_group($group, $index) {
     }
     ?>
 
-    <div class="ka-attachment-group"
-        style="margin-block: 1rem; border-block-end: 1px solid darkgray; padding-block-end: 0.5rem;">
+    <div class="ka-attachment-group">
 
         <div class="ka-attachment-group__header">
+            <span class="ka-attachment-group__handle dashicons dashicons-menu" aria-hidden="true"></span>
 
-            <input
-                type="text"
-                name="ka_attachment_groups[<?php echo esc_attr($index); ?>][title]"
-                value="<?php echo esc_attr($title); ?>"
-                placeholder="Group title"
-                class="regular-text"
-            >
+            <label class="screen-reader-text">Ryhmän nimi</label>
+            <input type="text"
+                   name="ka_attachment_groups[<?php echo esc_attr($index); ?>][title]"
+                   value="<?php echo esc_attr($title); ?>"
+                   placeholder="Ryhmän nimi (esim. sääntömuutos esitys)"
+                   class="regular-text">
 
-            <button
-                type="button"
-                class="button-link-delete ka-attachment-group__remove"
-            >
+            <button type="button" class="button-link button-link-delete ka-attachment-group__remove">
                 Poista ryhmä
             </button>
-
         </div>
 
         <ul class="ka-attachment-group__files">
-
             <?php foreach ($files as $attachment_id): ?>
                 <?php
                 $attachment = get_post($attachment_id);
-
                 if (!$attachment || $attachment->post_type !== "attachment") {
                     continue;
                 }
                 ?>
-
                 <li class="ka-attachment-group__file" data-attachment-id="<?php echo esc_attr($attachment_id); ?>">
-
-                    <span>
-                        <?php echo esc_html(get_the_title($attachment_id)); ?>
-                    </span>
-
-                    <button
-                        type="button"
-                        class="button-link-delete ka-attachment-group__remove-file"
-                    >
+                    <?php echo wp_get_attachment_image($attachment_id, [36, 36], true, ["class" => "ka-attachment-group__thumb"]); ?>
+                    <span class="ka-attachment-group__file-name">
+                    <?php echo esc_html(get_the_title($attachment_id)); ?>
+                </span>
+                    <button type="button" class="button-link button-link-delete ka-attachment-group__remove-file">
                         Poista
                     </button>
-
-                    <input
-                        type="hidden"
-                        name="ka_attachment_groups[<?php echo esc_attr($index); ?>][files][]"
-                        value="<?php echo esc_attr($attachment_id); ?>"
-                    >
-
+                    <input type="hidden"
+                           name="ka_attachment_groups[<?php echo esc_attr($index); ?>][files][]"
+                           value="<?php echo esc_attr($attachment_id); ?>">
                 </li>
-
             <?php endforeach; ?>
-
         </ul>
 
-        <button
-            type="button"
-            class="button ka-attachment-group__add-files"
-        >
+        <button type="button" class="button ka-attachment-group__add-files">
             Lisää tiedostoja ryhmään
         </button>
-
     </div>
 
     <?php
@@ -173,7 +207,7 @@ function ka_save_attachment_groups($post_id) {
         return;
     }
 
-    if (!in_array(get_post_type($post_id), ["post", "event"], true)) {
+    if (!in_array(get_post_type($post_id), ka_article_post_types(), true)) {
         return;
     }
 

@@ -7,44 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const list = container.querySelector(".ka-attachment-groups__list");
     const addGroupButton = container.querySelector(".ka-attachment-groups__add");
+    const template = container.querySelector(".ka-attachment-group-template");
 
-    /**
-     * Create a new attachment group.
-     */
     function createGroup() {
-        const group = document.createElement("div");
-
-        group.className = "ka-attachment-group";
-
-        group.innerHTML = `
-            <div class="ka-attachment-group__header">
-                <input
-                    type="text"
-                    placeholder="Ryhmän nimi (esim. sääntömuutos esitys)"
-                    class="regular-text"
-                >
-
-                <button
-                    type="button"
-                    class="button-link-delete ka-attachment-group__remove"
-                >
-                    Poista ryhmä
-                </button>
-            </div>
-
-            <ul class="ka-attachment-group__files" style="margin-block: 1rem"></ul>
-
-            <button
-                type="button"
-                class="button ka-attachment-group__add-files"
-                style="margin-block-end: 1.5rem"
-            >
-                Lisää tiedostoja
-            </button>
-        `;
-
+        const group = template.content.firstElementChild.cloneNode(true);
         list.appendChild(group);
-
+        group.querySelector("input[type=text]").focus();
         return group;
     }
 
@@ -80,7 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     function addFile(group, file) {
         const files = group.querySelector(".ka-attachment-group__files");
-
         const id = Number(file.id);
 
         if (files.querySelector(`input[value="${id}"]`)) {
@@ -91,21 +58,25 @@ document.addEventListener("DOMContentLoaded", () => {
         item.className = "ka-attachment-group__file";
         item.dataset.attachmentId = id;
 
+        const thumb = document.createElement("img");
+        thumb.className = "ka-attachment-group__thumb";
+        thumb.src = file.sizes?.thumbnail?.url || file.icon;
+        thumb.alt = "";
+
         const name = document.createElement("span");
-        //console.log(file)
-        name.textContent = file.filename || file.title;
+        name.className = "ka-attachment-group__file-name";
+        name.textContent = file.title || file.filename;   // same label as PHP
 
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "button-link-delete ka-attachment-group__remove-file";
-        remove.style.marginInlineStart = "0.75rem";
+        remove.className = "button-link button-link-delete ka-attachment-group__remove-file";
         remove.textContent = "Poista";
 
         const input = document.createElement("input");
         input.type = "hidden";
         input.value = id;
 
-        item.append(name, remove, input);
+        item.append(thumb, name, remove, input);
         files.appendChild(item);
     }
 

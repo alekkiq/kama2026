@@ -4,4 +4,12 @@
       border-radius: 2rem;
     }
   }
+
+  .wp-element-caption {
+    font-family: var(--wp--preset--font-family--accent);
+    font-size: var(--wp--preset--font-size--small);
+
+    padding-inline-start: 0.5rem;
+    border-inline-start: 2px solid var(--wp--preset--color--brand-light);
+  }
 }

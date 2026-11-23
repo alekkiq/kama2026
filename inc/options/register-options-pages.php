@@ -9,16 +9,38 @@
 
 defined("ABSPATH") || exit;
 
-/* Top-level "Association info", which is also the Billing page */
+/* Top-level "Association info", which is now the Contact page */
 kama_register_options_page([
-    'page_title'    => 'Laskutustiedot',
-    'menu_title'    => 'Yhdistyksen yleiset tiedot',
-    'submenu_title' => 'Laskutustiedot',
-    'menu_slug'     => 'association-info',
+    'page_title'    => 'Yhteystiedot',
+    'menu_title'    => 'Yhteystiedot',
+    'submenu_title' => 'Yhteystiedot',
+    'menu_slug'     => 'association-contact',
     'capability'    => 'edit_posts',
     'icon_url'      => 'dashicons-admin-settings',
     'position'      => 59,
     'sections'      => [
+        [
+            'title'  => 'Yhteystiedot',
+            'fields' => [
+                [ 'name' => 'email',    'label' => 'Hallituksen sähköpostiosoite', 'type' => 'email' ],
+                [ 'name' => 'advocacy_email', 'label' => 'Edunvalvonnan sähköpostiosoite', 'type' => 'email', 'placeholder' => 'edunvalvonta@kamary.fi' ],
+                [ 'name' => 'board_member_email', 'label' => 'Hallituslaisten sähköpostit', 'type' => 'email', 'placeholder' => 'etunimi.sukunimi@kamary.fi' ],
+                [ 'name' => 'campus',   'label' => 'Kampus & sijainti kampuksella', 'placeholder' => 'esim. Metropolia Karamalmin kampus, 5. kerros, KMD567' ],
+                [ 'name' => 'street',   'label' => 'Katuosoite' ],
+                [ 'name' => 'postcode', 'label' => 'Postinumero' ],
+                [ 'name' => 'city',     'label' => 'Kaupunki' ],
+                [ 'name' => 'directions', 'label' => 'Reittiohje', 'placeholder' => 'Google Maps linkki kokonaisena' ]
+            ],
+        ],
+    ],
+]);
+
+/* Subpage: billing info */
+kama_register_options_page([
+    'page_title'  => 'Laskutustiedot',
+    'menu_slug'   => 'association-info',
+    'parent_slug' => 'association-contact',
+    'sections'    => [
         [
             'title'  => 'Laskutustiedot',
             'fields' => [
@@ -32,30 +54,11 @@ kama_register_options_page([
     ],
 ]);
 
-/* Subpage: contact info */
-kama_register_options_page([
-    'page_title'  => 'Yhteystiedot',
-    'menu_slug'   => 'association-contact',
-    'parent_slug' => 'association-info',
-    'sections'    => [
-        [
-            'title'  => 'Yhteystiedot',
-            'fields' => [
-                [ 'name' => 'email',    'label' => 'Sähköpostiosoite', 'type' => 'email' ],
-                [ 'name' => 'campus',   'label' => 'Kampus & sijainti kampuksella', 'placeholder' => 'esim. Metropolia Karamalmin kampus, 5. kerros, KMD567' ],
-                [ 'name' => 'street',   'label' => 'Katuosoite' ],
-                [ 'name' => 'postcode', 'label' => 'Postinumero' ],
-                [ 'name' => 'city',     'label' => 'Kaupunki' ],
-            ],
-        ],
-    ],
-]);
-
 /* Subpage: office hours */
 kama_register_options_page([
     'page_title'  => 'Toimiston aukioloajat',
     'menu_slug'   => 'association-office-hours',
-    'parent_slug' => 'association-info',
+    'parent_slug' => 'association-contact',
     'sections'    => [
         [
             'title'  => 'Toimiston aukioloajat',
@@ -70,7 +73,7 @@ kama_register_options_page([
                     'label'        => 'Päivämäärät',
                     'type'         => 'textarea',
                     'rows'         => 10,
-                    'instructions' => 'Lisää toimiston päivämääriä tähän 1 per rivi muodossa <code>YYYY-MM-DD</code>. Väärässä muodossa olevia aikoja ei näytetä, ja menneet ajat otetaan automaattisesti pois näkyvistä.',
+                    'instructions' => 'Lisää toimiston aukiolopäiviä tähän 1 per rivi muodossa <code>YYYY-MM-DD</code>. Väärässä muodossa olevia aikoja ei näytetä, ja menneet ajat otetaan automaattisesti pois näkyvistä.',
                     'placeholder'  => "2026-09-09\n2026-09-24",
                     'sanitize_callback' => function ($value) {
                         $dates = [];

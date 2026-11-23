@@ -55,6 +55,20 @@ function kama_strings(): array {
         'event_date'                  => [ 'Päivämäärä', 'Event' ],
         'event_time'                  => [ 'Kellonaika', 'Event' ],
         'event_location'              => [ 'Paikka', 'Event' ],
+
+        // Contact / billing info
+        'email_common'                => [ 'Koko hallituksen tavoittava sähköpostiosoite', 'Contact' ],
+        'email_advocacy'              => [ 'Edunvalvonnan sähköpostiosoite', 'Contact' ],
+        'email_board_member'          => [ 'Hallituslaisten sähköpostiosoitteet ovat muotoa', 'Contact' ],
+        'location'                    => [ 'Sijainti', 'Contact' ],
+        'address'                     => [ 'Osoite', 'Contact' ],
+        'directions'                  => [ 'Reittiohjeet kampukselle', 'Contact' ],
+
+        'association_name'            => [ 'Yhdistyksen nimi', 'Billing' ],
+        'vat_number'                  => [ 'Y-tunnus', 'Billing' ],
+        'invoicing_address'           => [ 'Verkkolaskuosoite', 'Billing'],
+        'broker_name'                 => [ 'Välittäjä', 'Billing' ],
+        'broker_number'               => [ 'Välittäjänumero', 'Billing' ],
     ];
 }
 

@@ -1,0 +1,19 @@
+<div {{ wrapper_attributes }}>
+    <div class="*:mt-6">
+        {% if info.association_name %}
+            <p>{{ pll('association_name') }}: <br>{{ info.association_name }}</p>
+        {% endif %}
+        {% if info.vat_number %}
+            <p>{{ pll('vat_number') }}: {{ info.vat_number }}</p>
+        {% endif %}
+        {% if info.invoicing_address %}
+            <p>{{ pll('invoicing_address') }}: {{ info.invoicing_address }}</p>
+        {% endif %}
+        {% if info.broker_name %}
+            <p>{{ pll('broker_name') }}: {{ info.broker_name }}</p>
+        {% endif %}
+        {% if info.broker_number %}
+            <p>{{ pll('broker_number') }}: {{ info.broker_number }}</p>
+        {% endif %}
+    </div>
+</div>

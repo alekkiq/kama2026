@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "kama/contact-info",
+  "title": "Yleiset yhteystiedot",
+  "category": "kama",
+  "icon": "id",
+  "description": "Listaa yhdistyksen yleiset yhteistiedot (sähköpostit & osoite). Yhteystiedot löytyvät hallintapaneelista 'Yhdistyksen yleiset tiedot' > 'Yhteystiedot'",
+  "textdomain": "kama",
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}

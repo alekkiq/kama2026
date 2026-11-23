@@ -1,0 +1,33 @@
+<div {{ wrapper_attributes }}>
+    <div class="*:mt-6">
+        {% if info.emails.common %}
+            <p>{{ pll('email_common') }}:
+                <br>
+                <a href="mailto:{{ info.emails.common }}">{{ info.emails.common }}</a>
+            </p>
+        {% endif %}
+        {% if info.emails.advocacy %}
+            <p>{{ pll('email_advocacy') }}:
+                <br>
+                <a href="mailto:{{ info.emails.advocacy }}">{{ info.emails.advocacy }}</a>
+            </p>
+        {% endif %}
+        {% if info.emails.board_member %}
+            <p>{{ pll('email_board_member') }}:
+                <br>
+                {{- info.emails.board_member -}}
+            </p>
+        {% endif %}
+        <hr class="border-light-gray">
+        {% if info.location %}
+            <h3>{{ pll('location') }}</h3>
+            <p>{{ info.location.campus }}</p>
+            <p>{{ info.location.street }}, {{ info.location.postcode }} {{ info.location.city }}</p>
+            {% if info.location.directions %}
+                <p>
+                    <a href="{{ info.location.directions }}">{{ pll('directions') }}</a>
+                </p>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>

@@ -99,6 +99,8 @@ const initAnimations = () => {
     // Respect reduced motion preferences
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    console.log("initializing animations")
+
     const selector = Object.keys(ANIMATIONS)
         .map(className => `.${className}`)
         .join(", ");

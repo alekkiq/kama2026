@@ -18,6 +18,7 @@
         {% for week in weeks %}
             {% for day in week %}
                 <div class="calendar-day group
+                    border border-light-gray
                     flex min-w-0 min-h-16 rounded-sm px-2 py-1 transition-colors duration-250
                     {% if not day.in_month %} opacity-[0.35] bg-white-dark italic{% endif %}
                     {% if day.is_today %} bg-violet-lightest{% endif %}
@@ -50,7 +51,7 @@
                                 {% for item in day.items %}
                                     <span class="calendar-item
                                             block min-w-0 w-full truncate
-                                            text-tag font-accent font-regular leading-snug text-start"
+                                            text-tag font-accent font-medium leading-snug text-start"
                                           title="{{ item.title|e }}">
                                         {{ item.title|e }}
                                     </span>
@@ -61,11 +62,11 @@
                                 <span class="calendar-day__indicators
                                     flex menu:hidden
                                     items-center gap-1 mt-2 mx-auto">
-                                {% for item in day.items|slice(0, 3) %}
-                                    <span class="size-1.5 rounded-full bg-brand"
-                                          aria-hidden="true"></span>
-                                {% endfor %}
-                            </span>
+                                    {% for item in day.items|slice(0, 3) %}
+                                        <span class="size-1.5 rounded-full bg-brand"
+                                              aria-hidden="true"></span>
+                                    {% endfor %}
+                                </span>
                             </button>
 
                         {% elseif day.items and day.is_past %} {# past event days: informational only #}

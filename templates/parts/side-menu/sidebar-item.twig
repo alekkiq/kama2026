@@ -22,7 +22,7 @@
 </a>
 
 {% if node.children %}
-    <ul class="ps-4">
+    <ul class="ps-4 {% if not is_root %} border-s-3 border-s-brand-light{% endif %}">
         {% for child in node.children %}
             <li>
                 {% include "parts/side-menu/sidebar-item.twig" with {

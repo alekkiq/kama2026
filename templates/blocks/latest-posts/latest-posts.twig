@@ -126,17 +126,19 @@ Available variables:
                                 mt-xs flex flex-col items-start gap-y-2
                                 text-black">
 
-                            {% if post.category %}
-                                <span class="post-category
-                                        absolute top-0 inset-s-0 my-auto
-                                        w-fit rounded-ee-sm rounded-ss-lg px-2 py-1
-                                        bg-violet text-white
-                                        font-accent text-tag font-semibold
-                                        tracking-[0.01em]
-                                        pointer-events-none">
+                            <span class="post-category
+                                    absolute top-0 inset-s-0 my-auto
+                                    w-fit rounded-ee-sm rounded-ss-lg px-2 py-1
+                                    bg-violet text-white
+                                    font-accent text-tag font-semibold
+                                    tracking-[0.01em]
+                                    pointer-events-none">
+                                {% if post.category %}
                                     {{ post.category|e }}
-                                </span>
-                            {% endif %}
+                                {% else %}
+                                    {{ post.type.label|e }}
+                                {% endif %}
+                            </span>
 
                             <time class="post-date
                                     border-s-3 border-brand-light ps-4

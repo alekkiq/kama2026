@@ -19,7 +19,7 @@ add_action("init", function() {
         ],
         "menu_icon"           => "dashicons-heart",
         "menu_position"       => 10,
-        "supports"            => ["title"],
+        "supports"            => ["title", "thumbnail"],
         "has_archive"         => false,
         "publicly_queryable"  => false,
         "exclude_from_search" => true,

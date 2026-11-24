@@ -38,7 +38,8 @@
     --font-accent: var(--wp--preset--font-family--accent);
 
     /* Font sizes */
-    --text-hero: var(--wp--preset--font-size--heading-xl);
+    --text-hero: var(--wp--preset--font-size--heading-hero);
+    --text-heading-xl: var(--wp--preset--font-size--heading-xl);
     --text-heading-lg: var(--wp--preset--font-size--heading-lg);
     --text-heading-md: var(--wp--preset--font-size--heading-md);
     --text-heading-sm: var(--wp--preset--font-size--heading-sm);

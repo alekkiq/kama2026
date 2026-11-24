@@ -407,7 +407,8 @@
           "fontSize": "var(--wp--preset--font-size--heading-xl)",
           "lineHeight": "1.02",
           "letterSpacing": "-0.01em"
-        }
+        },
+        "css": "font-stretch: 120%;"
       },
       "h2": {
         "typography": {
@@ -415,7 +416,8 @@
           "fontWeight": "800",
           "lineHeight": "1.12",
           "fontSize": "var(--wp--preset--font-size--heading-lg)"
-        }
+        },
+        "css": "font-stretch: 120%;"
       },
       "h3": {
         "typography": {

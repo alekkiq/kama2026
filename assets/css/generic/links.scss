@@ -28,6 +28,10 @@ a[target="_blank"] {
   }
 }
 
+a.icon-link {
+  color: currentColor;
+}
+
 a.arrow-link, .arrow-link {
   &::after {
     content: "";

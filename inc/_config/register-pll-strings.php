@@ -63,12 +63,17 @@ function kama_strings(): array {
         'location'                    => [ 'Sijainti', 'Contact' ],
         'address'                     => [ 'Osoite', 'Contact' ],
         'directions'                  => [ 'Reittiohjeet kampukselle', 'Contact' ],
+        'follow_us'                   => [ 'KaMA:n somet', 'Contact' ],
 
         'association_name'            => [ 'Yhdistyksen nimi', 'Billing' ],
         'vat_number'                  => [ 'Y-tunnus', 'Billing' ],
         'invoicing_address'           => [ 'Verkkolaskuosoite', 'Billing'],
         'broker_name'                 => [ 'Välittäjä', 'Billing' ],
         'broker_number'               => [ 'Välittäjänumero', 'Billing' ],
+
+        // 404
+        'page_not_found'              => [ 'Sivua ei löytynyt', '404' ],
+        'back_to_home'                => [ 'Palaa etusivulle', '404' ],
     ];
 }
 

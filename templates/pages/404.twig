@@ -1,0 +1,14 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <main class="wrapper page-not-found page-404 my-12 menu:my-16">
+        <div class="flex flex-col items-center justify-center">
+            <h1 class="!text-hero italic font-stretch-expanded mb-4">404</h1>
+            <h2 class="font-stretch-expanded mb-8">{{ pll('page_not_found') }} :(</h2>
+            <a href="{{ site.link }}" class="inline-flex items-center gap-x-3">
+                {{- pll('back_to_home') -}}
+                <span class="block size-5">{% include "icons/arrow-angled.twig" %}</span>
+            </a>
+        </div>
+    </main>
+{% endblock %}

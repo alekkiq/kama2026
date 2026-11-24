@@ -3,11 +3,11 @@
         <div class="kama-block-board-roles">
             {% for role in roles %}
                 <section class="kama-block-board-roles__role
-                            mb-8">
-                    <h3 class="wp-block-heading is-style-wide mb-6">{{ role.term.name }}</h3>
+                            mb-10 *:mt-6">
+                    <h3 class="wp-block-heading is-style-wide">{{ role.term.name }}</h3>
 
                     {% if role.term.description %}
-                        <p>{{ role.term.description }}</p>
+                        <p>{{ role.term.description|raw }}</p>
                     {% endif %}
                 </section>
             {% endfor %}

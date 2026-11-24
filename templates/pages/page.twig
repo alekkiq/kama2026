@@ -10,9 +10,7 @@
                 gap-x-8 lg:gap-x-12 gap-y-6
                 menu:grid-cols-[240px_minmax(0,_1fr)]">
 
-            <div class="border-y-1 border-light-gray py-4 menu:py-0 menu:border-none">
-                {% include "parts/side-menu/page-sidebar.twig" %}
-            </div>
+            {% include "parts/side-menu/page-sidebar.twig" %}
 
             <article id="editor-content" class="is-layout-constrained min-w-0">
                 {{ post.content }}

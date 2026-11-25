@@ -5,24 +5,33 @@
     <main class="wrapper single {{ post.post_type }}-{{ post.id }} single-{{ post.post_type }}">
         {% include "parts/single/post-hero.twig" %}
 
-        <div class="relative z-[2] mb-6 {{ post.thumbnail ? '-mt-12' : '' }}
+        <div class="relative z-[2] mt-4 mb-6
                     menu:bg-white menu:rounded-xl menu:overflow-hidden
                     menu:shadow-md">
+            {% if is_event %}
+                {% include "parts/single/event/event-info.twig" %}
+            {% endif %}
+
             {% if post.thumbnail %}
                 <img src="{{ post.thumbnail.src }}"
                      alt="{{ post.thumbnail.alt }}"
                      class="w-full aspect-[5_/_3] object-cover object-center
-                            rounded-lg menu:rounded-b-none">
-            {% endif %}
-
-            {% if is_event %}
-                {% include "parts/single/event/event-info.twig" %}
+                             rounded-md menu:rounded-none lg:-mb-6">
             {% endif %}
 
             <article id="editor-content"
                      class="is-layout-constrained min-w-0
                             py-4 menu:px-8 menu:py-10">
+                {% include "parts/single/post-meta.twig" %}
+
                 {{ post.content }}
+
+                {% if is_event and post.meta('kide_link') %}
+                    {% set ticket_link = post.meta('kide_link') %}
+                    <div class="wp-block-button is-style-default">
+                        <a class="wp-block-button__link wp-element-button" href="{{ ticket_link.url }}" target="{{ ticket_link.target }}">{{ ticket_link.title }}</a>
+                    </div>
+                {% endif %}
 
                 {% if post.tags %}
                     <div class="pt-6 border-t border-light-gray">

@@ -48,6 +48,6 @@ foreach (is_array($groups) ? $groups : [] as $group) {
 }
 
 Timber::render([
-    "singles/" . $post->post_type . ".twig",
+    "singles/single-" . $post->post_type . ".twig",
     "singles/single.twig",
 ], $context);

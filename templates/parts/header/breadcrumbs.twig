@@ -3,8 +3,31 @@
     Styling varies a bit depending on if rendered on a page vs post
 #}
 
-<div class="inline-flex items-center justify-center">
     <span aria-hidden="true" class="pe-3 font-semibold">[</span>
-    {{ fn('rank_math_the_breadcrumbs') }}
+
+    {#
+        "custom" breadcrumb markdown if rankmath doesn't reach the page (e.g. archives)
+        uses the exact same markup structure, including classes
+    #}
+    {% if breadcrumbs is defined and breadcrumbs %}
+        <nav class="kama-breadcrumb" aria-label="breadcrumbs">
+            <p>
+                {% for item in breadcrumbs %}
+                    {% if not loop.first %}
+                        <span class="separator" aria-hidden="true">|</span>
+                    {% endif %}
+                    {% if loop.last %}
+                        <span class="last" aria-current="page">{{- item.title -}}</span>
+                    {% else %}
+                        <a href="{{ item.url }}">
+                            {{- item.title -}}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </p>
+        </nav>
+    {% else %}
+        {{ fn('rank_math_the_breadcrumbs') }}
+    {% endif %}
+
     <span aria-hidden="true" class="ps-3 font-semibold">]</span>
-</div>

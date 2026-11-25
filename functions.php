@@ -30,6 +30,7 @@ require_once "inc/_config/register-menus.php";
 require_once "inc/_config/setup-search.php";
 require_once "inc/_config/wp-cleanup.php";
 require_once "inc/_config/register-pll-strings.php";
+require_once "inc/_config/register-breadcrumbs.php";
 
 /**
  * Custom post-types and taxonomies

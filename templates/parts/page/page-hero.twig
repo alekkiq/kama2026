@@ -11,12 +11,13 @@
 
     <div class="alignwide is-layout-constrained
             flex flex-col gap-y-4 menu:gap-y-6">
-        {# breadcrumbs only if page has a parent #}
-        {% if post.post_parent %}
-            <div class="text-white text-small inline-flex items-center justify-center mx-auto !w-max">
-                {% include "parts/header/breadcrumbs.twig" %}
-            </div>
-        {% endif %}
+        {# {% if (breadcrumbs is defined and breadcrumbs) or (post is defined and post.post_parent) %} #}
+
+        <div class="text-white text-small inline-flex items-center justify-center mx-auto !w-max">
+            {% include "parts/header/breadcrumbs.twig" %}
+        </div>
+
+        {# {% endif %} #}
 
         <h1 id="hero-heading"
             class="wp-block-heading

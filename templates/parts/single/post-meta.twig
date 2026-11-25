@@ -1,0 +1,31 @@
+{# Post meta: event date (events only), byline with publish date, reading time #}
+{% set is_event = post.post_type == 'event' %}
+{% set author = post.meta('post_author_board') %}
+{% set minutes = reading_time(post.id) %}
+
+<div class="flex items-center justify-between gap-4 !mt-0 !mb-6 pb-4 text-tag border-b border-light-gray">
+
+    {# Author #}
+    {% if author %}
+        <span class="inline-flex items-center gap-x-2">
+            <span class="block size-4" aria-hidden="true">{% include "icons/user.twig" %}</span>
+            {{- author.post_title|e -}}
+        </span>
+    {% endif %}
+
+    {# Publish date #}
+    <span class="inline-flex items-center gap-x-2">
+        <span class="block size-4" aria-hidden="true">{% include "icons/pen.twig" %}</span>
+        <time datetime="{{ post.date('c') }}">
+            <span class="sr-only">{{ pll('published') }} </span>{{- post.date -}}
+        </time>
+    </span>
+
+    {# Reading time: long non-event posts only #}
+    {% if not is_event and minutes >= 3 %}
+        <span class="inline-flex items-center gap-x-2">
+            <span class="block size-4" aria-hidden="true">{% include "icons/clock.twig" %}</span>
+            {{ minutes }} {{ pll('reading_minutes') }}
+        </span>
+    {% endif %}
+</div>

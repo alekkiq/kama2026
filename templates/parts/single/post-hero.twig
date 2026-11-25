@@ -1,8 +1,7 @@
 <div class="post-hero alignfull wrapper
         relative z-[1] isolate flex flex-col items-center justify-center
-        min-h-[42.5dvh] pt-6 pb-12 bg-brand-dark
-        bg-cover bg-center bg-no-repeat
-        {% if not post.thumbnail %} !py-6{% endif %}"
+        min-h-[35dvh] py-8 bg-brand-dark
+        bg-cover bg-center bg-no-repeat"
      style="
              background-image: linear-gradient(
              rgb(10 25 43 / 66.6%),
@@ -48,42 +47,6 @@
                 after:inset-x-0 after:-bottom-4 after:mx-auto">
             {{- post.title -}}
         </h1>
-
-        {# Post meta: event date (events only), byline with publish date, reading time #}
-        {% set is_event = post.post_type == 'event' %}
-        {% set author = post.meta('post_author_board') %}
-        {% set minutes = reading_time(post.id) %}
-
-        <div class="flex items-center justify-center flex-wrap gap-2 !mt-0 !mb-6 text-white text-small">
-
-            {% if is_event and post.meta('event_date') %}
-                <span class="inline-flex items-center gap-x-2 px-3 py-1 rounded-full
-                     bg-white text-brand-dark font-semibold">
-                    <span class="block size-4" aria-hidden="true">{% include "icons/calendar.twig" %}</span>
-                    {{- post.meta('event_date') -}}
-                </span>
-            {% endif %}
-
-            {# Byline: author · publish date #}
-            <span class="inline-flex items-center gap-x-2 px-3 py-1 rounded-full bg-white/10">
-                {% if author %}
-                    <span class="block size-4" aria-hidden="true">{% include "icons/user.twig" %}</span>
-                    {{- author.post_title|e -}}
-                    <span aria-hidden="true" class="opacity-50">·</span>
-                {% endif %}
-                <time datetime="{{ post.date('c') }}">
-                    <span class="sr-only">{{ pll('published') }} </span>{{- post.date -}}
-                </time>
-            </span>
-
-            {# Reading time: sibling chip, long non-event posts only #}
-            {% if not is_event and minutes >= 3 %}
-                <span class="inline-flex items-center gap-x-2 px-3 py-1 rounded-full bg-white/10">
-                    <span class="block size-4" aria-hidden="true">{% include "icons/clock.twig" %}</span>
-                    {{ minutes }} {{ pll('reading_minutes') }}
-                </span>
-            {% endif %}
-        </div>
 
     </div>
 </div>

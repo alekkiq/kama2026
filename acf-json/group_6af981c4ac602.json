@@ -3,6 +3,24 @@
     "title": "Kalenterimerkintä",
     "fields": [
         {
+            "key": "field_6b06d025be504",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Täyttämällä nämä kentät, tämä kalenterimerkintä\/tapahtuma tulee näkyviin etusivun \"kalenteri\" osioon.\r\n\r\n*HUOM!* Tapahtumissa nämä viittaa myös tapahtuman päivämäärään + kellonaikoihin!",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
             "key": "field_6af981e80b62b",
             "label": "Koko päivä",
             "name": "all_day",
@@ -100,15 +118,7 @@
             "type": "time_picker",
             "instructions": "",
             "required": 0,
-            "conditional_logic": [
-                [
-                    {
-                        "field": "field_6af981e80b62b",
-                        "operator": "!=",
-                        "value": "1"
-                    }
-                ]
-            ],
+            "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
                 "class": "",
@@ -126,15 +136,7 @@
             "type": "time_picker",
             "instructions": "",
             "required": 0,
-            "conditional_logic": [
-                [
-                    {
-                        "field": "field_6af981e80b62b",
-                        "operator": "!=",
-                        "value": "1"
-                    }
-                ]
-            ],
+            "conditional_logic": 0,
             "wrapper": {
                 "width": "50",
                 "class": "",
@@ -192,7 +194,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1794850932
+    "modified": 1795608680
 }

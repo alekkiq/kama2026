@@ -1,0 +1,30 @@
+{% set repeat = marquee.repeat %}
+{% set duration = (sponsors|length * repeat * 6 / marquee.speed)|round(2) %}
+
+{% if sponsors is not empty %}
+    <div
+        id="{{ wrapper_attributes.id }}"
+        class="marquee {{ wrapper_attributes.class }} overflow-hidden"
+        style="--marquee-duration: {{ duration }}s; --marquee-direction: {{ marquee.direction ? 'reverse' : 'normal' }};">
+
+        <div class="marquee__track flex w-max pointer-events-none">
+            {% for group in 1..2 %}
+                <div class="flex shrink-0" {{ group > 1 ? 'aria-hidden="true"' }}>
+                    {% for r in 1..repeat %}
+                        {% set decorative = group > 1 or r > 1 %}
+
+                        {% for sponsor in sponsors %}
+                            <div class="p-4 menu:p-6 flex items-center">
+                                {{ function('wp_get_attachment_image', sponsor.image, 'full', false, {
+                                    class: 'h-12 menu:h-16 w-auto max-w-[160px] object-contain grayscale',
+                                    alt: decorative ? '' : sponsor.name,
+                                    decoding: 'async'
+                                }) }}
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

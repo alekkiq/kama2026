@@ -461,6 +461,14 @@
           "fontWeight": "500",
           "fontSize": "var(--wp--preset--font-size--medium)",
           "letterSpacing": "0.0375em"
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--brand-dark)"
+          },
+          "typography": {
+            "textDecoration": "underline"
+          }
         }
       },
       "core/image": {

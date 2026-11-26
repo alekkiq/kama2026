@@ -10,6 +10,9 @@
     "color": {
       "background": "var(--wp--preset--color--violet)",
       "text": "var(--wp--preset--color--white)"
+    },
+    ":hover": {
+      "background": "var(--wp--preset--color--violet-dark)"
     }
   }
 }

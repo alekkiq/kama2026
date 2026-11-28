@@ -1,0 +1,14 @@
+<article class="kama-post-row w-full min-w-0 !max-w-full">
+    <a class="group
+        !grid grid-cols-[200px_minmax(0,_1fr)] gap-x-3
+         text-inherit no-underline"
+       href="{{ post.link }}">
+        <div class="w-full overflow-hidden">
+            <img
+                src="{{ post.thumbnail.src }}"
+                alt="{{ post.thumbnail.alt|default('')|e }}"
+                class="aspect-5/3 object-cover">
+        </div>
+        <h3>{{- post.title -}}</h3>
+    </a>
+</article>

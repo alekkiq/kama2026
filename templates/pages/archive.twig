@@ -1,0 +1,27 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <main class="wrapper archive-{{ post.id }} archive-{{ post.title }}">
+        {# hero #}
+        {% include "parts/page/page-hero.twig" with { title: archive_title } %}
+
+        <div class="page-layout alignwide
+                grid grid-cols-1 mb-8 menu:mb-12
+                gap-x-8 lg:gap-x-12 gap-y-6
+                menu:grid-cols-[240px_minmax(0,_1fr)]">
+
+            {% include "parts/side-menu/page-sidebar.twig" %}
+
+            <section id="archive-posts" class="is-layout-constrained min-w-0">
+                {% if posts %}
+                    {% for post in posts %}
+                        {% include "parts/post-row.twig" with {post: post} %}
+                    {% endfor %}
+                {% else %}
+                    no posts :(
+                {% endif %}
+            </section>
+
+        </div>
+    </main>
+{% endblock %}

@@ -2,34 +2,47 @@
 
 .rank-math-breadcrumb,
 .kama-breadcrumb {
-  width: fit-content;
-  margin-inline: auto;
-  max-width: 100%;
-
   > p {
-    display: inline-flex;
-    column-gap: 0.5rem;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+    text-align: center;
 
-    > span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    > .last {
-      max-width: 20ch;
-      min-width: 0;
+    // opening bracket, the non-breaking space keeps it with the first item
+    &::before {
+      content: "[\00a0";
+      content: "[\00a0" / ""; // hidden from screen readers where supported
+      margin-inline-end: 0.75rem;
+      font-weight: 600;
     }
 
     a {
       color: currentColor;
     }
 
-    & .last {
+    // truncate long parent pages
+    > a:not(:first-child) {
+      display: inline-block;
+      max-width: min(100%, 25ch);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
+
+    > .separator {
+      margin-inline: 0.25rem;
+    }
+
+    > .last {
       font-style: italic;
+      overflow-wrap: break-word;
+
+      // closing bracket, stays with the last word
+      &::after {
+        content: "\00a0]";
+        content: "\00a0]" / "";
+        margin-inline-start: 0.75rem;
+        font-style: normal;
+        font-weight: 600;
+      }
     }
   }
 }

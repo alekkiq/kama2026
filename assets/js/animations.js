@@ -142,7 +142,7 @@ const initAnimations = () => {
         },
         {
             root: null,
-            rootMargin: "0px 0px -15% 0px",
+            rootMargin: "0px 0px -7.5% 0px",
             threshold: 0,
         }
     );

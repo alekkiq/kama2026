@@ -3,7 +3,7 @@
 {% set levels = {
     1: {
         item:       'flex flex-wrap items-center justify-between gap-y-1 menu:justify-start menu:gap-1',
-        link:       'hover:underline',
+        link:       '',
         button:     'p-4 -inset-e-4 menu:inset-0 menu:p-2',
         chevron:    'group-aria-expanded/button-1:rotate-180',
         group:      'group/submenu-1',
@@ -16,7 +16,7 @@
     },
     2: {
         item:       'flex flex-wrap items-center justify-between gap-1',
-        link:       'hover:underline flex-1',
+        link:       'flex-1',
         button:     'p-2 shrink-0',
         chevron:    'group-aria-expanded/button-2:rotate-180 menu:rotate-[-90deg] menu:group-aria-expanded/button-2:rotate-[-90deg]',
         group:      'group/submenu-2',
@@ -29,7 +29,7 @@
     },
     3: {
         item:       'flex items-center gap-1',
-        link:       'hover:underline w-full',
+        link:       'w-full',
         button:     'p-2',
         chevron:    ''
     }
@@ -40,10 +40,18 @@
 <li class="group/item relative min-h-9 {{ c.item }}">
     <a href="{{ item.url|e('html_attr') }}"
        {% if item.current %}aria-current="page"{% endif %}
-       class="{{ c.link }} underline-offset-3
-              focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current focus-visible:underline
-              {% if item.current %} underline{% endif %}">
+       class="group/link {{ c.link }}
+          focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
+        <span class="box-decoration-clone pb-1
+                 bg-linear-to-r from-dark-gray to-dark-gray bg-no-repeat
+                 bg-[position:0_100%] bg-[length:0%_2px]
+                 transition-[background-size] duration-200 ease-out
+                 motion-reduce:transition-none
+                 group-hover/link:bg-[length:100%_2px]
+                 group-focus-visible/link:bg-[length:100%_2px]
+                 group-aria-[current=page]/link:bg-[length:100%_2px]">
         {{- item.title|e -}}
+    </span>
     </a>
 
     {% if item.children and level < 3 %}

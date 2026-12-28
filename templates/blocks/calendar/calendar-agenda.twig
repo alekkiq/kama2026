@@ -18,7 +18,7 @@
             {% endif %}
         </h3>
 
-        <time class="text-lead ps-4 border-s-3 border-brand-light font-light">
+        <time class="text-lead ps-4 border-s-3 {{ is_today ? "border-violet-light" : " border-brand-light" }} font-light">
             {{ selected_date|date("d.m.Y") }}
         </time>
     </div>

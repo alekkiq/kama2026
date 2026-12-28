@@ -1,0 +1,104 @@
+{#
+Post Card
+
+Required:
+- post        Post object
+- theme       Theme object (used for the fallback images)
+
+Optional:
+- card_class  Extra classes for the outer <article>, for layout in the parent
+#}
+
+{% set is_event = post.type.name == 'event' %}
+{% set event_date = is_event ? post.meta('start_date') : null %}
+
+<article class="min-w-0 relative {{ card_class|default('') }}">
+
+    <a class="wrapper-link group
+            !block h-full text-inherit no-underline
+            focus-visible:outline-2
+            focus-visible:outline-brand-dark
+            focus-visible:outline-offset-4"
+       href="{{ post.link }}">
+
+        {% set has_thumb = post.thumbnail is not empty %}
+        <div class="kama-block-latest-posts__item-image
+                overflow-hidden rounded-ss-lg rounded-ee-lg {{ not has_thumb ? ' bg-cover bg-center' : '' }}"
+                {% if not has_thumb %}
+                    style="
+                        background-image: linear-gradient(
+                        rgb(10 25 43 / 66.6%),
+                        rgb(10 25 43 / 66.6%)
+                        ),
+                        url('{{ theme.link }}/assets/img/hero-bg.png');"
+                {% endif %}
+        >
+            <img
+                class="block w-full aspect-[3_/_2]
+                   {{ has_thumb ? 'object-cover' : 'object-contain p-4' }}
+                   transition-transform duration-300 ease
+                   group-hocus:scale-[1.03]
+                   motion-reduce:transition-none"
+                src="{{ has_thumb ? post.thumbnail.src : theme.link ~ '/assets/img/logo/simple/small.png' }}"
+                alt="{{ has_thumb ? post.thumbnail.alt|default('')|e : '' }}">
+        </div>
+
+        <div class="kama-block-latest-posts__item-content
+                mt-xs flex flex-col items-start gap-y-2
+                text-black">
+
+            <span class="post-category
+                    absolute top-0 inset-s-0 my-auto
+                    w-fit rounded-ee-sm rounded-ss-lg px-1.5 py-0.5
+                    bg-brand-dark text-white
+                    font-accent text-tag font-medium
+                    tracking-[0.01em
+                    pointer-events-none">
+                {% if post.category %}
+                    {{ post.category|e }}
+                {% else %}
+                    {{ post.type.label|e }}
+                {% endif %}
+            </span>
+
+            {# date: event shows the event day, posts the publish date #}
+            <p class="post-date flex items-center gap-2 font-light
+                    border-s-3 border-brand-light ps-4
+                    font-light tracking-[0.0375em]">
+                {% if is_event %}
+                    <span class="block size-4 shrink-0 -ms-2">
+                        {% include "icons/calendar.twig" %}
+                    </span>
+                    <time datetime="{{ event_date|date('Y-m-d') }}">
+                        {{ event_date|date('j.n.Y') }}
+                    </time>
+                {% else %}
+                    <time datetime="{{ post.date('c') }}">
+                        {{ post.date|e }}
+                    </time>
+                {% endif %}
+            </p>
+
+            <h3 class="post-title
+                    line-clamp-3
+                    transition-colors duration-200 ease
+                    group-hocus:underline
+                    group-hocus:decoration-2
+                    group-hocus:underline-offset-[0.2em]
+                    motion-reduce:transition-none">
+                {{ post.title|e }}
+            </h3>
+
+            <span class="post-url arrow-link
+                    mt-2 inline-flex items-center justify-center
+                    text-base font-medium
+                    transition-all duration-250
+                    group-hocus:underline
+                    group-hocus:after:translate-x-[4px]
+                    motion-reduce:transition-none">
+                {{ pll('read_more')|e }}
+            </span>
+
+        </div>
+    </a>
+</article>

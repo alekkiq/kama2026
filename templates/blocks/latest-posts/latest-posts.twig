@@ -6,6 +6,10 @@ Available variables:
 - posts_to_show
 #}
 
+{% set card_class = 'kama-block-latest-posts__item' ~ (carousel
+    ? ' shrink-0 basis-full snap-start sm:basis-[calc((100%_-_var(--posts-gap))_/_2)] lg:basis-[calc((100%_-_var(--posts-gap)_-_var(--posts-gap))_/_3)]'
+    : '') %}
+
 <div {{ wrapper_attributes }}
         {% if carousel %}
             role="region" aria-roledescription="carousel" aria-label="{{ carousel_label|e }}"
@@ -84,91 +88,11 @@ Available variables:
                 {% endif %}">
 
             {% for post in posts %}
-                <article class="kama-block-latest-posts__item
-                            min-w-0 relative
-                            {% if carousel %}
-                                shrink-0 basis-full
-                                snap-start
-                                sm:basis-[calc((100%_-_var(--posts-gap))_/_2)]
-                                lg:basis-[calc((100%_-_var(--posts-gap)_-_var(--posts-gap))_/_3)]
-                            {% endif %}">
-
-                    <a class="wrapper-link group
-                            !block h-full text-inherit no-underline
-                            focus-visible:outline-2
-                            focus-visible:outline-brand-dark
-                            focus-visible:outline-offset-4"
-                       href="{{ post.link }}">
-
-                        {% set has_thumb = post.thumbnail is not empty %}
-                        <div class="kama-block-latest-posts__item-image
-                                overflow-hidden rounded-ss-lg rounded-ee-lg {{ not has_thumb ? ' bg-cover bg-center' : '' }}"
-                            {% if not has_thumb %}
-                                style="
-                                    background-image: linear-gradient(
-                                    rgb(10 25 43 / 66.6%),
-                                    rgb(10 25 43 / 66.6%)
-                                    ),
-                                    url('{{ theme.link }}/assets/img/hero-bg.png');"
-                            {% endif %}
-                        >
-                            <img
-                                class="block w-full aspect-[3_/_2]
-                                   {{ has_thumb ? 'object-cover' : 'object-contain p-4' }}
-                                   transition-transform duration-300 ease
-                                   group-hocus:scale-[1.03]
-                                   motion-reduce:transition-none"
-                                src="{{ has_thumb ? post.thumbnail.src : theme.link ~ '/assets/img/logo/simple/small.png' }}"
-                                alt="{{ has_thumb ? post.thumbnail.alt|default('')|e : '' }}">
-                        </div>
-
-                        <div class="kama-block-latest-posts__item-content
-                                mt-xs flex flex-col items-start gap-y-2
-                                text-black">
-
-                            <span class="post-category
-                                    absolute top-0 inset-s-0 my-auto
-                                    w-fit rounded-ee-sm rounded-ss-lg px-2 py-1
-                                    bg-violet text-white
-                                    font-accent text-tag font-semibold
-                                    tracking-[0.01em]
-                                    pointer-events-none">
-                                {% if post.category %}
-                                    {{ post.category|e }}
-                                {% else %}
-                                    {{ post.type.label|e }}
-                                {% endif %}
-                            </span>
-
-                            <time class="post-date
-                                    border-s-3 border-brand-light ps-4
-                                    font-light tracking-[0.0375em]"
-                                  datetime="{{ post.date('c') }}">
-                                {{ post.date|e }}
-                            </time>
-
-                            <h3 class="post-title
-                                    transition-colors duration-200 ease
-                                    group-hocus:underline
-                                    group-hocus:decoration-2
-                                    group-hocus:underline-offset-[0.2em]
-                                    motion-reduce:transition-none">
-                                {{ post.title|e }}
-                            </h3>
-
-                            <span class="post-url arrow-link
-                                    mt-2 inline-flex items-center justify-center
-                                    text-lead font-medium
-                                    transition-all duration-250
-                                    group-hocus:underline
-                                    group-hocus:after:translate-x-[4px]
-                                    motion-reduce:transition-none">
-                                {{ pll('read_more')|e }}
-                            </span>
-
-                        </div>
-                    </a>
-                </article>
+                {% include 'parts/post-card.twig' with {
+                    post: post,
+                    theme: theme,
+                    card_class: card_class
+                } only %}
             {% endfor %}
         </div>
     </div>

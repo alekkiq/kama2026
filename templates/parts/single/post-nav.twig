@@ -9,9 +9,9 @@
                     <span class="block font-accent uppercase text-tag opacity-70">
                         {{ loop.first ? pll('previous') : pll('next') }} {{ post.type.labels.singular_name }}
                     </span>
-                    <span class="inline-flex items-center gap-x-3">
+                    <span class="inline-flex items-start gap-x-3">
                         <span class="font-semibold group-hocus:underline">{{ p.title }}</span>
-                        <span class="size-4 block {{ loop.first ? '-order-1 -rotate-90' }}">{% include "icons/arrow-angled.twig" %}</span>
+                        <span class="size-4 mt-1 block {{ loop.first ? '-order-1 -rotate-90' }}">{% include "icons/arrow-angled.twig" %}</span>
                     </span>
                 </a>
             {% endif %}

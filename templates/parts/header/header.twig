@@ -1,5 +1,7 @@
 <header class="disclosure-menu wrapper bg-white border-y border-light-gray">
-    <div class="alignwide flex items-center justify-between py-2 menu:py-3">
+    <div class="alignwide flex items-center justify-between py-2 menu:py-3
+                transition-[padding] duration-150 motion-reduce:duration-0
+                group-[.is-condensed]/site-header:!py-2">
 
         {# Brand / logo #}
         {% include "parts/header/logo-link.twig" %}

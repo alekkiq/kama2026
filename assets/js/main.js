@@ -14,6 +14,10 @@ import "./animations.js";
 const header = document.querySelector('#site-header');
 const menu = document.querySelector('#mobile-menu');
 
+const updateHeaderState = () => {
+    header.classList.toggle('is-condensed', window.scrollY > 80);
+};
+
 const updateMenuHeight = () => {
     const headerBottom = header.getBoundingClientRect().bottom;
     const availableHeight = window.innerHeight - headerBottom;
@@ -24,7 +28,13 @@ const updateMenuHeight = () => {
     );
 };
 
-window.addEventListener('scroll', updateMenuHeight, { passive: true });
-window.addEventListener('resize', updateMenuHeight);
+const updateHeader = () => {
+    updateHeaderState();
+    updateMenuHeight();
+};
 
-updateMenuHeight();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+header.addEventListener('transitionend', updateMenuHeight);
+
+updateHeader();

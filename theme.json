@@ -438,7 +438,10 @@
     "blocks": {
       "core/button": {
         "typography": {
-          "fontFamily": "var(--wp--preset--font-family--accent)"
+          "fontFamily": "var(--wp--preset--font-family--accent)",
+          "fontWeight": "500",
+          "fontSize": "var(--wp--preset--font-size--body)",
+          "letterSpacing": "0.0375em"
         },
         "color": {
           "text": "var(--wp--preset--color--white)",
@@ -455,12 +458,6 @@
             "bottom": "0.5rem",
             "left": "1.5rem"
           }
-        },
-        "typography": {
-          "fontFamily": "var(--wp--preset--font-family--accent)",
-          "fontWeight": "500",
-          "fontSize": "var(--wp--preset--font-size--medium)",
-          "letterSpacing": "0.0375em"
         },
         ":hover": {
           "color": {

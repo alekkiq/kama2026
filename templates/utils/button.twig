@@ -1,0 +1,71 @@
+{# Utility template: Button #}
+
+{#
+Options:
+    - link (object) <required>:
+        - url (string) <required>: destination URL
+        - title (string) <required>: visible button label
+        - target (string) <optional>: link target, e.g. "_blank"
+        - rel (string) <optional>: additional relationship values; noopener noreferrer are added for "_blank"
+        - download (boolean|string) <optional>: add a download attribute, optionally with a filename
+        - aria_label (string) <optional>: accessible name when the visible label needs clarification
+    - variant (string) <optional>: "primary" [default], "primary-reversed", "secondary", or "secondary-reversed"
+    - size (string) <optional>: "default" [default], "compact", or "small"
+    - external_icon (boolean) <optional>: show the block's outgoing-arrow decoration; defaults to true
+    - icon (object) <optional>:
+        - template (string) <required>: icon filename without extension; allowed: arrow-angled, book-open, calendar, chevron, clock, globe, map-pin, pen, user
+        - side (0|1) <optional>: inline-start (0) or inline-end (1); defaults to inline-end
+        - class (string) <optional>: additional classes for the icon wrapper
+    - button_class (string) <optional>: additional classes for the link
+    - wrapper_class (string) <optional>: additional classes for the outer block wrapper
+#}
+
+{% set allowed_icons = ["arrow-angled", "book-open", "calendar", "chevron", "clock", "globe", "map-pin", "pen", "user"] %}
+{% set icon = icon|default({}) %}
+{% set icon_side = icon.side is defined ? icon.side : 1 %}
+{% set has_icon = icon.template|default("") in allowed_icons %}
+{% set variant = variant|default("primary") %}
+{% set variants = ["primary", "primary-reversed", "secondary", "secondary-reversed"] %}
+{% set variant = variant in variants ? variant : "primary" %}
+{% set size = size is defined ? size : "default" %}
+{% set sizes = ["default", "compact", "small"] %}
+{% set size = size in sizes ? size : "default" %}
+{% set size_classes = {
+    "default": "!px-6 !py-2",
+    "compact": "!px-4 !py-2",
+    "small": "!px-4 !py-1"
+} %}
+{% set show_external_icon = external_icon is defined ? external_icon : true %}
+{% set is_secondary = variant == "secondary" or variant == "secondary-reversed" %}
+{% set variant_classes = {
+    "primary": "!bg-brand hover:!bg-brand-dark !text-white",
+    "primary-reversed": "!bg-white hover:!bg-brand-lightest !text-brand",
+    "secondary": "!bg-violet hover:!bg-violet-dark !text-white",
+    "secondary-reversed": "!bg-white hover:!bg-violet-lightest !text-violet"
+} %}
+{% set rel = link.rel|default("") %}
+{% if link.target|default("") == "_blank" %}
+    {% set rel = (rel ~ " noopener noreferrer")|trim %}
+{% endif %}
+
+<div class="wp-block-button {{ is_secondary ? 'is-style-secondary' : 'is-style-default' }}
+        inline-block m-0 {{ not show_external_icon ? 'has-no-external-icon' : '' }} {{ wrapper_class|default('') }}">
+    <a class="wp-block-button__link wp-element-button
+            {{ variant_classes[variant] }}
+            !font-medium !tracking-[0.0375em] !font-accent
+            {{ size_classes[size] }} rounded-md
+            content-center cursor-pointer h-full text-center {{ button_class|default('') }}"
+       href="{{ link.url|e('html_attr') }}"
+       {% if link.target|default("") %}target="{{ link.target|e('html_attr') }}"{% endif %}
+       {% if rel %}rel="{{ rel|e('html_attr') }}"{% endif %}
+       {% if link.aria_label|default("") %}aria-label="{{ link.aria_label|e('html_attr') }}"{% endif %}
+       {% if link.download is defined and link.download != false %}{% if link.download is same as(true) %}download{% else %}download="{{ link.download|e('html_attr') }}"{% endif %}{% endif %}>
+        {% if has_icon and icon_side == 0 %}
+            <span aria-hidden="true" class="inline-flex size-4 shrink-0 {{ icon.class|default('') }}">{% include "icons/" ~ icon.template ~ ".twig" %}</span>
+        {% endif %}
+        {{- link.title|e -}}
+        {% if has_icon and icon_side != 0 %}
+            <span aria-hidden="true" class="inline-flex size-4 shrink-0 {{ icon.class|default('') }}">{% include "icons/" ~ icon.template ~ ".twig" %}</span>
+        {% endif %}
+    </a>
+</div>

@@ -21,15 +21,12 @@
                     !max-w-3/4 !mt-0">
                 {% for category in post.categories %}
                     <li>
-                        <a
-                            href="{{ site.link }}/{{ category.slug }}"
-                            class="block bg-brand text-white no-underline
-                                px-4 py-1 rounded-full border border-transparent
-                                font-accent uppercase font-medium text-tag
-                                transition-colors duration-250
-                                hover:bg-brand-dark hover:underline hover:border-white">
-                            {{- category.name -}}
-                        </a>
+                        {% include "utils/button.twig" with {
+                            link: { url: site.link ~ '/' ~ category.slug, title: category.name },
+                            size: "small",
+                            external_icon: false,
+                            button_class: "!rounded-full !border !border-transparent !uppercase !text-tag !tracking-[0.01em] transition-colors duration-250 hover:!bg-brand-dark hover:!underline hover:!border-white"
+                        } %}
                     </li>
                 {% endfor %}
             </ul>

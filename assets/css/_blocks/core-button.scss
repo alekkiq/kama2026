@@ -1,4 +1,10 @@
 .wp-block-button {
+  &.has-no-external-icon {
+    .wp-block-button__link::after {
+      display: none;
+    }
+  }
+
   // common styling for all buttons
   .wp-block-button__link {
 

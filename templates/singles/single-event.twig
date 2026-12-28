@@ -28,13 +28,7 @@
 
                 {% if post.meta('kide_link') %}
                     {% set ticket_link = post.meta('kide_link') %}
-                    <div class="wp-block-button is-style-default">
-                        <a class="wp-block-button__link wp-element-button"
-                           href="{{ ticket_link.url }}"
-                           target="{{ ticket_link.target }}">
-                            {{ ticket_link.title }}
-                        </a>
-                    </div>
+                    {% include "utils/button.twig" with { link: ticket_link } %}
                 {% endif %}
 
                 {% if post.tags %}

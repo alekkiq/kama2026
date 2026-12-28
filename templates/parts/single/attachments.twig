@@ -33,11 +33,12 @@
                                 </span>
                                 <a href="{{ file.url }}" target="_blank" rel="noopener"
                                    class="grow min-w-0 font-medium hyphens-auto">{{ file.title }}{% if file.mime_type == 'application/pdf' %}.pdf{% endif %}</a>
-                                <a href="{{ file.url }}" download
-                                   class="shrink-0 rounded-full bg-brand text-white no-underline
-                                          px-4 py-2 transition-colors hover:bg-brand-dark">
-                                    {{- pll('download')|e -}}
-                                </a>
+                                {% include "utils/button.twig" with {
+                                    link: { url: file.url, title: pll('download'), download: true },
+                                    size: "compact",
+                                    external_icon: false,
+                                    button_class: "shrink-0"
+                                } %}
                             </div>
 
                             {% if file.mime_type == 'application/pdf' %}

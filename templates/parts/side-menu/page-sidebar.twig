@@ -19,11 +19,11 @@
     {# Mobile navigation #}
     <details class="page-sidebar-mobile menu:hidden
                 group rounded-sm bg-brand-lightest border border-brand-light"
-             {% if post.post_parent %}open{% endif %}>
+             {# % if post.post_parent %}open{% endif % #}>
 
         <summary class="list-none cursor-pointer rounded-sm
                     flex items-center justify-between
-                    px-4 py-3 font-semibold text-brand-dark
+                    px-2 py-3 font-semibold text-brand-dark
                     hover:bg-brand-light
                     [&::-webkit-details-marker]:hidden">
             <span>{{ pll("side_menu_label")|e }}</span>
@@ -32,7 +32,7 @@
             </span>
         </summary>
 
-        <nav class="px-4 pb-3 pt-2" aria-label="{{ pll("side_navigation_label")|e }}">
+        <nav class="px-2 pb-3 pt-2" aria-label="{{ pll("side_navigation_label")|e }}">
             <ul>
                 <li>
                     {% include "parts/side-menu/sidebar-item.twig" with {

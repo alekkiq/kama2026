@@ -49,6 +49,7 @@ require_once "inc/options/helpers.php";
  * Admin panel related imports
  */
 require_once "inc/admin/attachments.php";
+require_once "inc/admin/admin-login.php";
 
 /**
  * Blocks and block specific imports

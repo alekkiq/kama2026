@@ -6,7 +6,7 @@
     <nav class="page-sidebar hidden menu:block
             self-start
             menu:rounded-sm bg-brand-lightest
-            p-3 border border-brand-light"
+            py-3 px-1.5 border-2 border-brand-light"
          aria-label="{{ pll("side_navigation_label")|e }}">
 
         {% include "parts/side-menu/sidebar-item.twig" with {
@@ -18,7 +18,7 @@
 
     {# Mobile navigation #}
     <details class="page-sidebar-mobile menu:hidden
-                group rounded-sm bg-brand-lightest border border-brand-light"
+                group rounded-sm bg-brand-lightest border-2 border-brand-light"
              {# % if post.post_parent %}open{% endif % #}>
 
         <summary class="list-none cursor-pointer rounded-sm

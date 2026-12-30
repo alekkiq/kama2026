@@ -1,7 +1,7 @@
 {% extends "base.twig" %}
 
 {% block content %}
-    <main class="wrapper archive-{{ post.id }} archive-{{ post.title }}">
+    <main class="wrapper archive">
         {# hero #}
         {% include "parts/page/page-hero.twig" with { title: archive_title } %}
 
@@ -12,13 +12,17 @@
 
             {% include "parts/side-menu/page-sidebar.twig" %}
 
-            <section id="archive-posts" class="is-layout-constrained min-w-0">
-                {% if posts %}
-                    {% for post in posts %}
-                        {% include "parts/post-row.twig" with {post: post} %}
-                    {% endfor %}
+            <section id="archive-posts" class="min-w-0">
+                {% if posts|length %}
+                    <div class="divide-y divide-light-gray">
+                        {% for post in posts %}
+                            {% include "parts/post-row.twig" with { post: post } %}
+                        {% endfor %}
+                    </div>
+
+                    {% include "parts/pagination.twig" with { pagination: posts.pagination } %}
                 {% else %}
-                    no posts :(
+                    <p>{{ pll('no_posts')|e }}</p>
                 {% endif %}
             </section>
 

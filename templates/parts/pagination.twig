@@ -1,0 +1,39 @@
+{#
+Pagination
+
+Required:
+- pagination  posts.pagination from a Timber PostQuery
+#}
+
+{% if pagination.pages|length > 1 %}
+    {% set item = 'inline-flex min-w-10 h-10 items-center justify-center px-3 rounded-ee-sm rounded-ss-lg' %}
+    {% set link = item ~ ' text-black no-underline hover:underline focus-visible:outline-2 focus-visible:outline-brand-dark focus-visible:outline-offset-2' %}
+
+    <nav class="mt-8 flex flex-wrap items-center justify-center gap-1"
+         aria-label="{{ pll('pagination')|e('html_attr') }}">
+
+        {% if pagination.prev.link %}
+            <a class="{{ link }}" href="{{ pagination.prev.link }}" rel="prev">
+                {{ pll('previous')|e }}
+            </a>
+        {% endif %}
+
+        {% for page in pagination.pages %}
+            {% if page.current %}
+                <span class="{{ item }} bg-brand-dark text-white" aria-current="page">
+                    {{ page.title }}
+                </span>
+            {% elseif page.link %}
+                <a class="{{ link }}" href="{{ page.link }}">{{ page.title }}</a>
+            {% else %}
+                <span class="{{ item }}">&hellip;</span>
+            {% endif %}
+        {% endfor %}
+
+        {% if pagination.next.link %}
+            <a class="{{ link }}" href="{{ pagination.next.link }}" rel="next">
+                {{ pll('next')|e }}
+            </a>
+        {% endif %}
+    </nav>
+{% endif %}

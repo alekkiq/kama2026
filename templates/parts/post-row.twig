@@ -1,16 +1,89 @@
-<article class="kama-post-row w-full min-w-0 !max-w-full">
-    <a class="group
-        !grid grid-cols-[200px_minmax(0,_1fr)] gap-x-3
-         text-inherit no-underline"
+{#
+Post Row
+
+Required:
+- post        Post object
+- theme       Theme object (used for the fallback images)
+#}
+
+{% set is_event = post.type.name == 'event' %}
+{% set event_date = is_event ? post.meta('start_date') : null %}
+{% set has_thumb = post.thumbnail is not empty %}
+
+<article class="kama-post-row min-w-0">
+    <a class="wrapper-link group
+            !grid grid-cols-1 sm:grid-cols-[minmax(7rem,_15%)_minmax(0,_1fr)]
+            items-start gap-x-5 py-4
+            text-inherit no-underline
+            focus-visible:outline-2
+            focus-visible:outline-brand-dark
+            focus-visible:outline-offset-4"
        href="{{ post.link }}">
-        <div class="w-full overflow-hidden">
+
+        {# image: hidden on mobile. alt is empty because the title already names the link #}
+        <div class="hidden sm:block overflow-hidden rounded-md
+                {{ not has_thumb ? 'bg-cover bg-center' }}"
+                {% if not has_thumb %}
+            style="background-image:
+                    linear-gradient(rgb(10 25 43 / 66.6%), rgb(10 25 43 / 66.6%)),
+                    url('{{ theme.link }}/assets/img/hero-bg.png');"
+                {% endif %}>
             <img
-                src="{{ post.thumbnail.src }}"
-                alt="{{ post.thumbnail.alt|default('')|e }}"
-                class="aspect-5/3 object-cover">
+                    class="block w-full aspect-[3_/_2]
+                    {{ has_thumb ? 'object-cover' : 'object-contain p-3' }}
+                    transition-transform duration-300 ease
+                    group-hocus:scale-[1.03]
+                    motion-reduce:transition-none"
+                    src="{{ has_thumb ? post.thumbnail.src('medium') : theme.link ~ '/assets/img/logo/simple/small.png' }}"
+                    alt=""
+                    loading="lazy">
         </div>
-        <div>
-            <h3>{{- post.title -}}</h3>
+
+        <div class="flex min-w-0 flex-col items-start gap-y-2 text-black">
+
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="post-category
+                        rounded-ee-sm rounded-ss-lg px-1.5 py-0.5
+                        bg-brand-dark text-white
+                        font-accent text-tag font-medium tracking-[0.01em]">
+                    {{ post.category ? post.category|e : post.type.label|e }}
+                </span>
+
+                <p class="post-date !m-0 flex items-center gap-2
+                        font-light tracking-[0.0375em]">
+                    {% if is_event and event_date %}
+                        <span class="block size-4 shrink-0">
+                            {% include "icons/calendar.twig" %}
+                        </span>
+                        <time datetime="{{ event_date|date('Y-m-d') }}">
+                            {{ event_date|date('j.n.Y') }}
+                        </time>
+                    {% else %}
+                        <time datetime="{{ post.date('c') }}">{{ post.date|e }}</time>
+                    {% endif %}
+                </p>
+            </div>
+
+            <h3 class="post-title arrow-link !m-0 !text-lg line-clamp-2
+                    inline-flex items-center
+                    transition-all duration-250
+                    group-hocus:underline
+                    group-hocus:decoration-2
+                    group-hocus:underline-offset-[0.2em]
+                    group-hocus:after:translate-x-[4px]">
+                {{ post.title|e }}
+            </h3>
+
+            {#
+            <span class="post-url arrow-link
+                    inline-flex items-center text-base font-medium
+                    transition-all duration-250
+                    group-hocus:underline
+                    group-hocus:after:translate-x-[4px]
+                    motion-reduce:transition-none">
+                {{ pll('read_more')|e }}
+            </span>
+            #}
         </div>
     </a>
 </article>

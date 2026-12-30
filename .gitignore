@@ -5,7 +5,10 @@ yarn.lock
 vendor
 assets/dist/
 build/
+deploy/
 .env
+
+*.zip
 
 # IDE specific folders
 .idea/
